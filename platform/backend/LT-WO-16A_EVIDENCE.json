@@ -1,0 +1,863 @@
+{
+ "schema": "llm-tr-lt16a-evidence-1",
+ "task": "LT-WO-16A — offline implementation of the real LLM reducer adapter (no real model call)",
+ "generated_at": "2026-12-18T13:10:22+08:00",
+ "status": "PASS (offline implementation and regression); LT-WO-16B real model calls NOT started (awaiting explicit commander authorization)",
+ "scope": {
+  "in_scope": [
+   "platform/backend/llm_model_adapter.py (new)",
+   "platform/backend/reducer.py",
+   "platform/backend/offline_dry_run.py",
+   "platform/backend/run_service.py",
+   "platform/backend/README.md",
+   "tests/test_platform_reducer.py (guard only)",
+   "tests/test_platform_lt16a_llm_adapter.py (new)",
+   "LT-WO-16A docs/evidence/hashes/logs"
+  ],
+  "out_of_scope_untouched_by_lt16a": [
+   "runs/*",
+   "uploads/*",
+   "contracts/*",
+   "packages/*",
+   "experiments/*",
+   "agentic_replayer/*",
+   "frozen Replayer v8.1",
+   "api.py",
+   "web/* (concurrent LT-15E)",
+   "platform/device/* (concurrent LT-15E)"
+  ],
+  "real_model_calls_made": 0,
+  "real_providers_json_read": false,
+  "real_network_requests": 0
+ },
+ "environment": {
+  "os": "Windows",
+  "repo_root": "D:\\KEA\\LLM-TR",
+  "python39": "3.9.13 (tags/v3.9.13:6de2ca5, May 17 2022) [MSC v.1929 64 bit (AMD64)]",
+  "anaconda": "3.11.7 | packaged by Anaconda, Inc. | (main, Dec 15 2023, 18:05:47) [MSC v.1916 64 bit (AMD64)]",
+  "services_started": false,
+  "avd_emulator_replayer_started": false,
+  "real_provider_configuration_used": false,
+  "note": "No providers.json content was read and no external network request was made. The default provider path was redirected to a non-existent temp file in every test; real adapter tests used temp fake configs + injected fake transport or a 127.0.0.1 loopback fake HTTP server."
+ },
+ "commands_and_results": [
+  {
+   "name": "LT-16A offline adapter tests",
+   "log": "platform/backend/lt16a_test_logs/lt16a_llm_adapter_py39.log",
+   "interpreter": "Python 3.9.13",
+   "exit_code": 0,
+   "ran": 18,
+   "passed": 18,
+   "skipped": 0,
+   "failed": 0,
+   "duration_seconds": 5.464,
+   "status": "OK",
+   "log_sha256": "1d6f913a9e631d52fcebf137cfacc6d4fa0c190a0fb5ed10024fdeeacc820687"
+  },
+  {
+   "name": "Reducer legacy suite (incl. guard update)",
+   "log": "platform/backend/lt16a_test_logs/reducer_py39.log",
+   "interpreter": "Python 3.9.13",
+   "exit_code": 0,
+   "ran": 32,
+   "passed": 32,
+   "skipped": 0,
+   "failed": 0,
+   "duration_seconds": 0.704,
+   "status": "OK",
+   "log_sha256": "ad1a562230e87a9a16a387d03a061e5ec6ce6eb63b12d12e4d79dc8f884168e0"
+  },
+  {
+   "name": "Full backend suite (10 modules)",
+   "log": "platform/backend/lt16a_test_logs/backend_full_py39.log",
+   "interpreter": "Python 3.9.13",
+   "exit_code": 0,
+   "ran": 201,
+   "passed": 201,
+   "skipped": 0,
+   "failed": 0,
+   "duration_seconds": 111.141,
+   "status": "OK",
+   "log_sha256": "697d850fab62602f3a63ed50361a57d71527b59e45a52c6de360f27be3fdc737"
+  },
+  {
+   "name": "Full backend suite (10 modules)",
+   "log": "platform/backend/lt16a_test_logs/backend_full_anaconda.log",
+   "interpreter": "Anaconda Python 3.11.7 (no FastAPI)",
+   "exit_code": 0,
+   "ran": 201,
+   "passed": 140,
+   "skipped": 61,
+   "failed": 0,
+   "duration_seconds": 20.661,
+   "status": "OK",
+   "log_sha256": "6ff4184e2e83ed2307c7bef3666d6c3ac2fc8bbe912b324e922459cb31981c36"
+  },
+  {
+   "name": "Full web suite (5 modules)",
+   "log": "platform/backend/lt16a_test_logs/web_full_py39.log",
+   "interpreter": "Python 3.9.13",
+   "exit_code": 0,
+   "ran": 37,
+   "passed": 37,
+   "skipped": 0,
+   "failed": 0,
+   "duration_seconds": 11.141,
+   "status": "OK",
+   "log_sha256": "6e5893affe5aa728a17cfcb82577edfa4862145843ffac8c8e967fed52d3c8b3"
+  },
+  {
+   "name": "Full web suite (5 modules)",
+   "log": "platform/backend/lt16a_test_logs/web_full_anaconda.log",
+   "interpreter": "Anaconda Python 3.11.7 (no FastAPI)",
+   "exit_code": 0,
+   "ran": 37,
+   "passed": 37,
+   "skipped": 0,
+   "failed": 0,
+   "duration_seconds": 10.635,
+   "status": "OK",
+   "log_sha256": "0ab16f5b5e480418c5c11639919ef571b2602657dd7e3a8b46d9c2212a0e4a84"
+  },
+  {
+   "name": "Web baseline subset (3 modules; no LT-15E files)",
+   "log": "platform/backend/lt16a_test_logs/web_baseline_py39.log",
+   "interpreter": "Python 3.9.13",
+   "exit_code": 0,
+   "ran": 20,
+   "passed": 20,
+   "skipped": 0,
+   "failed": 0,
+   "duration_seconds": 9.488,
+   "status": "OK",
+   "log_sha256": "d84d43097f19a3898b2f2c266c955560644ba8a4bb8bb1689f0521a1742b285a"
+  }
+ ],
+ "test_logs": {
+  "backend_full_anaconda.log": {
+   "bytes": 320,
+   "sha256": "6ff4184e2e83ed2307c7bef3666d6c3ac2fc8bbe912b324e922459cb31981c36"
+  },
+  "backend_full_py39.log": {
+   "bytes": 308,
+   "sha256": "697d850fab62602f3a63ed50361a57d71527b59e45a52c6de360f27be3fdc737"
+  },
+  "lt16a_llm_adapter_py39.log": {
+   "bytes": 2484,
+   "sha256": "1d6f913a9e631d52fcebf137cfacc6d4fa0c190a0fb5ed10024fdeeacc820687"
+  },
+  "offline_demo.log": {
+   "bytes": 706,
+   "sha256": "93a672495ea5a708b193a89bac76aee0cf3bc3bb97a18d4f49d29cfd5dd8cc2e"
+  },
+  "offline_demo_summary.json": {
+   "bytes": 4847,
+   "sha256": "13f26d1f3a5ae5fdeb03fa8bfc4962c3779b563a6409aeaab4de0cc223299c71"
+  },
+  "reducer_py39.log": {
+   "bytes": 3087,
+   "sha256": "ad1a562230e87a9a16a387d03a061e5ec6ce6eb63b12d12e4d79dc8f884168e0"
+  },
+  "web_baseline_py39.log": {
+   "bytes": 124,
+   "sha256": "d84d43097f19a3898b2f2c266c955560644ba8a4bb8bb1689f0521a1742b285a"
+  },
+  "web_full_anaconda.log": {
+   "bytes": 142,
+   "sha256": "0ab16f5b5e480418c5c11639919ef571b2602657dd7e3a8b46d9c2212a0e4a84"
+  },
+  "web_full_py39.log": {
+   "bytes": 142,
+   "sha256": "6e5893affe5aa728a17cfcb82577edfa4862145843ffac8c8e967fed52d3c8b3"
+  }
+ },
+ "test_design": {
+  "new_tests": "tests/test_platform_lt16a_llm_adapter.py — 18 tests (LLMAdapterUnitTests 7 incl. model override/auto source, LLMAdapterCLILocalHTTPTests 5, RunServiceRealReductionTests 4 + default/guard coverage; all offline)",
+  "coverage": [
+   "default mock unchanged / no adapter import / no call log / no config load",
+   "explicit double opt-in rejected before config read or network (CLI, offline_dry_run, evaluate_trace, injected adapter, RunService)",
+   "external provider file path (temp outside repo; inside-repo rejected; missing/bad JSON/missing provider/missing credential/bad endpoint fail-closed, generic errors)",
+   "environment configuration (complete/incomplete/redaction/repr/info/last_call)",
+   "model-name override and auto source selection (file vs env)",
+   "fake transport + local 127.0.0.1 fake HTTP real urllib transport",
+   "model name / token usage / latency / HTTP status / finish_reason / outcome recording",
+   "prompt + raw response + candidate_keep + validation + reducer_model_call artifacts",
+   "invalid candidate (out-of-order) and JSON parse failure fail-closed with full trace",
+   "HTTP 500 / transport exception / invalid JSON response fail-closed and redacted; error body not persisted",
+   "usage and response metadata allowlist; provider metadata/config labels not recorded",
+   "credential/header/field-name/sk-token redaction incl. JSON-safe raw redaction",
+   "RunService success (mock=false, real_model_called=true), invalid candidate & HTTP error (REDUCED/validation_failed), unauthorized rejection",
+   "offline_dry_run real adapter via local fake HTTP",
+   "reducer guard updated only for llm_model_adapter.py; all other backend modules still forbid network/env/credential tokens"
+  ]
+ },
+ "offline_demo": {
+  "summary_file": "platform/backend/lt16a_test_logs/offline_demo_summary.json",
+  "summary_sha256": "13f26d1f3a5ae5fdeb03fa8bfc4962c3779b563a6409aeaab4de0cc223299c71",
+  "summary": {
+   "schema": "llm-tr-lt16a-offline-demo-1",
+   "created_at": "2026-12-18T13:09:51+0800",
+   "temp_dir_outside_repo": true,
+   "real_providers_json_read": false,
+   "external_network_used": false,
+   "scenarios": {
+    "default_mock": {
+     "exit_code": 0,
+     "adapter_module_loaded": false,
+     "mock": true,
+     "valid": true,
+     "artifacts": [
+      "candidate_keep.json",
+      "reducer_prompt.txt",
+      "reducer_raw_response.txt",
+      "validation.json"
+     ],
+     "call_artifact_absent": true
+    },
+    "unauthorized_real_model": {
+     "exit_code": 2,
+     "error_code": "ADAPTER_NOT_AUTHORIZED",
+     "adapter_module_loaded": false,
+     "config_read": false,
+     "network_requests": 0,
+     "output_dir_created": false
+    },
+    "real_success": {
+     "exit_code": 0,
+     "transport": "urllib-http",
+     "config_source": "providers-file",
+     "artifacts": [
+      "candidate_keep.json",
+      "reducer_model_call.json",
+      "reducer_prompt.txt",
+      "reducer_raw_response.txt",
+      "validation.json"
+     ],
+     "server_requests": 1,
+     "call_status": "ok",
+     "http_status": 200,
+     "model": "demo-fake-model-lt16a",
+     "usage": {
+      "available": true,
+      "completion_tokens": 45,
+      "prompt_tokens": 123,
+      "total_tokens": 168
+     },
+     "latency_ms": 13,
+     "finish_reason": "stop",
+     "outcome": {
+      "error_codes": [],
+      "keep_count": 6,
+      "parse_ok": true,
+      "validation_status": "PASS",
+      "validation_valid": true
+     },
+     "candidate_mock": false,
+     "validation_valid": true,
+     "validation_errors": [],
+     "raw_response_bytes": 251,
+     "redaction": {
+      "applied": false,
+      "count": 0
+     },
+     "secret_metadata_scan_clean": true
+    },
+    "invalid_candidate_out_of_order": {
+     "exit_code": 1,
+     "transport": "urllib-http",
+     "config_source": "providers-file",
+     "artifacts": [
+      "candidate_keep.json",
+      "reducer_model_call.json",
+      "reducer_prompt.txt",
+      "reducer_raw_response.txt",
+      "validation.json"
+     ],
+     "server_requests": 1,
+     "call_status": "ok",
+     "http_status": 200,
+     "model": "demo-fake-model-lt16a",
+     "usage": {
+      "available": true,
+      "completion_tokens": 45,
+      "prompt_tokens": 123,
+      "total_tokens": 168
+     },
+     "latency_ms": 14,
+     "finish_reason": "stop",
+     "outcome": {
+      "error_codes": [
+       "KEEP_OUT_OF_ORDER"
+      ],
+      "keep_count": 3,
+      "parse_ok": true,
+      "validation_status": "FAIL",
+      "validation_valid": false
+     },
+     "candidate_mock": false,
+     "validation_valid": false,
+     "validation_errors": [
+      "KEEP_OUT_OF_ORDER"
+     ],
+     "raw_response_bytes": 152,
+     "redaction": {
+      "applied": false,
+      "count": 0
+     },
+     "secret_metadata_scan_clean": true
+    },
+    "parse_failure": {
+     "exit_code": 1,
+     "transport": "urllib-http",
+     "config_source": "providers-file",
+     "artifacts": [
+      "candidate_keep.json",
+      "reducer_model_call.json",
+      "reducer_prompt.txt",
+      "reducer_raw_response.txt",
+      "validation.json"
+     ],
+     "server_requests": 1,
+     "call_status": "ok",
+     "http_status": 200,
+     "model": "demo-fake-model-lt16a",
+     "usage": {
+      "available": true,
+      "completion_tokens": 45,
+      "prompt_tokens": 123,
+      "total_tokens": 168
+     },
+     "latency_ms": 13,
+     "finish_reason": "stop",
+     "outcome": {
+      "error_codes": [
+       "MODEL_OUTPUT_NOT_JSON"
+      ],
+      "keep_count": null,
+      "parse_ok": false,
+      "validation_status": "FAIL",
+      "validation_valid": false
+     },
+     "candidate_mock": false,
+     "validation_valid": false,
+     "validation_errors": [
+      "MODEL_OUTPUT_NOT_JSON"
+     ],
+     "raw_response_bytes": 15,
+     "redaction": {
+      "applied": false,
+      "count": 0
+     },
+     "secret_metadata_scan_clean": true
+    },
+    "http_500_redacted": {
+     "exit_code": 1,
+     "transport": "urllib-http",
+     "config_source": "providers-file",
+     "artifacts": [
+      "candidate_keep.json",
+      "reducer_model_call.json",
+      "reducer_prompt.txt",
+      "reducer_raw_response.txt",
+      "validation.json"
+     ],
+     "server_requests": 1,
+     "call_status": "error",
+     "http_status": 500,
+     "model": "demo-fake-model-lt16a",
+     "usage": {
+      "available": false,
+      "completion_tokens": null,
+      "prompt_tokens": null,
+      "total_tokens": null
+     },
+     "latency_ms": 13,
+     "finish_reason": null,
+     "outcome": {
+      "error_codes": [
+       "MODEL_CALL_FAILED"
+      ],
+      "keep_count": null,
+      "parse_ok": false,
+      "validation_status": "FAIL",
+      "validation_valid": false
+     },
+     "candidate_mock": false,
+     "validation_valid": false,
+     "validation_errors": [
+      "MODEL_CALL_FAILED"
+     ],
+     "raw_response_bytes": 0,
+     "redaction": {
+      "applied": false,
+      "count": 0
+     },
+     "secret_metadata_scan_clean": true
+    }
+   },
+   "loopback_only": true,
+   "demo_passed": true
+  },
+  "interpreter": "Python 3.9.13 subprocess CLI; local 127.0.0.1 fake HTTP; temp fake providers file outside repo",
+  "note": "Six scenarios: default mock (adapter module not loaded; 4 artifacts; no call file), unauthorized real-model (exit 2; adapter module not loaded; no config/network/output), real success, out-of-order invalid candidate, parse failure, HTTP 500. All HTTP targets were loopback only; fake credential/metadata/provider label never appeared in stdout/stderr/artifacts (scanned); no retry (1 request per scenario)."
+ },
+ "fail_closed_matrix": [
+  {
+   "case": "real adapter without --allow-real-model / allow_real_reduction",
+   "result": "ADAPTER_NOT_AUTHORIZED (CLI exit 2; RunService error before run dir); no config read; adapter module not imported; no model call; no artifacts"
+  },
+  {
+   "case": "real adapter with --no-write",
+   "result": "REAL_MODEL_ARTIFACTS_REQUIRED (exit 2) before call; no artifacts"
+  },
+  {
+   "case": "config missing/invalid/inside repo/provider missing/bad endpoint",
+   "result": "ADAPTER_CONFIG_* / ADAPTER_PROVIDER_NOT_FOUND (CLI exit 2; RunService construction/error path); generic redacted message; no model call"
+  },
+  {
+   "case": "JSON parse failure",
+   "result": "candidate.parse.ok=false; validation errors MODEL_OUTPUT_NOT_JSON; prompt/raw(original text)/call(status ok, outcome parse_ok=false)/candidate/validation written; CLI exit 1; RunService stays REDUCED/validation_failed"
+  },
+  {
+   "case": "invalid candidate (e.g., KEEP_OUT_OF_ORDER)",
+   "result": "parse ok; validation_valid=false; error_codes retained; call outcome validation_valid=false; all 5 artifacts written; CLI exit 1; RunService REDUCED/validation_failed"
+  },
+  {
+   "case": "transport exception / HTTP 500 / invalid JSON / missing content",
+   "result": "call status error with generic redacted message; raw=''; validation MODEL_CALL_FAILED; all 5 artifacts written; CLI exit 1; RunService REDUCED/validation_failed; 1 request, no retry; error body never recorded"
+  },
+  {
+   "case": "RunService real adapter without allow_real_reduction",
+   "result": "RunServiceError ADAPTER_NOT_AUTHORIZED before run dir creation; adapter transport not called"
+  }
+ ],
+ "security": {
+  "default_providers_path": "%USERPROFILE%\\.llm_probe\\providers.json (C:\\Users\\Lenovo\\.llm_probe\\providers.json; never read in LT-16A)",
+  "supported_config_sources": [
+   "external file (outside repo required)",
+   "environment variables (ENV_* constants in llm_model_adapter.py; names not written into README/runs/logs)"
+  ],
+  "explicit_opt_in": [
+   "CLI: --adapter real-model AND --allow-real-model",
+   "RunService: non-mock reduction_adapter AND allow_real_reduction=True",
+   "real calls require write=True / artifact recording; no --api-key CLI flag"
+  ],
+  "config_inside_repo": "rejected with ADAPTER_CONFIG_INSIDE_REPO before read",
+  "call_record_allowlist": [
+   "schema",
+   "call_id",
+   "adapter (generic external-config + model)",
+   "model",
+   "config_source",
+   "transport",
+   "request (model/temperature/max_tokens/prompt sha+bytes/attempt)",
+   "started_at",
+   "finished_at",
+   "latency_ms",
+   "http_status",
+   "status",
+   "finish_reason",
+   "truncated",
+   "usage (prompt/completion/total tokens + available)",
+   "response_id",
+   "response_model",
+   "raw_output_sha256/bytes",
+   "error code/message (redacted)",
+   "redaction applied/count",
+   "outcome",
+   "artifacts",
+   "candidate_sha256/bytes",
+   "validation_sha256/bytes"
+  ],
+  "never_recorded_or_printed": [
+   "real provider labels / entry names",
+   "credential values (or fingerprints)",
+   "credential field names",
+   "raw provider config/metadata",
+   "endpoint/base_url",
+   "request headers",
+   "raw HTTP error response bodies",
+   "usage metadata details (e.g. service_tier/prompt_tokens_details)",
+   "provider config path"
+  ],
+  "redaction": "exact credential values, common authentication-header and credential-assignment patterns, sk-* tokens, URLs in error messages -> [REDACTED]/[endpoint]; raw model text redaction preserves JSON structure; errors sanitized; HTTP error body omitted",
+  "provider_metadata_allowlist": "fake entry extra metadata and response extra fields (provider/system_fingerprint/metadata/usage extras) verified absent from all artifacts and call records",
+  "default_mock_evidence": "fresh process: llm_model_adapter NOT in sys.modules; only 4 legacy artifacts; no reducer_model_call.json; mock=true",
+  "unauthorized_evidence": "fresh process: exit 2 ADAPTER_NOT_AUTHORIZED; llm_model_adapter NOT in sys.modules; no output dir; no config read",
+  "static_scan": {
+   "network_import_modules": {
+    "platform/backend/llm_model_adapter.py": [
+     "urllib"
+    ]
+   },
+   "os_environ_mentions": [
+    "platform/backend/llm_model_adapter.py",
+    "platform/backend/local_replay_adapter.py"
+   ],
+   "credential_pattern_token_files": {
+    "platform/backend/llm_model_adapter.py": 3
+   },
+   "expected": "only platform/backend/llm_model_adapter.py has network imports / credential-pattern tokens; os.environ allowed only in local_replay_adapter.py + llm_model_adapter.py; no other backend module",
+   "key_like_literals_in_lt16a_deliverables": [],
+   "complete_fake_credential_assembled_at_runtime": true,
+   "env_var_names_in_readme": [],
+   "providers_path_references": {
+    "platform/backend/llm_model_adapter.py": [
+     {
+      "line": 11,
+      "text": "* an external provider file (default: ``%USERPROFILE%\\\\.llm_probe\\\\providers.json``,"
+     },
+     {
+      "line": 73,
+      "text": "DEFAULT_PROVIDERS_PATH = Path.home() / \".llm_probe\" / \"providers.json\""
+     }
+    ],
+    "platform/backend/offline_dry_run.py": [
+     {
+      "line": 47,
+      "text": "parser.add_argument(\"--providers-config\", default=None, help=\"external providers.json path outside repository\")"
+     }
+    ],
+    "platform/backend/reducer.py": [
+     {
+      "line": 1352,
+      "text": "parser.add_argument(\"--providers-config\", default=None, help=\"external providers.json path outside the repository (default: %%USERPROFILE%%\\\\.llm_probe\\\\providers.json)\")"
+     }
+    ]
+   },
+   "guard_test": "tests/test_platform_reducer.py::test_backend_modules_do_not_touch_network_or_provider_keys PASS (32/32 reducer tests OK)"
+  },
+  "real_config_read_statement": "No real providers.json content was read in LT-16A. Only the external probe's Python scripts were inspected for schema compatibility (not its providers.json); the real path was never opened by code/tests/demo. Tests redirected DEFAULT_PROVIDERS_PATH to a temporary non-existent file; all real-config tests used temporary fake files outside the repo or fake env mappings."
+ },
+ "backups": {
+  "schema": "llm-tr-lt16a-backup-record-1",
+  "task": "LT-WO-16A",
+  "created_at": "2026-12-18T12:44:51+08:00",
+  "note": "All existing files modified by LT-WO-16A were copied before editing as <file>.bak_lt16a_pre_20261218_*. New files require no backup. No real provider config/key was read or copied.",
+  "files": [
+   {
+    "path": "platform/backend/reducer.py",
+    "bytes": 54723,
+    "md5": "f91df1e2d3f9c74b7fd1114104683d17",
+    "sha256": "8be432a02d9c0418ac344876516f749c195eae5a8cb425e14d00a025ae02adde",
+    "backup_path": "platform/backend/reducer.py.bak_lt16a_pre_20261218_reducer",
+    "backup_bytes": 54723,
+    "backup_md5": "f91df1e2d3f9c74b7fd1114104683d17",
+    "backup_sha256": "8be432a02d9c0418ac344876516f749c195eae5a8cb425e14d00a025ae02adde",
+    "identical": true
+   },
+   {
+    "path": "platform/backend/offline_dry_run.py",
+    "bytes": 6059,
+    "md5": "d971e420fb618385277ad0358e401e1b",
+    "sha256": "bb60dfbfec528e7e3b503e917eeb9e3b1bf07b45df00ea5bed9b12e7a9af38a7",
+    "backup_path": "platform/backend/offline_dry_run.py.bak_lt16a_pre_20261218_offline_dry_run",
+    "backup_bytes": 6059,
+    "backup_md5": "d971e420fb618385277ad0358e401e1b",
+    "backup_sha256": "bb60dfbfec528e7e3b503e917eeb9e3b1bf07b45df00ea5bed9b12e7a9af38a7",
+    "identical": true
+   },
+   {
+    "path": "platform/backend/run_service.py",
+    "bytes": 140806,
+    "md5": "e5536a657af2581a518061ae28ecbff7",
+    "sha256": "ae9de2613ea8af935d7270f2c1a3a1fdece0fe30257559ee84512cacf4258854",
+    "backup_path": "platform/backend/run_service.py.bak_lt16a_pre_20261218_run_service",
+    "backup_bytes": 140806,
+    "backup_md5": "e5536a657af2581a518061ae28ecbff7",
+    "backup_sha256": "ae9de2613ea8af935d7270f2c1a3a1fdece0fe30257559ee84512cacf4258854",
+    "identical": true
+   },
+   {
+    "path": "platform/backend/README.md",
+    "bytes": 150006,
+    "md5": "e5c2bc5c3cbf578a5397a83880ab18a7",
+    "sha256": "1fa3e3bb057dd2117b73bb6bc14ad41fdf98e82527d7d96d4c647cbbd6ae3fed",
+    "backup_path": "platform/backend/README.md.bak_lt16a_pre_20261218_readme",
+    "backup_bytes": 150006,
+    "backup_md5": "e5c2bc5c3cbf578a5397a83880ab18a7",
+    "backup_sha256": "1fa3e3bb057dd2117b73bb6bc14ad41fdf98e82527d7d96d4c647cbbd6ae3fed",
+    "identical": true
+   },
+   {
+    "path": "tests/test_platform_reducer.py",
+    "bytes": 33195,
+    "md5": "f3f94b493346a021790f1d0ebf04ab5a",
+    "sha256": "dd1e69ce4b607df92326aa462fcbdf0c03fe70a6d19fb6776f60b4fb3d2ffe2c",
+    "backup_path": "tests/test_platform_reducer.py.bak_lt16a_pre_20261218_reducer_tests",
+    "backup_bytes": 33195,
+    "backup_md5": "f3f94b493346a021790f1d0ebf04ab5a",
+    "backup_sha256": "dd1e69ce4b607df92326aa462fcbdf0c03fe70a6d19fb6776f60b4fb3d2ffe2c",
+    "identical": true
+   }
+  ]
+ },
+ "protected_assets": {
+  "pre_snapshot_at": "2026-12-18T12:44:57+08:00",
+  "post_snapshot_at": "2026-12-18T13:10:02+08:00",
+  "runs_dirs_pre": 24,
+  "runs_dirs_post": 24,
+  "runs_dirs_equal": true,
+  "runs_key_all_equal": true,
+  "full_runs_equal": {
+   "lt11c_stage_b_real_v1": true,
+   "lt11c_stage_b_real_v1__device": true,
+   "lt13_device_replay_v81_negative_v1": true,
+   "lt15_repeat_real_v2": true,
+   "lt15_repeat_real_v2__device": true,
+   "lt15_repeat_real_v3": true,
+   "lt15_repeat_real_v3__device": true
+  },
+  "uploads_equal": true,
+  "contracts_equal": true,
+  "packages_equal": true,
+  "experiments_equal": true,
+  "agentic_replayer_equal": true,
+  "replayer_sha256_equal": true,
+  "lock_file": {
+   "exists": true,
+   "sha256": "d8acf78a815e03f37550a86387b953b674263b2a9f927dd44c4ec4fe706424f2"
+  },
+  "lock_equal": true,
+  "staging_pre_post": [
+   [],
+   []
+  ],
+  "web_changed_by_lt15e": {
+   "base_dir": "web",
+   "files_added": [
+    "docs/verify/lt15e_backup_record.json",
+    "docs/verify/lt15e_file_hashes.json"
+   ],
+   "files_changed": [
+    "docs/verify/lt14_file_hashes.json",
+    "docs/verify/lt15_repeat_compare.json",
+    "docs/verify/lt15_repeat_compare.md",
+    "docs/verify/lt15_repeat_compare.py",
+    "docs/verify/verification.md"
+   ],
+   "files_removed": [],
+   "note": "Concurrent LT-WO-15E work; LT-16A did not touch web/"
+  },
+  "device_changed_by_lt15e": {
+   "base_dir": "platform/device",
+   "files_added": [
+    "README.md.bak_lt15e_pre_20261218_device_readme",
+    "candidate_preparation.py.bak_lt15e_pre_20261218_candidate_preparation",
+    "clean_reset_binding.py.bak_lt15e_pre_20261218_clean_reset_binding",
+    "device_replay.py.bak_lt15e_pre_20261218_device_replay",
+    "ime_environment.py.bak_lt15e_pre_20261218_ime_environment",
+    "replay_gates.py.bak_lt15e_pre_20261218_replay_gates"
+   ],
+   "files_changed": [
+    "README.md",
+    "candidate_preparation.py",
+    "clean_reset_binding.py",
+    "device_replay.py",
+    "ime_environment.py",
+    "replay_gates.py"
+   ],
+   "files_removed": [],
+   "note": "Concurrent LT-WO-15E work (includes its own backups); LT-16A did not touch platform/device/"
+  },
+  "backend_changes": {
+   "base_dir": "platform/backend",
+   "modified": [
+    "README.md",
+    "offline_dry_run.py",
+    "reducer.py",
+    "run_service.py"
+   ],
+   "modified_by_lt16a": [
+    "README.md",
+    "offline_dry_run.py",
+    "reducer.py",
+    "run_service.py"
+   ],
+   "modified_other": [],
+   "added_by_lt16a": [
+    "LT-WO-16A_EVIDENCE.json",
+    "LT-WO-16A_RECEIPT.md",
+    "llm_model_adapter.py",
+    "lt16a_test_logs/backend_full_anaconda.log",
+    "lt16a_test_logs/backend_full_py39.log",
+    "lt16a_test_logs/lt16a_llm_adapter_py39.log",
+    "lt16a_test_logs/offline_demo.log",
+    "lt16a_test_logs/offline_demo_summary.json",
+    "lt16a_test_logs/reducer_py39.log",
+    "lt16a_test_logs/web_baseline_py39.log",
+    "lt16a_test_logs/web_full_anaconda.log",
+    "lt16a_test_logs/web_full_py39.log"
+   ],
+   "added_other": [],
+   "removed": [],
+   "note": "At snapshot time (before final LT-WO-16A receipt/file-hashes were written) backend changes were exactly LT-16A's 4 modified existing files (README.md, offline_dry_run.py, reducer.py, run_service.py) + new llm_model_adapter.py + LT-WO-16A logs + LT-WO-16A_EVIDENCE.json; backup record existed before pre snapshot; no other backend changes."
+  },
+  "tests_changes": {
+   "base_dir": "tests",
+   "modified": [
+    "test_device_replay_lt12c.py",
+    "test_device_replay_lt12c_flow.py",
+    "test_platform_reducer.py",
+    "test_web_lt14.py"
+   ],
+   "modified_by_lt16a": [
+    "test_platform_reducer.py"
+   ],
+   "modified_other": [
+    "test_device_replay_lt12c.py",
+    "test_device_replay_lt12c_flow.py",
+    "test_web_lt14.py"
+   ],
+   "added_by_lt16a": [
+    "test_platform_lt16a_llm_adapter.py"
+   ],
+   "added_other": [
+    "test_device_replay_lt12c.py.bak_lt15e_pre_20261218_test_lt12c",
+    "test_device_replay_lt12c_flow.py.bak_lt15e_pre_20261218_test_lt12c_flow",
+    "test_web_lt15e.py"
+   ],
+   "removed": [],
+   "note": "LT-16A: tests/test_platform_reducer.py modified (guard only) + new tests/test_platform_lt16a_llm_adapter.py. Other test changes are concurrent LT-WO-15E."
+  },
+  "concurrent_workstream": {
+   "observed": "LT-WO-15E (web docs/verification, device files/backups, web/device tests) ran concurrently; its backups and final lt15e_file_hashes.json appeared during this work order.",
+   "lt16a_untouched": true,
+   "full_web_suite_after_lt15e_completion": "37/37 OK on Python 3.9 and Anaconda (see commands_and_results)",
+   "initial_midflight_web_run": "6 failures solely due to LT-15E WIP (missing lt15e manifest / LT-15E revision-2 expectations / device_replay.py changed by LT-15E); resolved when LT-15E finalized; no LT-16A files involved"
+  },
+  "summary": "runs, uploads, contracts, packages, experiments, agentic_replayer, frozen Replayer and lock file are byte-identical pre/post; web/device changes are concurrent LT-15E; backend/tests changes are attributable to LT-16A plus concurrent LT-15E (as listed)."
+ },
+ "deliverable_files": {
+  "platform/backend/llm_model_adapter.py": {
+   "path": "platform/backend/llm_model_adapter.py",
+   "bytes": 31132,
+   "md5": "a501461e81503e410348b5281759fd8e",
+   "sha256": "a8724d2708be97cd684b056b040834c247c880e8e01ed294203c68c3164f05e0"
+  },
+  "platform/backend/reducer.py": {
+   "path": "platform/backend/reducer.py",
+   "bytes": 68186,
+   "md5": "c79e72c08babd7ee158f5f0710f7b694",
+   "sha256": "a1881517151f1a400d85535d3e2d555752e2fbf3b4c5621fb1f00c9d303d5671"
+  },
+  "platform/backend/offline_dry_run.py": {
+   "path": "platform/backend/offline_dry_run.py",
+   "bytes": 9507,
+   "md5": "278acd253e678d287e200c106137cf27",
+   "sha256": "92aff12ed00afb213bd6441c30681f8ae96f88a31feb914eb4fb001b9fd1a888"
+  },
+  "platform/backend/run_service.py": {
+   "path": "platform/backend/run_service.py",
+   "bytes": 144908,
+   "md5": "32a9b2cc889d110a57e8f796380de1d0",
+   "sha256": "97dc995e3f6678a2255d9bb0cae2e02de2fb91a9400e3b585a9eb3f6813d8251"
+  },
+  "platform/backend/README.md": {
+   "path": "platform/backend/README.md",
+   "bytes": 174553,
+   "md5": "7f676ae439cfe022643e9a39a7917ed7",
+   "sha256": "b808d9bfced64f7dc3dd46c7e7002a6953ad6a3ba19c769e16b123fad8c7592c"
+  },
+  "platform/backend/LT-WO-16A_BACKUP_RECORD.json": {
+   "path": "platform/backend/LT-WO-16A_BACKUP_RECORD.json",
+   "bytes": 2753,
+   "md5": "9edf612168f62d4451d1d4b802b40050",
+   "sha256": "8775447c215b6e6d70ce2a236efb17b5330c9499f8a2e692778aa5a00357d510"
+  },
+  "tests/test_platform_lt16a_llm_adapter.py": {
+   "path": "tests/test_platform_lt16a_llm_adapter.py",
+   "bytes": 60897,
+   "md5": "7b30fc576cd3f1c86543bf9b543c89f0",
+   "sha256": "edfc3d17ee8bd9148b3aafe0740ea4a2800df85ea5d9b99a56e4c04ac1bef99f"
+  },
+  "tests/test_platform_reducer.py": {
+   "path": "tests/test_platform_reducer.py",
+   "bytes": 34072,
+   "md5": "471531d03a90c736ff67c2acb713cafe",
+   "sha256": "dbd26727b02670b665f255dabc0d8ec875883cbf9a28028fcc5ca9cb7da328b4"
+  },
+  "platform/backend/lt16a_test_logs/backend_full_anaconda.log": {
+   "path": "platform/backend/lt16a_test_logs/backend_full_anaconda.log",
+   "bytes": 320,
+   "md5": "486e695f15cb03bc49cceb408b7e2b5f",
+   "sha256": "6ff4184e2e83ed2307c7bef3666d6c3ac2fc8bbe912b324e922459cb31981c36"
+  },
+  "platform/backend/lt16a_test_logs/backend_full_py39.log": {
+   "path": "platform/backend/lt16a_test_logs/backend_full_py39.log",
+   "bytes": 308,
+   "md5": "e43b4732501d5a689c20e79d9aedf590",
+   "sha256": "697d850fab62602f3a63ed50361a57d71527b59e45a52c6de360f27be3fdc737"
+  },
+  "platform/backend/lt16a_test_logs/lt16a_llm_adapter_py39.log": {
+   "path": "platform/backend/lt16a_test_logs/lt16a_llm_adapter_py39.log",
+   "bytes": 2484,
+   "md5": "e9b37843dcf99acaee051d75bf080c0e",
+   "sha256": "1d6f913a9e631d52fcebf137cfacc6d4fa0c190a0fb5ed10024fdeeacc820687"
+  },
+  "platform/backend/lt16a_test_logs/offline_demo.log": {
+   "path": "platform/backend/lt16a_test_logs/offline_demo.log",
+   "bytes": 706,
+   "md5": "4dbac715a617e8f725e0e93f78576a91",
+   "sha256": "93a672495ea5a708b193a89bac76aee0cf3bc3bb97a18d4f49d29cfd5dd8cc2e"
+  },
+  "platform/backend/lt16a_test_logs/offline_demo_summary.json": {
+   "path": "platform/backend/lt16a_test_logs/offline_demo_summary.json",
+   "bytes": 4847,
+   "md5": "c1435232ec2b590873ac3f59773223c1",
+   "sha256": "13f26d1f3a5ae5fdeb03fa8bfc4962c3779b563a6409aeaab4de0cc223299c71"
+  },
+  "platform/backend/lt16a_test_logs/reducer_py39.log": {
+   "path": "platform/backend/lt16a_test_logs/reducer_py39.log",
+   "bytes": 3087,
+   "md5": "e964f1751df9c16bdc300ff568b37400",
+   "sha256": "ad1a562230e87a9a16a387d03a061e5ec6ce6eb63b12d12e4d79dc8f884168e0"
+  },
+  "platform/backend/lt16a_test_logs/web_baseline_py39.log": {
+   "path": "platform/backend/lt16a_test_logs/web_baseline_py39.log",
+   "bytes": 124,
+   "md5": "d57ff0b64a07fe95dcf95b68252150b3",
+   "sha256": "d84d43097f19a3898b2f2c266c955560644ba8a4bb8bb1689f0521a1742b285a"
+  },
+  "platform/backend/lt16a_test_logs/web_full_anaconda.log": {
+   "path": "platform/backend/lt16a_test_logs/web_full_anaconda.log",
+   "bytes": 142,
+   "md5": "4ec597d2676d1b16a13378ad095c86e1",
+   "sha256": "0ab16f5b5e480418c5c11639919ef571b2602657dd7e3a8b46d9c2212a0e4a84"
+  },
+  "platform/backend/lt16a_test_logs/web_full_py39.log": {
+   "path": "platform/backend/lt16a_test_logs/web_full_py39.log",
+   "bytes": 142,
+   "md5": "3cea53ae5fa24d605f2371ecd5f53729",
+   "sha256": "6e5893affe5aa728a17cfcb82577edfa4862145843ffac8c8e967fed52d3c8b3"
+  }
+ },
+ "lt16b": {
+  "status": "NOT STARTED — awaiting receipt acceptance and explicit commander authorization (two model names, maximum call count / budget)",
+  "no_real_network_before_authorization": true,
+  "entry_points_ready": [
+   "reducer.py --adapter real-model --allow-real-model --config-source providers-file|env [--provider ...] [--model ...]",
+   "offline_dry_run.py same flags",
+   "RunService(..., reduction_adapter=RealModelAdapter(...), allow_real_reduction=True)"
+  ],
+  "notes": [
+   "No automatic retry; one transport attempt per reducer invocation.",
+   "No built-in call-count/budget enforcement; LT-16B must enforce authorized limits operationally and keep artifacts for every call.",
+   "API HTTP/CLI entry (api.py) unchanged and still defaults to mock; a separate work order is required if LT-16B must trigger real reducer through the HTTP API."
+  ]
+ },
+ "known_limits": [
+  "No real model call in LT-16A; external provider schema compatibility is inferred from existing external probe scripts and must be validated on the first authorized LT-16B call.",
+  "External file config requires the existing probe JSON-object provider-entry structure; credentials are never accepted via CLI flags.",
+  "Response shape is strict OpenAI-compatible choices[0].message.content text; error bodies are never persisted; missing usage is recorded as null/available=false.",
+  "Raw model text redaction uses exact-secret + common credential patterns; unanticipated sensitive content in model prose is not automatically classified (LT-16B audit applies).",
+  "RunService real reduction is programmatic opt-in only; api.py has no new real-reducer CLI/API flags.",
+  "Guard allowlist updated only for platform/backend/llm_model_adapter.py; all other backend modules still pass existing network/credential prohibitions."
+ ],
+ "notes": [
+  "No real providers.json content was read; no real network request was made.",
+  "All real-adapter tests used temp fake provider configs outside the repository plus injected fake transport or 127.0.0.1 loopback fake HTTP (proxy-bypassed); the default provider path was redirected to a non-existent temp path in all tests.",
+  "Backups were created before edits; see LT-WO-16A_BACKUP_RECORD.json.",
+  "LT-WO-16B remains pending explicit commander authorization."
+ ]
+}

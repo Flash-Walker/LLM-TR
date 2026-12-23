@@ -1,0 +1,79 @@
+{
+  "schema": "llm-tr-oracle-input-1",
+  "contract_id": "wiki_rename_tutorial_r1_v1_clean_reset",
+  "contract_version": "lt20-5556-1",
+  "binding_profile": "clean_reset_alpha_beta_gamma",
+  "derived_from_contract": "canonical target pbt-02 selected round lines 14-19 (input :xXL<2+-)",
+  "trace_id": "wiki_rename_tutorial_r1_v1",
+  "target_property": "__main__.Wikipedia_RenameListTest.test_rename_list",
+  "target_bug": "A renamed reading-list title containing '<' is displayed as a truncated prefix on the Saved page.",
+  "app_package": "org.wikipedia.alpha",
+  "expected_new_name": ":xXL<2+-",
+  "old_target_name": "alpha",
+  "pbt_id": "pbt-02",
+  "target_action": {
+    "event_id": "wiki_rename_tutorial_r1_v1-line-000018",
+    "step": 18,
+    "type": "Script",
+    "action": "click",
+    "point": [842.0, 1060.0],
+    "intended_target": {
+      "resource_id": "android:id/button1",
+      "text": "OK",
+      "role": "rename_dialog_confirm"
+    }
+  },
+  "observation": {
+    "event_id": "wiki_rename_tutorial_r1_v1-line-000019",
+    "step": 19,
+    "boundary": "pbt_fail"
+  },
+  "target_row": {
+    "row_index": 0,
+    "expected_row_count": 3,
+    "old_title": "alpha",
+    "recorded_old_title_bounds": [42, 967, 145, 1024],
+    "recorded_old_container_bounds": [42, 967, 804, 1024],
+    "long_press_point": [83.5, 995.5],
+    "geometry_tolerance_px": 16
+  },
+  "context_rows": [
+    {"relative_position": "after", "offset": 1, "title": "beta"},
+    {"relative_position": "after", "offset": 2, "title": "gamma"}
+  ],
+  "saved_page": {
+    "header_text": "Saved",
+    "nav_tab_resource_id": "org.wikipedia.alpha:id/nav_tab_reading_lists",
+    "item_title_resource_id": "org.wikipedia.alpha:id/item_title",
+    "row_container_resource_id": "org.wikipedia.alpha:id/item_title_container"
+  },
+  "rename_dialog": {
+    "name_input_resource_id": "org.wikipedia.alpha:id/text_input",
+    "description_input_resource_id": "org.wikipedia.alpha:id/secondary_text_input",
+    "confirm_button_resource_id": "android:id/button1",
+    "confirm_button_text": "OK",
+    "cancel_button_resource_id": "android:id/button2",
+    "marker_texts": ["Name of this list", "Description (optional)"]
+  },
+  "truncation": {
+    "rule": "strict_prefix_of_expected",
+    "min_observed_length": 1,
+    "forbid_observed_equals_old_name": true,
+    "forbid_observed_equals_expected": true
+  },
+  "binding_policy": {
+    "allow_row_reorder": false,
+    "allow_target_row_geometry_shift": false,
+    "require_dialog_closed_for_assertion": true,
+    "require_target_slot_at_recorded_row_index": true,
+    "require_surrounding_row_context": true,
+    "require_unique_prefix_candidate": true,
+    "require_confirm_click_hit_ok_when_dialog_visible": true
+  },
+  "source_reset_xml_reference": "platform/device/oracle_inputs/wiki_rename_tutorial_r1_v1_reset_after_reference.xml",
+  "notes": [
+    "Tutorial package canonical selected round is lines 14-19 (pbt-02). The recorded round began after an earlier PASS round had already renamed alpha to s];Tv)|[, so the recorded long-press hit beta at row0. Under the platform's clean reset state (alpha/beta/gamma, row0=alpha), the same recorded long-press point (83.5,995.5) lands inside row0=alpha, so this tutorial contract binds the action target to clean-reset row0=alpha. This is a clean-reset replay mapping, not a claim that the original recording renamed alpha.",
+    "Reset reference xml/0.xml from the 5556 tutorial package shows alpha/beta/gamma with row0 alpha bounds [42,967][145,1024], container [42,967][804,1024], row1 beta, row2 gamma; binding is validated against actual reset-after XML before Replayer execution.",
+    "Assertion still requires dialog closed, old alpha absent, target row0 strict prefix :xXL of :xXL<2+-, unique prefix, row count 3, geometry match, and context rows beta/gamma unchanged. Independent Oracle remains the sole verdict authority."
+  ]
+}

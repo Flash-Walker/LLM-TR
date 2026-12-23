@@ -1,0 +1,887 @@
+{
+ "schema": "llm-tr-lt16b-evidence-1",
+ "task": "LT-WO-16B — two authorized real LLM reducer calls (model A then model B), temperature 0, max 2 calls, no retry/fallback, no code changes",
+ "generated_at": "2026-12-18T15:23:27+08:00",
+ "status": "PASS — 2/2 authorized calls executed (A then B), both candidates valid; no retry/fallback; no code change; secrets/endpoint/provider entry label not recorded; D10 mapping stated explicitly",
+ "commander_order": {
+  "status": "explicitly authorized by commander (relayed)",
+  "model_a": {
+   "model": "deepseek-v4.1-flash-1214",
+   "calls_allowed": 1,
+   "run_id": "lt16b_model_a_v1",
+   "provider_entry": "[not-recorded-per-order]",
+   "provider_entry_used_for_command_selection_only": true
+  },
+  "model_b": {
+   "model": "qwen-max",
+   "calls_allowed": 1,
+   "run_id": "lt16b_model_b_v1",
+   "provider_entry": "[not-recorded-per-order]",
+   "provider_entry_used_for_command_selection_only": true
+  },
+  "max_total_calls": 2,
+  "retries": false,
+  "auto_fallback": false,
+  "substitution_forbidden": true,
+  "temperature": 0.0,
+  "max_tokens": 4096,
+  "timeout_seconds": 180.0,
+  "order": "A then B",
+  "provider_entry_label_recorded": false,
+  "secrets_endpoint_headers_error_bodies_recorded": false
+ },
+ "preflight": {
+  "config_only_network_calls": 0,
+  "config_preflight_passed": true,
+  "effective_params": {
+   "model_a": {
+    "model": "deepseek-v4.1-flash-1214",
+    "temperature": 0.0,
+    "max_tokens": 4096,
+    "timeout_seconds": 180.0,
+    "config_source": "providers-file",
+    "endpoint_scheme": "https"
+   },
+   "model_b": {
+    "model": "qwen-max",
+    "temperature": 0.0,
+    "max_tokens": 4096,
+    "timeout_seconds": 180.0,
+    "config_source": "providers-file",
+    "endpoint_scheme": "https"
+   }
+  }
+ },
+ "execution": {
+  "mode": "reducer.py explicit real-model CLI (LT-WO-16A implementation); no code changes",
+  "execution_order": [
+   "model_a",
+   "model_b"
+  ],
+  "commands_executed": 2,
+  "command_template": [
+   "py -3.9 -B platform\\backend\\reducer.py --graph runs\\graph_smoke_v1\\graph.json --out-dir runs\\<lt16b_model_dir> --adapter real-model --allow-real-model --config-source providers-file --provider <authorized-provider-entry> --model <authorized-model> --temperature 0",
+   "No --max-tokens or --timeout-seconds passed: effective config defaults max_tokens=4096, timeout=180 s (verified in preflight).",
+   "Authorized provider entry label was used only in the actual command-line selection and is deliberately not recorded here or in any run artifact/log/README/receipt/evidence."
+  ],
+  "model_a": {
+   "command_start_local": "2026-12-18 15:20:23 +08:00",
+   "command_end_local": "2026-12-18 15:20:47 +08:00",
+   "wall_seconds": 24.2,
+   "exit_code": 0,
+   "stderr": "",
+   "out_dir": "runs/lt16b_model_a_v1"
+  },
+  "model_b": {
+   "command_start_local": "2026-12-18 15:20:57 +08:00",
+   "command_end_local": "2026-12-18 15:21:02 +08:00",
+   "wall_seconds": 5.3,
+   "exit_code": 0,
+   "stderr": "",
+   "out_dir": "runs/lt16b_model_b_v1"
+  },
+  "call_order_a_before_b": true,
+  "retries": 0,
+  "fallbacks": 0,
+  "preflight_network_calls": 0,
+  "note": "Each model command was executed exactly once (A then B). No retry, no model substitution, no automatic fallback, no additional model call. Preflight only loaded config in memory (0 network calls)."
+ },
+ "call_accounting": {
+  "authorized_total_calls": 2,
+  "executed_calls": 2,
+  "model_a_calls": 1,
+  "model_b_calls": 1,
+  "recorded_transport_attempts": 2,
+  "retries": 0,
+  "fallbacks": 0,
+  "substitutions": 0,
+  "both_models_distinct": true,
+  "call_ids_unique": true,
+  "order": "A then B",
+  "budget_remaining": 0,
+  "note": "No further real model call was made; A and B results are independent and neither substitutes the other."
+ },
+ "runs": {
+  "model_a": {
+   "run_id": "lt16b_model_a_v1",
+   "model": "deepseek-v4.1-flash-1214",
+   "files": {
+    "candidate_keep.json": {
+     "path": "candidate_keep.json",
+     "bytes": 1662,
+     "md5": "20348d4be23e341b5635c69cfc62e22d",
+     "sha256": "23dd8649cea46783eb2975277990223cc34f92753c66c2a17e1fbb753aa13b20"
+    },
+    "reducer_model_call.json": {
+     "path": "reducer_model_call.json",
+     "bytes": 2189,
+     "md5": "4e3989c22c599732483362d4ce49cd82",
+     "sha256": "19cd089cdcae21ac7303fc9f6480763a8e2ae264ddfaa1a79ecf560a2d7a98f0"
+    },
+    "reducer_prompt.txt": {
+     "path": "reducer_prompt.txt",
+     "bytes": 22683,
+     "md5": "281ee0dfb5c82024a6644b0d2a3a7e44",
+     "sha256": "fb9718c6026a5f669741ed7d144caf9d1f9db2fbe97a67d635d3f4155497b69c"
+    },
+    "reducer_raw_response.txt": {
+     "path": "reducer_raw_response.txt",
+     "bytes": 369,
+     "md5": "563b91e25324f5c9df05b0e93c19774b",
+     "sha256": "c95a866d77ea65e039e6f1b4c195df48cad62ea916d570c7fe8238bfc7bdb87b"
+    },
+    "validation.json": {
+     "path": "validation.json",
+     "bytes": 4824,
+     "md5": "e58f6b1c523881af9eed16f0ea05d61b",
+     "sha256": "234af69d0f1c5a28daebfe34ce3695608b4a575fcf03a2105c88f8fd9d1c5721"
+    }
+   },
+   "tree_sha256": "2a4ed64301687e217a00a6722caef9b35bad423c6797f13da362cf868166a3f8",
+   "call": {
+    "call_id": "llmcall-08f6beec428f",
+    "started_at": "2026-12-18T07:20:23.884Z",
+    "finished_at": "2026-12-18T07:20:47.394Z",
+    "latency_ms": 23510,
+    "http_status": 200,
+    "status": "ok",
+    "finish_reason": "stop",
+    "truncated": false,
+    "response_id": "b6ed4eae-19e9-933d-988e-ca959c8588ed",
+    "response_model": "deepseek-v4.1-flash-1214",
+    "usage": {
+     "available": true,
+     "completion_tokens": 2982,
+     "prompt_tokens": 6992,
+     "total_tokens": 9974
+    },
+    "config_source": "providers-file",
+    "transport": "urllib-http",
+    "adapter_provider_generic": "external-config",
+    "redaction": {
+     "applied": false,
+     "count": 0
+    },
+    "outcome": {
+     "error_codes": [],
+     "keep_count": 6,
+     "parse_ok": true,
+     "validation_status": "PASS",
+     "validation_valid": true
+    },
+    "attempt": 1,
+    "temperature": 0.0,
+    "max_tokens": 4096,
+    "prompt_sha256": "fb9718c6026a5f669741ed7d144caf9d1f9db2fbe97a67d635d3f4155497b69c",
+    "graph_sha256": "4121c5f2518b34fab71a60761ecea0231f89a0c8e901ae7fd01c9ed3e520db3d"
+   },
+   "keep": [
+    "wiki_rename102_v2-line-000033",
+    "wiki_rename102_v2-line-000034",
+    "wiki_rename102_v2-line-000035",
+    "wiki_rename102_v2-line-000036",
+    "wiki_rename102_v2-line-000037",
+    "wiki_rename102_v2-line-000038"
+   ],
+   "keep_count": 6,
+   "keep_source_lines": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "dropped_count": 64,
+   "rationale": "Keeps the pbt-03 round boundaries and the complete rename input sequence needed to reproduce the truncated-title failure with the problematic '<' input.",
+   "raw_keep": [
+    "wiki_rename102_v2-line-000033",
+    "wiki_rename102_v2-line-000034",
+    "wiki_rename102_v2-line-000035",
+    "wiki_rename102_v2-line-000036",
+    "wiki_rename102_v2-line-000037",
+    "wiki_rename102_v2-line-000038"
+   ],
+   "raw_rationale": "Keeps the pbt-03 round boundaries and the complete rename input sequence needed to reproduce the truncated-title failure with the problematic '<' input.",
+   "validation": {
+    "valid": true,
+    "status": "PASS",
+    "errors": [],
+    "checks": {
+     "parse": "PASS",
+     "context": "PASS",
+     "non_empty": "PASS",
+     "out_of_bounds": "PASS",
+     "duplicates": "PASS",
+     "order": "PASS",
+     "anchors": "PASS",
+     "action_guard": "PASS",
+     "pbt_boundary_guard": "PASS"
+    },
+    "guardrails": {
+     "evaluated": true,
+     "has_action_event": true,
+     "kept_action_count": 4,
+     "pbt_rounds_kept": {
+      "pbt-03": {
+       "kept_boundary_markers": [
+        "wiki_rename102_v2-line-000033",
+        "wiki_rename102_v2-line-000038"
+       ],
+       "kept_event_ids": [
+        "wiki_rename102_v2-line-000033",
+        "wiki_rename102_v2-line-000034",
+        "wiki_rename102_v2-line-000035",
+        "wiki_rename102_v2-line-000036",
+        "wiki_rename102_v2-line-000037",
+        "wiki_rename102_v2-line-000038"
+       ],
+       "unbounded": false
+      }
+     },
+     "unbounded_pbt_rounds": []
+    },
+    "events_total": 70,
+    "anchors_required": [
+     "wiki_rename102_v2-line-000033",
+     "wiki_rename102_v2-line-000036",
+     "wiki_rename102_v2-line-000038"
+    ],
+    "anchors_present": [
+     "wiki_rename102_v2-line-000033",
+     "wiki_rename102_v2-line-000036",
+     "wiki_rename102_v2-line-000038"
+    ]
+   },
+   "checks": {
+    "five_artifacts_exact": true,
+    "prompt_matches_frozen_baseline": true,
+    "prompt_sha_matches_call_and_candidate": true,
+    "graph_sha_matches_baseline": true,
+    "model_matches_authorized_and_consistent": true,
+    "response_model_matches_authorized": true,
+    "attempt_is_one": true,
+    "temperature_zero": true,
+    "max_tokens_4096": true,
+    "http_200": true,
+    "call_status_ok": true,
+    "finish_stop_not_truncated": true,
+    "usage_available_ints": true,
+    "latency_int_nonneg": true,
+    "config_source_and_transport_safe": true,
+    "call_schema_id": true,
+    "hashes_crossconsistent": true,
+    "candidate_mock_false": true,
+    "candidate_parse_ok": true,
+    "raw_json_parses_and_matches_candidate": true,
+    "raw_matches_validation_keep": true,
+    "validation_valid_and_pass": true,
+    "validation_9_checks_pass": true,
+    "anchors_present": true,
+    "action_guard_present": true,
+    "pbt_guard_present": true,
+    "real_model_scope": true,
+    "candidate_model_call_file": true
+   },
+   "all_checks_pass": true,
+   "leak_scan": {
+    "files": {},
+    "clean": true,
+    "patterns_checked": [
+     "authentication_header",
+     "authentication_scheme",
+     "config_path_or_file",
+     "credential_field_assignment",
+     "error_response_fields",
+     "key_like_token_shape",
+     "provider_cli_arg",
+     "provider_label_standalone",
+     "authorized_config_secret_endpoint_or_host"
+    ]
+   },
+   "raw_response": "{\"keep\":[\"wiki_rename102_v2-line-000033\",\"wiki_rename102_v2-line-000034\",\"wiki_rename102_v2-line-000035\",\"wiki_rename102_v2-line-000036\",\"wiki_rename102_v2-line-000037\",\"wiki_rename102_v2-line-000038\"],\"rationale\":\"Keeps the pbt-03 round boundaries and the complete rename input sequence needed to reproduce the truncated-title failure with the problematic '<' input.\"}",
+   "raw_response_sha256": "c95a866d77ea65e039e6f1b4c195df48cad62ea916d570c7fe8238bfc7bdb87b",
+   "candidate_rationale": "Keeps the pbt-03 round boundaries and the complete rename input sequence needed to reproduce the truncated-title failure with the problematic '<' input."
+  },
+  "model_b": {
+   "run_id": "lt16b_model_b_v1",
+   "model": "qwen-max",
+   "files": {
+    "candidate_keep.json": {
+     "path": "candidate_keep.json",
+     "bytes": 1561,
+     "md5": "a4549d2621fb65168d6df432603b3965",
+     "sha256": "167bdb88b338727a701fc14f28f13d14e6693ebeb3504aa1edb651f58a9bb26b"
+    },
+    "reducer_model_call.json": {
+     "path": "reducer_model_call.json",
+     "bytes": 2131,
+     "md5": "3074c1e191e38a89d6a21cd150f5ceca",
+     "sha256": "dbc9b2b537ca7d9a87410c275e47284088660311dc4b862e07601e4b66b29296"
+    },
+    "reducer_prompt.txt": {
+     "path": "reducer_prompt.txt",
+     "bytes": 22683,
+     "md5": "281ee0dfb5c82024a6644b0d2a3a7e44",
+     "sha256": "fb9718c6026a5f669741ed7d144caf9d1f9db2fbe97a67d635d3f4155497b69c"
+    },
+    "reducer_raw_response.txt": {
+     "path": "reducer_raw_response.txt",
+     "bytes": 323,
+     "md5": "cbf707936baf2d03992976025fab719c",
+     "sha256": "707826605b151707a4d5f16b1e2b2a5efc05fbbf35882041819efa9c0888a003"
+    },
+    "validation.json": {
+     "path": "validation.json",
+     "bytes": 4532,
+     "md5": "51341dd6f307b02af9da30e2afc2be49",
+     "sha256": "58a4668179fddc43a306ce8f0d9750b9ab084467a23ee528763afed5bcd66a56"
+    }
+   },
+   "tree_sha256": "80d65a6ac4b0a1b784feb04996d7511d353ff0e5674d7111f4fd2599c2656189",
+   "call": {
+    "call_id": "llmcall-760e21e379f0",
+    "started_at": "2026-12-18T07:20:57.963Z",
+    "finished_at": "2026-12-18T07:21:02.547Z",
+    "latency_ms": 4584,
+    "http_status": 200,
+    "status": "ok",
+    "finish_reason": "stop",
+    "truncated": false,
+    "response_id": "chatcmpl-56ec2614-dfee-9884-bd48-8096d79604c6",
+    "response_model": "qwen-max",
+    "usage": {
+     "available": true,
+     "completion_tokens": 99,
+     "prompt_tokens": 7788,
+     "total_tokens": 7887
+    },
+    "config_source": "providers-file",
+    "transport": "urllib-http",
+    "adapter_provider_generic": "external-config",
+    "redaction": {
+     "applied": false,
+     "count": 0
+    },
+    "outcome": {
+     "error_codes": [],
+     "keep_count": 3,
+     "parse_ok": true,
+     "validation_status": "PASS",
+     "validation_valid": true
+    },
+    "attempt": 1,
+    "temperature": 0.0,
+    "max_tokens": 4096,
+    "prompt_sha256": "fb9718c6026a5f669741ed7d144caf9d1f9db2fbe97a67d635d3f4155497b69c",
+    "graph_sha256": "4121c5f2518b34fab71a60761ecea0231f89a0c8e901ae7fd01c9ed3e520db3d"
+   },
+   "keep": [
+    "wiki_rename102_v2-line-000033",
+    "wiki_rename102_v2-line-000036",
+    "wiki_rename102_v2-line-000038"
+   ],
+   "keep_count": 3,
+   "keep_source_lines": [
+    33,
+    36,
+    38
+   ],
+   "dropped_count": 67,
+   "rationale": "The key_input event and the fail_boundary event are required to reproduce the bug. The round_start event is included as it is a required anchor and provides the necessary context for the PBT round.",
+   "raw_keep": [
+    "wiki_rename102_v2-line-000033",
+    "wiki_rename102_v2-line-000036",
+    "wiki_rename102_v2-line-000038"
+   ],
+   "raw_rationale": "The key_input event and the fail_boundary event are required to reproduce the bug. The round_start event is included as it is a required anchor and provides the necessary context for the PBT round.",
+   "validation": {
+    "valid": true,
+    "status": "PASS",
+    "errors": [],
+    "checks": {
+     "parse": "PASS",
+     "context": "PASS",
+     "non_empty": "PASS",
+     "out_of_bounds": "PASS",
+     "duplicates": "PASS",
+     "order": "PASS",
+     "anchors": "PASS",
+     "action_guard": "PASS",
+     "pbt_boundary_guard": "PASS"
+    },
+    "guardrails": {
+     "evaluated": true,
+     "has_action_event": true,
+     "kept_action_count": 1,
+     "pbt_rounds_kept": {
+      "pbt-03": {
+       "kept_boundary_markers": [
+        "wiki_rename102_v2-line-000033",
+        "wiki_rename102_v2-line-000038"
+       ],
+       "kept_event_ids": [
+        "wiki_rename102_v2-line-000033",
+        "wiki_rename102_v2-line-000036",
+        "wiki_rename102_v2-line-000038"
+       ],
+       "unbounded": false
+      }
+     },
+     "unbounded_pbt_rounds": []
+    },
+    "events_total": 70,
+    "anchors_required": [
+     "wiki_rename102_v2-line-000033",
+     "wiki_rename102_v2-line-000036",
+     "wiki_rename102_v2-line-000038"
+    ],
+    "anchors_present": [
+     "wiki_rename102_v2-line-000033",
+     "wiki_rename102_v2-line-000036",
+     "wiki_rename102_v2-line-000038"
+    ]
+   },
+   "checks": {
+    "five_artifacts_exact": true,
+    "prompt_matches_frozen_baseline": true,
+    "prompt_sha_matches_call_and_candidate": true,
+    "graph_sha_matches_baseline": true,
+    "model_matches_authorized_and_consistent": true,
+    "response_model_matches_authorized": true,
+    "attempt_is_one": true,
+    "temperature_zero": true,
+    "max_tokens_4096": true,
+    "http_200": true,
+    "call_status_ok": true,
+    "finish_stop_not_truncated": true,
+    "usage_available_ints": true,
+    "latency_int_nonneg": true,
+    "config_source_and_transport_safe": true,
+    "call_schema_id": true,
+    "hashes_crossconsistent": true,
+    "candidate_mock_false": true,
+    "candidate_parse_ok": true,
+    "raw_json_parses_and_matches_candidate": true,
+    "raw_matches_validation_keep": true,
+    "validation_valid_and_pass": true,
+    "validation_9_checks_pass": true,
+    "anchors_present": true,
+    "action_guard_present": true,
+    "pbt_guard_present": true,
+    "real_model_scope": true,
+    "candidate_model_call_file": true
+   },
+   "all_checks_pass": true,
+   "leak_scan": {
+    "files": {},
+    "clean": true,
+    "patterns_checked": [
+     "authentication_header",
+     "authentication_scheme",
+     "config_path_or_file",
+     "credential_field_assignment",
+     "error_response_fields",
+     "key_like_token_shape",
+     "provider_cli_arg",
+     "provider_label_standalone",
+     "authorized_config_secret_endpoint_or_host"
+    ]
+   },
+   "raw_response": "{\"keep\": [\"wiki_rename102_v2-line-000033\", \"wiki_rename102_v2-line-000036\", \"wiki_rename102_v2-line-000038\"], \"rationale\": \"The key_input event and the fail_boundary event are required to reproduce the bug. The round_start event is included as it is a required anchor and provides the necessary context for the PBT round.\"}",
+   "raw_response_sha256": "707826605b151707a4d5f16b1e2b2a5efc05fbbf35882041819efa9c0888a003",
+   "candidate_rationale": "The key_input event and the fail_boundary event are required to reproduce the bug. The round_start event is included as it is a required anchor and provides the necessary context for the PBT round."
+  }
+ },
+ "cross_run": {
+  "two_new_runs_only": true,
+  "call_ids_unique": true,
+  "a_before_b": true,
+  "prompt_identical_a_b": true,
+  "graph_identical_a_b": true,
+  "recorded_attempts_total": 2,
+  "commanded_calls": 2,
+  "retries": 0,
+  "fallbacks": 0,
+  "models_distinct": true,
+  "both_http_200": true,
+  "both_valid": true,
+  "keep_sets_differ": true,
+  "a_is_superset_of_b_anchors": true
+ },
+ "totals": {
+  "calls": 2,
+  "attempts": 2,
+  "retries": 0,
+  "fallbacks": 0,
+  "prompt_tokens": 14780,
+  "completion_tokens": 3081,
+  "total_tokens": 17861,
+  "latency_ms_sum": 28094,
+  "valid_candidates": 2,
+  "invalid_candidates": 0
+ },
+ "raw_responses": {
+  "model_a": {
+   "raw_response": "{\"keep\":[\"wiki_rename102_v2-line-000033\",\"wiki_rename102_v2-line-000034\",\"wiki_rename102_v2-line-000035\",\"wiki_rename102_v2-line-000036\",\"wiki_rename102_v2-line-000037\",\"wiki_rename102_v2-line-000038\"],\"rationale\":\"Keeps the pbt-03 round boundaries and the complete rename input sequence needed to reproduce the truncated-title failure with the problematic '<' input.\"}",
+   "sha256": "c95a866d77ea65e039e6f1b4c195df48cad62ea916d570c7fe8238bfc7bdb87b",
+   "bytes": 369
+  },
+  "model_b": {
+   "raw_response": "{\"keep\": [\"wiki_rename102_v2-line-000033\", \"wiki_rename102_v2-line-000036\", \"wiki_rename102_v2-line-000038\"], \"rationale\": \"The key_input event and the fail_boundary event are required to reproduce the bug. The round_start event is included as it is a required anchor and provides the necessary context for the PBT round.\"}",
+   "sha256": "707826605b151707a4d5f16b1e2b2a5efc05fbbf35882041819efa9c0888a003",
+   "bytes": 323
+  },
+  "note": "Raw responses are recorded verbatim here and in each run's reducer_raw_response.txt; both were scanned for authorized config secrets, endpoint/host, auth headers, provider entry label, error bodies and key-like tokens: none found."
+ },
+ "d10_assessment": {
+  "work_plan": "LLM-TR_10个工作日工作计划_v1_20261217.md §4 D10 验收必须逐项回答 (lines 118-126)",
+  "item_3_text": "至少 2 个模型的候选 keep 是否记录 token、耗时、原始响应与校验结果？",
+  "item_3_satisfied_by_lt16b": true,
+  "item_3_note": "Two real models (deepseek-v4.1-flash-1214, qwen-max) each made 1 call; keep lists, token usage, latency, raw responses, candidate/validation records, and PASS checks are recorded in the two run dirs. Both candidates are valid and distinct (A: 6 events lines 33-38; B: 3 anchor events 33/36/38).",
+  "item_5_text": "Oracle 是否给出具体 observed/expected/step/context？是否至少有一个负对照？",
+  "item_5_addressed_by_lt16b": false,
+  "item_5_satisfied_by_two_model_results": false,
+  "item_5_note": "LT-16B only runs reducer model calls; it does not run AVD/Replayer/Oracle and produces no Oracle verdict. The two model results cannot establish/satisfy D10 item 5 as written in the work plan. D10-5 must be assessed from separate existing Oracle positive evidence and negative-control evidence (e.g., prior real-device runs), which LT-16B did not rerun or alter.",
+  "mapping_note": "If the commander's 'D10 第 5 项' numbering refers to the multi-model requirement, that requirement corresponds to work-plan D10 item 3, which the two model results satisfy. This receipt states both mappings explicitly to avoid mis-claiming Oracle evidence.",
+  "explicit_answer": {
+   "if_item_5_means_work_plan_D10_5_oracle": "两模型结果不满足，也不涉及 D10 第 5 项。该工作计划的 D10 第 5 项问的是 Oracle observed/expected/step/context 与负对照；LT-16B 未运行 AVD/Replayer/Oracle，未产生任何 Oracle 判定或负对照，因此不能用本单模型结果声称满足 D10-5；D10-5 须依据既有 Oracle 证据单独核对。",
+   "if_item_5_means_multi_model_requirement": "若司令部所指‘第 5 项’实为多模型要求，则按工作计划对应 D10 第 3 项（至少 2 个模型候选 keep 记录 token/耗时/原始响应/校验结果），本次两次真实模型调用满足该要求（2 个模型、各自 1 次、均有效且候选不同）。",
+   "avoid_misclaim": "为避免把模型候选结果误当 Oracle 证据，回执与证据同时列出上述两种编号映射；LT-16B 未补造任何候选或 Oracle 结论。"
+  }
+ },
+ "existing_assets": {
+  "runs_pre_lt16b": 24,
+  "runs_post_lt16b": 26,
+  "new_runs": [
+   "lt16b_model_a_v1",
+   "lt16b_model_b_v1"
+  ],
+  "old_runs_key_all_equal": true,
+  "old_runs_full_equal": {
+   "lt11c_stage_b_real_v1": true,
+   "lt11c_stage_b_real_v1__device": true,
+   "lt15_repeat_real_v2": true,
+   "lt15_repeat_real_v2__device": true,
+   "lt13_device_replay_v81_negative_v1": true,
+   "lt15_repeat_real_v3": true,
+   "lt15_repeat_real_v3__device": true
+  },
+  "staging": [],
+  "uploads_equal": true,
+  "contracts_equal": true,
+  "packages_equal": true,
+  "experiments_equal": true,
+  "agentic_replayer_equal": true,
+  "device_equal": true,
+  "replayer_equal": true,
+  "lock_equal": true,
+  "lock": {
+   "exists": true,
+   "sha256": "d8acf78a815e03f37550a86387b953b674263b2a9f927dd44c4ec4fe706424f2"
+  },
+  "code_hashes_unchanged_from_lt16a": {
+   "platform/backend/llm_model_adapter.py": true,
+   "platform/backend/reducer.py": true,
+   "platform/backend/offline_dry_run.py": true,
+   "platform/backend/run_service.py": true,
+   "platform/backend/README.md": true,
+   "tests/test_platform_lt16a_llm_adapter.py": true,
+   "tests/test_platform_reducer.py": true
+  },
+  "code_hashes_current": {
+   "platform/backend/llm_model_adapter.py": "a8724d2708be97cd684b056b040834c247c880e8e01ed294203c68c3164f05e0",
+   "platform/backend/reducer.py": "a1881517151f1a400d85535d3e2d555752e2fbf3b4c5621fb1f00c9d303d5671",
+   "platform/backend/offline_dry_run.py": "92aff12ed00afb213bd6441c30681f8ae96f88a31feb914eb4fb001b9fd1a888",
+   "platform/backend/run_service.py": "97dc995e3f6678a2255d9bb0cae2e02de2fb91a9400e3b585a9eb3f6813d8251",
+   "platform/backend/README.md": "b808d9bfced64f7dc3dd46c7e7002a6953ad6a3ba19c769e16b123fad8c7592c",
+   "tests/test_platform_lt16a_llm_adapter.py": "edfc3d17ee8bd9148b3aafe0740ea4a2800df85ea5d9b99a56e4c04ac1bef99f",
+   "tests/test_platform_reducer.py": "dbd26727b02670b665f255dabc0d8ec875883cbf9a28028fcc5ca9cb7da328b4"
+  },
+  "concurrent_changes_outside_lt16b": {
+   "note": "Changes between LT-16A post snapshot (13:10:02) and LT-16B post-calls snapshot (15:21:36) outside LT-16B scope; LT-16B itself only created the two lt16b run dirs (and later its 3 docs).",
+   "lt16a_finalization_after_snapshot": {
+    "note": "LT-16A finalized its evidence/receipt/file-hashes after the LT-16A post snapshot; current hashes still match LT-WO-16A_FILE_HASHES.json (verified). Not an LT-16B change.",
+    "added_after_lt16a_snapshot": [
+     "LT-WO-16A_FILE_HASHES.json"
+    ],
+    "changed_after_lt16a_snapshot": [
+     "LT-WO-16A_EVIDENCE.json",
+     "LT-WO-16A_RECEIPT.md"
+    ],
+    "lt16a_docs_match_lt16a_manifest": true
+   },
+   "other_backend_changes": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   },
+   "web": {
+    "added": [
+     "dist.bak_lt17b_pre_20261218_dist/assets/detail-KOvXMjNl.css",
+     "dist.bak_lt17b_pre_20261218_dist/assets/format-Cwft5FgO.css",
+     "dist.bak_lt17b_pre_20261218_dist/assets/format.CFu88P9g.js",
+     "dist.bak_lt17b_pre_20261218_dist/assets/index-B5IfxRsy.css",
+     "dist.bak_lt17b_pre_20261218_dist/assets/index-BccYFea4.js",
+     "dist.bak_lt17b_pre_20261218_dist/assets/index-DoA8drdR.css",
+     "dist.bak_lt17b_pre_20261218_dist/assets/pages-index-index.DVBSyjZd.js",
+     "dist.bak_lt17b_pre_20261218_dist/assets/pages-runs-detail.BbCSafCZ.js",
+     "dist.bak_lt17b_pre_20261218_dist/assets/pages-runs-runs.CkrsDav6.js",
+     "dist.bak_lt17b_pre_20261218_dist/assets/replay-AHVrISyg.css",
+     "dist.bak_lt17b_pre_20261218_dist/assets/replay.D-YWcg0D.js",
+     "dist.bak_lt17b_pre_20261218_dist/assets/runs-BqDfW_7V.css",
+     "dist.bak_lt17b_pre_20261218_dist/assets/uni.3b2e2681.css",
+     "dist.bak_lt17b_pre_20261218_dist/index.html",
+     "dist.bak_lt17b_pre_20261218_dist/static/favicon.svg",
+     "dist/assets/detail-BshoTfcF.css",
+     "dist/assets/format.CfWBB5Io.js",
+     "dist/assets/index-B9UsAIX4.css",
+     "dist/assets/index-F6wkKjH4.js",
+     "dist/assets/pages-index-index.CDbqji2V.js",
+     "dist/assets/pages-runs-detail.CH53w4Hh.js",
+     "dist/assets/pages-runs-runs.D4uowZvh.js",
+     "dist/assets/replay.t6L_tPnP.js",
+     "docs/verify/LT-WO-17A_RECEIPT.md",
+     "docs/verify/LT-WO-17B_RECEIPT.md",
+     "docs/verify/lt17_capability_panel_desktop.png",
+     "docs/verify/lt17_capture.mjs",
+     "docs/verify/lt17_clean_state.json",
+     "docs/verify/lt17_demo_full_flow.mp4",
+     "docs/verify/lt17_demo_poster.png",
+     "docs/verify/lt17_demo_script.md",
+     "docs/verify/lt17_e2e_assertions.json",
+     "docs/verify/lt17_encode_video.py",
+     "docs/verify/lt17_file_hashes.json",
+     "docs/verify/lt17_health.json",
+     "docs/verify/lt17_probe_ui_defect.mjs",
+     "docs/verify/lt17_runA_overview_desktop.png",
+     "docs/verify/lt17_runA_overview_mobile.png",
+     "docs/verify/lt17_runA_replay_desktop.png",
+     "docs/verify/lt17_runA_replay_mobile.png",
+     "docs/verify/lt17_runA_screenshot_preview_desktop.png",
+     "docs/verify/lt17_runA_screenshot_preview_mobile.png",
+     "docs/verify/lt17_runA_top_desktop.png",
+     "docs/verify/lt17_runA_top_mobile.png",
+     "docs/verify/lt17_runA_xml_preview_desktop.png",
+     "docs/verify/lt17_runA_xml_preview_mobile.png",
+     "docs/verify/lt17_runC_overview_desktop.png",
+     "docs/verify/lt17_runC_overview_mobile.png",
+     "docs/verify/lt17_runC_replay_desktop.png",
+     "docs/verify/lt17_runC_replay_mobile.png",
+     "docs/verify/lt17_runC_screenshot_preview_desktop.png",
+     "docs/verify/lt17_runC_screenshot_preview_mobile.png",
+     "docs/verify/lt17_runC_top_desktop.png",
+     "docs/verify/lt17_runC_top_mobile.png",
+     "docs/verify/lt17_runC_xml_preview_desktop.png",
+     "docs/verify/lt17_runC_xml_preview_mobile.png",
+     "docs/verify/lt17_runs_list_desktop.png",
+     "docs/verify/lt17_runs_list_mobile.png",
+     "docs/verify/lt17_ui_defect_mobile_runA_detail_scrolled_right.png",
+     "docs/verify/lt17_ui_defect_mobile_runC_detail_scrolled_right.png",
+     "docs/verify/lt17_ui_defect_mobile_upload_api_card.png",
+     "docs/verify/lt17_ui_defect_mobile_upload_scrolled_right.png",
+     "docs/verify/lt17_ui_defect_report.json",
+     "docs/verify/lt17_upload_desktop.png",
+     "docs/verify/lt17_upload_mobile.png",
+     "docs/verify/lt17_upload_mobile_viewport.png",
+     "docs/verify/lt17b_backup_record.json",
+     "docs/verify/lt17b_build_record.json",
+     "docs/verify/lt17b_capability_1440.png",
+     "docs/verify/lt17b_capture.mjs",
+     "docs/verify/lt17b_clean_state.json",
+     "docs/verify/lt17b_compare_runA_390_before_after.png",
+     "docs/verify/lt17b_compare_runC_390_before_after.png",
+     "docs/verify/lt17b_compare_upload_390_before_after.png",
+     "docs/verify/lt17b_file_hashes.json",
+     "docs/verify/lt17b_regression.json",
+     "docs/verify/lt17b_runA_1440_full.png",
+     "docs/verify/lt17b_runA_1440_overview.png",
+     "docs/verify/lt17b_runA_1440_replay.png",
+     "docs/verify/lt17b_runA_1440_screenshot_preview.png",
+     "docs/verify/lt17b_runA_1440_top.png",
+     "docs/verify/lt17b_runA_1440_viewport.png",
+     "docs/verify/lt17b_runA_1440_xml_preview.png",
+     "docs/verify/lt17b_runA_360_full.png",
+     "docs/verify/lt17b_runA_360_viewport.png",
+     "docs/verify/lt17b_runA_390_full.png",
+     "docs/verify/lt17b_runA_390_screenshot_preview.png",
+     "docs/verify/lt17b_runA_390_viewport.png",
+     "docs/verify/lt17b_runA_390_xml_preview.png",
+     "docs/verify/lt17b_runC_1440_full.png",
+     "docs/verify/lt17b_runC_1440_overview.png",
+     "docs/verify/lt17b_runC_1440_replay.png",
+     "docs/verify/lt17b_runC_1440_screenshot_preview.png",
+     "docs/verify/lt17b_runC_1440_top.png",
+     "docs/verify/lt17b_runC_1440_viewport.png",
+     "docs/verify/lt17b_runC_1440_xml_preview.png",
+     "docs/verify/lt17b_runC_360_full.png",
+     "docs/verify/lt17b_runC_360_viewport.png",
+     "docs/verify/lt17b_runC_390_full.png",
+     "docs/verify/lt17b_runC_390_screenshot_preview.png",
+     "docs/verify/lt17b_runC_390_viewport.png",
+     "docs/verify/lt17b_runC_390_xml_preview.png",
+     "docs/verify/lt17b_runs_1440_full.png",
+     "docs/verify/lt17b_runs_360_full.png",
+     "docs/verify/lt17b_runs_390_full.png",
+     "docs/verify/lt17b_test_logs/node_replay.log",
+     "docs/verify/lt17b_test_logs/web_conda.log",
+     "docs/verify/lt17b_test_logs/web_py39.log",
+     "docs/verify/lt17b_test_results.json",
+     "docs/verify/lt17b_upload_1440_full.png",
+     "docs/verify/lt17b_upload_1440_viewport.png",
+     "docs/verify/lt17b_upload_360_full.png",
+     "docs/verify/lt17b_upload_360_viewport.png",
+     "docs/verify/lt17b_upload_390_full.png",
+     "docs/verify/lt17b_upload_390_viewport.png",
+     "src/pages/index/index.vue.bak_lt17b_pre_20261218_index_vue",
+     "src/pages/runs/detail.vue.bak_lt17b_pre_20261218_detail_vue"
+    ],
+    "removed": [
+     "dist/assets/detail-KOvXMjNl.css",
+     "dist/assets/format.CFu88P9g.js",
+     "dist/assets/index-B5IfxRsy.css",
+     "dist/assets/index-BccYFea4.js",
+     "dist/assets/pages-index-index.DVBSyjZd.js",
+     "dist/assets/pages-runs-detail.BbCSafCZ.js",
+     "dist/assets/pages-runs-runs.CkrsDav6.js",
+     "dist/assets/replay.D-YWcg0D.js"
+    ],
+    "changed": [
+     "dist/index.html",
+     "src/pages/index/index.vue",
+     "src/pages/runs/detail.vue"
+    ]
+   },
+   "platform_device": {
+    "added": [],
+    "removed": [],
+    "changed": []
+   },
+   "platform_backend_raw_diff_vs_lt16a_snapshot": {
+    "added": [
+     "LT-WO-16A_FILE_HASHES.json"
+    ],
+    "removed": [],
+    "changed": [
+     "LT-WO-16A_EVIDENCE.json",
+     "LT-WO-16A_RECEIPT.md"
+    ]
+   },
+   "tests": {
+    "added": [
+     "test_web_lt14.py.bak_lt17b_pre_20261218_test_web_lt14",
+     "test_web_lt15e.py.bak_lt17b_pre_20261218_test_web_lt15e",
+     "test_web_lt17b.py"
+    ],
+    "removed": [],
+    "changed": [
+     "test_web_lt14.py",
+     "test_web_lt15e.py"
+    ]
+   },
+   "tests_changes_by_lt16b": [],
+   "backend_code_changes_by_lt16b": [],
+   "concurrent_workstream_inferred": "LT-17B (web dist/src + tests backups) / LT-17A; not LT-16B"
+  }
+ },
+ "security_and_compliance": {
+  "provider_entry_label_recorded": false,
+  "provider_entry_usage": "command-line selection only (not printed or written to runs/README/receipt/logs/evidence)",
+  "model_names_recorded": [
+   "deepseek-v4.1-flash-1214",
+   "qwen-max"
+  ],
+  "note_on_model_b_name": "Model B's authorized model name qwen-max is recorded as required; the provider entry label itself is never recorded. Scan for standalone provider entry label (not part of the model name) in runs/docs returned zero hits.",
+  "credential_recorded": false,
+  "endpoint_host_url_recorded": false,
+  "authentication_headers_recorded": false,
+  "configuration_raw_recorded": false,
+  "error_response_content_recorded": false,
+  "error_response_note": "Both calls returned HTTP 200 with call.error=null; the error-response path was not exercised and no error response content exists in artifacts.",
+  "config_source_label": "providers-file",
+  "transport_label": "urllib-http",
+  "adapter_provider_label": "external-config (generic; real provider entry label not exposed)",
+  "prompt_frozen_sha256": "fb9718c6026a5f669741ed7d144caf9d1f9db2fbe97a67d635d3f4155497b69c",
+  "prompt_unchanged_vs_graph_smoke_baseline": true,
+  "graph_sha256": "4121c5f2518b34fab71a60761ecea0231f89a0c8e901ae7fd01c9ed3e520db3d",
+  "redaction_applied": {
+   "model_a": false,
+   "model_b": false
+  },
+  "run_artifact_leak_scan": {
+   "model_a": {
+    "files": {},
+    "clean": true,
+    "patterns_checked": [
+     "authentication_header",
+     "authentication_scheme",
+     "config_path_or_file",
+     "credential_field_assignment",
+     "error_response_fields",
+     "key_like_token_shape",
+     "provider_cli_arg",
+     "provider_label_standalone",
+     "authorized_config_secret_endpoint_or_host"
+    ]
+   },
+   "model_b": {
+    "files": {},
+    "clean": true,
+    "patterns_checked": [
+     "authentication_header",
+     "authentication_scheme",
+     "config_path_or_file",
+     "credential_field_assignment",
+     "error_response_fields",
+     "key_like_token_shape",
+     "provider_cli_arg",
+     "provider_label_standalone",
+     "authorized_config_secret_endpoint_or_host"
+    ]
+   }
+  },
+  "docs_leak_scan": "See LT-WO-16B_FILE_HASHES.json final checks: standalone provider entry label, authorized config key/endpoint/host, auth headers, error bodies, config raw and key-like tokens are absent from LT-WO-16B docs.",
+  "no_code_changes": {
+   "platform/backend/llm_model_adapter.py": true,
+   "platform/backend/reducer.py": true,
+   "platform/backend/offline_dry_run.py": true,
+   "platform/backend/run_service.py": true,
+   "platform/backend/README.md": true,
+   "tests/test_platform_lt16a_llm_adapter.py": true,
+   "tests/test_platform_reducer.py": true
+  },
+  "no_device_or_services": true,
+  "no_backups_needed": true
+ },
+ "deliverables": {
+  "runs": [
+   "runs/lt16b_model_a_v1/",
+   "runs/lt16b_model_b_v1/"
+  ],
+  "docs": [
+   "platform/backend/LT-WO-16B_RECEIPT.md",
+   "platform/backend/LT-WO-16B_EVIDENCE.json",
+   "platform/backend/LT-WO-16B_FILE_HASHES.json"
+  ],
+  "new_dirs_count": 2,
+  "existing_files_modified": [],
+  "new_code_or_test_files": [],
+  "note": "LT-16B added only the two run dirs and the three LT-16B docs; no code, README, test, contract, device, web, historical run or config file was modified."
+ },
+ "final_clean_state_precheck": {
+  "runs_count": 26,
+  "staging": [],
+  "lock": {
+   "exists": true,
+   "sha256": "d8acf78a815e03f37550a86387b953b674263b2a9f927dd44c4ec4fe706424f2"
+  },
+  "code_unchanged": true
+ },
+ "limitations": [
+  "Two authorized calls exactly; no retry/fallback/model substitution; no further calls made or authorized by this receipt.",
+  "Provider entry label is intentionally omitted from all records; model B's model name qwen-max contains part of that string and is recorded because model names are required.",
+  "D10 work-plan item 5 (Oracle positive/negative control) is not addressed by LT-16B; the model results do not create Oracle evidence. Multi-model work-plan item 3 is satisfied.",
+  "No provider compatibility defect was observed for these two HTTPS OpenAI-compatible calls; both returned HTTP 200, finish_reason=stop, usage with prompt/completion/total tokens, and strict JSON keep lists that passed deterministic validation.",
+  "No AVD/device/Replayer/Oracle/backend service was started; no historical run or contract was touched."
+ ]
+}

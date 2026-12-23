@@ -1,0 +1,59 @@
+{
+  "app_package": "net.gsantner.markor",
+  "assertion_mode": "new_file_dialog_type_suffix",
+  "binding_policy": {
+    "action_target_equals_assertion_object": true,
+    "assertion_rule": "After replay, replay_after.xml must show the open Markor new-file dialog (new_file_dialog__root), Type spinner text todo.txt, and extension EditText new_file_dialog__ext. todo.txt must map to .todo.txt; observed .md is TARGET_VIOLATION. Closed dialog or Type!=todo.txt is fail-closed PRECONDITION_MISSING; .todo.txt is NOT_REPRODUCED.",
+    "require_dialog_open_for_assertion": true,
+    "require_markor_package": true
+  },
+  "binding_profile": "clean_reset_markor2199_seed_md_todo",
+  "contract_id": "markor2199_lt28_v1_clean_reset",
+  "contract_version": "lt28-markor-1",
+  "expected": {
+    "bug_suffix": ".md",
+    "expected_suffix": ".todo.txt",
+    "file_type": "todo.txt"
+  },
+  "observation": {
+    "event_id": "markor2199_lt28_v1-line-000009",
+    "note": "Recording has no post-action XML; platform replay captures replay_after.xml for independent Oracle.",
+    "recorded_screenshot": "screenshots/screenshot-0-075054856.png",
+    "state": "fail",
+    "step": 9
+  },
+  "oracle_kind": "markor_file_type_suffix",
+  "pbt_id": "pbt-01",
+  "reset_baseline": {
+    "app_package": "net.gsantner.markor",
+    "expected_seed_files": [
+      "Hello.md",
+      "Hello3.md",
+      "QuickNote.md"
+    ],
+    "fab_resource_id": "net.gsantner.markor:id/fab_add_new_item",
+    "new_file_dialog_closed": true
+  },
+  "schema": "llm-tr-oracle-input-1",
+  "target_action": {
+    "action_target_evidence": {
+      "note": "Kea2 pre-click screenshot for trace line 8 shows the open Type dropdown with todo.txt at the click point [474,993]; the same dropdown is the assertion target Type=todo.txt.",
+      "screenshot": "screenshots/screenshot-0-075050823.png"
+    },
+    "event_id": "markor2199_lt28_v1-line-000008",
+    "intended_target": {
+      "resource_id": "android:id/text1",
+      "role": "file_type_option",
+      "text": "todo.txt"
+    },
+    "method": "click",
+    "point": [
+      474.0,
+      993.0
+    ],
+    "step": 8
+  },
+  "target_bug": "Markor #2199: after the new-file dialog is reopened, Type remains todo.txt but the extension field falls back to .md; re-selecting todo.txt does not update the extension to .todo.txt.",
+  "target_property": "markor2199_lt28_single_attempt.Markor.test_change_file_when_creating",
+  "trace_id": "markor2199_lt28_v1"
+}

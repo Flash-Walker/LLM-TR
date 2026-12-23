@@ -1,0 +1,63 @@
+{
+ "schema": "llm-tr-lt16a-backup-record-1",
+ "task": "LT-WO-16A",
+ "created_at": "2026-12-18T12:44:51+08:00",
+ "note": "All existing files modified by LT-WO-16A were copied before editing as <file>.bak_lt16a_pre_20261218_*. New files require no backup. No real provider config/key was read or copied.",
+ "files": [
+  {
+   "path": "platform/backend/reducer.py",
+   "bytes": 54723,
+   "md5": "f91df1e2d3f9c74b7fd1114104683d17",
+   "sha256": "8be432a02d9c0418ac344876516f749c195eae5a8cb425e14d00a025ae02adde",
+   "backup_path": "platform/backend/reducer.py.bak_lt16a_pre_20261218_reducer",
+   "backup_bytes": 54723,
+   "backup_md5": "f91df1e2d3f9c74b7fd1114104683d17",
+   "backup_sha256": "8be432a02d9c0418ac344876516f749c195eae5a8cb425e14d00a025ae02adde",
+   "identical": true
+  },
+  {
+   "path": "platform/backend/offline_dry_run.py",
+   "bytes": 6059,
+   "md5": "d971e420fb618385277ad0358e401e1b",
+   "sha256": "bb60dfbfec528e7e3b503e917eeb9e3b1bf07b45df00ea5bed9b12e7a9af38a7",
+   "backup_path": "platform/backend/offline_dry_run.py.bak_lt16a_pre_20261218_offline_dry_run",
+   "backup_bytes": 6059,
+   "backup_md5": "d971e420fb618385277ad0358e401e1b",
+   "backup_sha256": "bb60dfbfec528e7e3b503e917eeb9e3b1bf07b45df00ea5bed9b12e7a9af38a7",
+   "identical": true
+  },
+  {
+   "path": "platform/backend/run_service.py",
+   "bytes": 140806,
+   "md5": "e5536a657af2581a518061ae28ecbff7",
+   "sha256": "ae9de2613ea8af935d7270f2c1a3a1fdece0fe30257559ee84512cacf4258854",
+   "backup_path": "platform/backend/run_service.py.bak_lt16a_pre_20261218_run_service",
+   "backup_bytes": 140806,
+   "backup_md5": "e5536a657af2581a518061ae28ecbff7",
+   "backup_sha256": "ae9de2613ea8af935d7270f2c1a3a1fdece0fe30257559ee84512cacf4258854",
+   "identical": true
+  },
+  {
+   "path": "platform/backend/README.md",
+   "bytes": 150006,
+   "md5": "e5c2bc5c3cbf578a5397a83880ab18a7",
+   "sha256": "1fa3e3bb057dd2117b73bb6bc14ad41fdf98e82527d7d96d4c647cbbd6ae3fed",
+   "backup_path": "platform/backend/README.md.bak_lt16a_pre_20261218_readme",
+   "backup_bytes": 150006,
+   "backup_md5": "e5c2bc5c3cbf578a5397a83880ab18a7",
+   "backup_sha256": "1fa3e3bb057dd2117b73bb6bc14ad41fdf98e82527d7d96d4c647cbbd6ae3fed",
+   "identical": true
+  },
+  {
+   "path": "tests/test_platform_reducer.py",
+   "bytes": 33195,
+   "md5": "f3f94b493346a021790f1d0ebf04ab5a",
+   "sha256": "dd1e69ce4b607df92326aa462fcbdf0c03fe70a6d19fb6776f60b4fb3d2ffe2c",
+   "backup_path": "tests/test_platform_reducer.py.bak_lt16a_pre_20261218_reducer_tests",
+   "backup_bytes": 33195,
+   "backup_md5": "f3f94b493346a021790f1d0ebf04ab5a",
+   "backup_sha256": "dd1e69ce4b607df92326aa462fcbdf0c03fe70a6d19fb6776f60b4fb3d2ffe2c",
+   "identical": true
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "lt20c-backup-manifest-1",
+  "file": "D:\\KEA\\LLM-TR\\platform\\device\\device_replay.py",
+  "backup_path": "D:\\KEA\\LLM-TR\\platform\\device\\device_replay.py.bak_lt20c_pre_20261222_profile_gate",
+  "original_sha256": "4e43f81dd70f10d009a75bf223cb8520578633645fb43ba868d6b4c561d49692",
+  "original_md5": "a3160e2c5eeba0968aa8c24d3bd77a12",
+  "current_sha256": "4e62eba9ef174f0e25d6066439e2cf94e9c0f054ccd5ba05ebcee1c6a84779ca",
+  "current_md5": "7e0a4908dab09e323bee356cfb8b32a9",
+  "reason": "profile gate: accept frozen baseline package profile_hash (full-object) only when stored hash recomputes; still enforce stable-field comparison"
+}

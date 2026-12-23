@@ -1,0 +1,934 @@
+{
+ "schema": "llm-tr-lt15c-file-hashes-1",
+ "task": "LT-WO-15C",
+ "generated_at": "2026-12-18T11:27:27+08:00",
+ "result": "PASS (no real device/AVD/Replayer/LLM executed; no LT-15D rerun)",
+ "scope": "platform/backend/ + related backend tests + platform/backend/README.md + verification/receipt docs; no web/ or protected runs/device/contracts changes",
+ "changed_existing_files": [
+  {
+   "path": "platform/backend/api.py",
+   "pre_bytes": 22402,
+   "pre_md5": "e22a6791e35330ae95540ee433a440cf",
+   "pre_sha256": "474e8345ef1b17f9fb0d1fb7ba296a01ce4ba626be1aed3c4af333b068b96d8f",
+   "backup_path": "platform/backend/api.py.bak_lt15c_pre_20261218_api",
+   "backup_md5": "e22a6791e35330ae95540ee433a440cf",
+   "backup_sha256": "474e8345ef1b17f9fb0d1fb7ba296a01ce4ba626be1aed3c4af333b068b96d8f",
+   "backup_identical_to_pre": true,
+   "current_bytes": 32402,
+   "current_md5": "57a7ae47c702822437c64e1af8c8a840",
+   "current_sha256": "f508d60e96da291b92df0b8d3fc2003f45e2b0e5795e59680800b122d1c2abfd",
+   "modified_since_backup": true,
+   "note": "backup created before editing"
+  },
+  {
+   "path": "platform/backend/run_service.py",
+   "pre_bytes": 132973,
+   "pre_md5": "e9ff040c0ec60f370778da5a2ccd13b1",
+   "pre_sha256": "2617bf1a361afdd31e6de0b5457cb8c727befc3b8255399aa482e3c498ff87cc",
+   "backup_path": "platform/backend/run_service.py.bak_lt15c_pre_20261218_run_service",
+   "backup_md5": "e9ff040c0ec60f370778da5a2ccd13b1",
+   "backup_sha256": "2617bf1a361afdd31e6de0b5457cb8c727befc3b8255399aa482e3c498ff87cc",
+   "backup_identical_to_pre": true,
+   "current_bytes": 140806,
+   "current_md5": "e5536a657af2581a518061ae28ecbff7",
+   "current_sha256": "ae9de2613ea8af935d7270f2c1a3a1fdece0fe30257559ee84512cacf4258854",
+   "modified_since_backup": true,
+   "note": "backup created before editing"
+  },
+  {
+   "path": "platform/backend/README.md",
+   "pre_bytes": 130645,
+   "pre_md5": "c0e1e4f78dfd3e874f7e67ea029e3bad",
+   "pre_sha256": "a61960c6e4e12a32e2edf0aadd15d011a91ff1f98ffd67e96fc42e70a1d39b5e",
+   "backup_path": "platform/backend/README.md.bak_lt15c_pre_20261218_readme",
+   "backup_md5": "c0e1e4f78dfd3e874f7e67ea029e3bad",
+   "backup_sha256": "a61960c6e4e12a32e2edf0aadd15d011a91ff1f98ffd67e96fc42e70a1d39b5e",
+   "backup_identical_to_pre": true,
+   "current_bytes": 150006,
+   "current_md5": "e5c2bc5c3cbf578a5397a83880ab18a7",
+   "current_sha256": "1fa3e3bb057dd2117b73bb6bc14ad41fdf98e82527d7d96d4c647cbbd6ae3fed",
+   "modified_since_backup": true,
+   "note": "backup created before editing"
+  },
+  {
+   "path": "tests/test_platform_api.py",
+   "pre_bytes": 104370,
+   "pre_md5": "7a11233d80cb801d21352730ffbd2879",
+   "pre_sha256": "bf426d6ae6f158818057e2e92fc45be0ca4521fbeb7b0d08a26817078fb29a99",
+   "backup_path": "tests/test_platform_api.py.bak_lt15c_pre_20261218_api",
+   "backup_md5": "7a11233d80cb801d21352730ffbd2879",
+   "backup_sha256": "bf426d6ae6f158818057e2e92fc45be0ca4521fbeb7b0d08a26817078fb29a99",
+   "backup_identical_to_pre": true,
+   "current_bytes": 109440,
+   "current_md5": "f2cce2484149703e42d9683ab9f77e17",
+   "current_sha256": "684126dc6d95b50aa248ebb3a3547c16add26a4bc525a1f69314d991afc43c3e",
+   "modified_since_backup": true,
+   "note": "backup created before editing"
+  },
+  {
+   "path": "tests/test_platform_replay_jobs.py",
+   "pre_bytes": 104071,
+   "pre_md5": "d32b0605d66c8c19615375e4f4a8d428",
+   "pre_sha256": "0e06f24bb4a642aa7c2f7082fdf428504cfdbc73303524da00ed54f18165641b",
+   "backup_path": "tests/test_platform_replay_jobs.py.bak_lt15c_pre_20261218_replay_jobs",
+   "backup_md5": "d32b0605d66c8c19615375e4f4a8d428",
+   "backup_sha256": "0e06f24bb4a642aa7c2f7082fdf428504cfdbc73303524da00ed54f18165641b",
+   "backup_identical_to_pre": true,
+   "current_bytes": 106478,
+   "current_md5": "c33f9bea590d1ca7baeab7250d0c46d7",
+   "current_sha256": "c7f4f44e432fdf52984701337b5976f7d0e299add550fe33afe64cded61f0ac0",
+   "modified_since_backup": true,
+   "note": "backup created before editing"
+  },
+  {
+   "path": "tests/test_platform_local_replay_adapter.py",
+   "pre_bytes": 91052,
+   "pre_md5": "b854a7a43bed234613ccb8def7c34ed7",
+   "pre_sha256": "33f38e02346ad9e17f46c00b91e18e1edb3bf3612f5c897381197211f2db1337",
+   "backup_path": "tests/test_platform_local_replay_adapter.py.bak_lt15c_pre_20261218_local_adapter",
+   "backup_md5": "b854a7a43bed234613ccb8def7c34ed7",
+   "backup_sha256": "33f38e02346ad9e17f46c00b91e18e1edb3bf3612f5c897381197211f2db1337",
+   "backup_identical_to_pre": true,
+   "current_bytes": 91270,
+   "current_md5": "68f5ffd859fa4a7d6897eb52235481f9",
+   "current_sha256": "29bc491e481901f3937771f70e48d2697952ae7703a9df945259611510ad6f53",
+   "modified_since_backup": true,
+   "note": "backup created before editing"
+  },
+  {
+   "path": "tests/test_platform_lt11c.py",
+   "pre_bytes": 62206,
+   "pre_md5": "f3da000ee18430e016e31b7ce72352b8",
+   "pre_sha256": "8518106c48f3a8773b619db69c9a2229c4d73ea3579eadabd603a3a5c5fba3b6",
+   "backup_path": "tests/test_platform_lt11c.py.bak_lt15c_pre_20261218_lt11c",
+   "backup_md5": "f3da000ee18430e016e31b7ce72352b8",
+   "backup_sha256": "8518106c48f3a8773b619db69c9a2229c4d73ea3579eadabd603a3a5c5fba3b6",
+   "backup_identical_to_pre": true,
+   "current_bytes": 62619,
+   "current_md5": "3b5eb702d3bbcfacf9debe3cc7735644",
+   "current_sha256": "ec0d0d0bfdc0805db79533020b33f635326c514d9fd1321cbe1b591c0951d8a0",
+   "modified_since_backup": true,
+   "note": "backup created before editing"
+  },
+  {
+   "path": "tests/test_web_lt14.py",
+   "pre_bytes": 24273,
+   "pre_md5": "067dc772911e82bacfd9d5175e2d3182",
+   "pre_sha256": "ed5416a1fb43e2e0f688c951eb337686615d7a02324dc768e615baf19e5d9d9d",
+   "backup_path": "tests/test_web_lt14.py.bak_lt15c_pre_20261218_web_lt14",
+   "backup_md5": "067dc772911e82bacfd9d5175e2d3182",
+   "backup_sha256": "ed5416a1fb43e2e0f688c951eb337686615d7a02324dc768e615baf19e5d9d9d",
+   "backup_identical_to_pre": true,
+   "current_bytes": 25543,
+   "current_md5": "5d7595492e0d2f2605286d66e7fb93ca",
+   "current_sha256": "7615ed8609640112791d974484067337fe5d3b2bee601ac50b09586f7d7cdab8",
+   "modified_since_backup": true,
+   "note": "created immediately before the LT-WO-15C guard compatibility update (after initial 7 backups, before editing this file)"
+  }
+ ],
+ "new_files": [
+  {
+   "path": "platform/backend/runs_root_lock.py",
+   "bytes": 14915,
+   "md5": "c3f09d1ec53f52ca62c5696f9d12a9c5",
+   "sha256": "7e66796c50d9bc4dbc6b458dd6095a070e1224a2ed08fc36cf30115c920a5a81"
+  },
+  {
+   "path": "tests/test_platform_lt15c_lock_readonly.py",
+   "bytes": 38103,
+   "md5": "0f741c41970cb21578b42037c68c4f52",
+   "sha256": "41b59172eb93cbd8460d9d4b0a2f71c36ede28cad87bfac167dae3cb89da84dd"
+  },
+  {
+   "path": "platform/backend/LT-WO-15C_BACKUP_RECORD.json",
+   "bytes": 7511,
+   "md5": "1a5926183cf86abbb3e77d9df8177d42",
+   "sha256": "ce3ca61f819c78aa48f20f9e80884d43ab122efe8b0bcfa37ff85875e045b4d2"
+  },
+  {
+   "path": "platform/backend/LT-WO-15C_EVIDENCE.json",
+   "bytes": 38588,
+   "md5": "50c957d7243516ea5e3215520e165bef",
+   "sha256": "f50d1026c97de58fb3f1a97be3d5046179f97406dcf7eaea36dd341b26013a4e"
+  },
+  {
+   "path": "platform/backend/LT-WO-15C_VERIFICATION.md",
+   "bytes": 20893,
+   "md5": "c8c47dbe086ec17d22466bfd4de0a3af",
+   "sha256": "e915f698cb7816b6305a166f4e639c109b8b5fd0c9c15fa04ee37e8b16c27a40"
+  },
+  {
+   "path": "platform/backend/LT-WO-15C_RECEIPT.md",
+   "bytes": 16222,
+   "md5": "73afc9aed4ecd78cb2cb704398065156",
+   "sha256": "ba964e7dea4678c1196878028ca3bd791e8ec44a8f67c67b210fc4365aadabde"
+  },
+  {
+   "path": "platform/backend/lt15c_test_logs/clean_backend_anaconda.log",
+   "bytes": 302,
+   "md5": "2c18425e7fc07b8597032e34498738d4",
+   "sha256": "0574752a51dafb21fbfdd8fd0368e4626d4c2d760efe59eb67a6810664da9bdc"
+  },
+  {
+   "path": "platform/backend/lt15c_test_logs/clean_backend_py39.log",
+   "bytes": 289,
+   "md5": "d54bd060d06a0944fd1e6d0d6df4b8d2",
+   "sha256": "b1328242acc61c70ff0a9997cf261bd0f2d2f30754e274f1a0a73e0db6ad3426"
+  },
+  {
+   "path": "platform/backend/lt15c_test_logs/clean_lt15c_py39.log",
+   "bytes": 115,
+   "md5": "b0ff8275e2a24926d3fbce7cdcffdee3",
+   "sha256": "2a94e0fdb1f7a5cf301b25cb7eae02749ee9e5609d500896fe910d4b46e4bfa7"
+  },
+  {
+   "path": "platform/backend/lt15c_test_logs/clean_orig55_api_lt11c.log",
+   "bytes": 160,
+   "md5": "b51b40fa7e50c82854121f5125f30582",
+   "sha256": "420a1bf6bb3f5b9776708ac86ed9b5c0804c76acf68b4b7003f66f9ef48e614d"
+  },
+  {
+   "path": "platform/backend/lt15c_test_logs/clean_orig55_replay_local_lt11c.log",
+   "bytes": 160,
+   "md5": "2f961c2f9fced94f6fe37fe7110107c8",
+   "sha256": "efcc68e5d6835fb25b30d8d1e5e32ce09013b7a034a774a64156205c9555a75b"
+  },
+  {
+   "path": "platform/backend/lt15c_test_logs/clean_web27_anaconda.log",
+   "bytes": 131,
+   "md5": "d524fc2fd0097f02cff7424cd07614a5",
+   "sha256": "02f1f771e1cd217777080f0b41af27d763883db4f490881461121f3a3ef7b2d6"
+  },
+  {
+   "path": "platform/backend/lt15c_test_logs/clean_web27_py39.log",
+   "bytes": 131,
+   "md5": "832c7570ee7884a8d05026bbf4dc5692",
+   "sha256": "23ae0ab6072796af12299a65e513cd3f44f475b5181ffccdc22ee5171bdab7c7"
+  },
+  {
+   "path": "platform/backend/lt15c_test_logs/clean_web31_py39.log",
+   "bytes": 135,
+   "md5": "b8e0161f8a3bb3e068081f60c0e80735",
+   "sha256": "c82d9229db09d9acafd499c45d329854c320823898811da1166812ade0107d65"
+  }
+ ],
+ "new_files_note": "LT-WO-15A incident files (LT-WO-15A_INCIDENT_*), LT-WO-15B's tests/test_web_lt15b.py and web files are prior-session artifacts, not LT-WO-15C new files; unchanged by LT-WO-15C.",
+ "backup_record": {
+  "path": "platform/backend/LT-WO-15C_BACKUP_RECORD.json",
+  "bytes": 7511,
+  "md5": "1a5926183cf86abbb3e77d9df8177d42",
+  "sha256": "ce3ca61f819c78aa48f20f9e80884d43ab122efe8b0bcfa37ff85875e045b4d2"
+ },
+ "key_code_and_docs": {
+  "platform/backend/runs_root_lock.py": {
+   "path": "platform/backend/runs_root_lock.py",
+   "bytes": 14915,
+   "md5": "c3f09d1ec53f52ca62c5696f9d12a9c5",
+   "sha256": "7e66796c50d9bc4dbc6b458dd6095a070e1224a2ed08fc36cf30115c920a5a81"
+  },
+  "platform/backend/run_service.py": {
+   "path": "platform/backend/run_service.py",
+   "bytes": 140806,
+   "md5": "e5536a657af2581a518061ae28ecbff7",
+   "sha256": "ae9de2613ea8af935d7270f2c1a3a1fdece0fe30257559ee84512cacf4258854"
+  },
+  "platform/backend/api.py": {
+   "path": "platform/backend/api.py",
+   "bytes": 32402,
+   "md5": "57a7ae47c702822437c64e1af8c8a840",
+   "sha256": "f508d60e96da291b92df0b8d3fc2003f45e2b0e5795e59680800b122d1c2abfd"
+  },
+  "platform/backend/README.md": {
+   "path": "platform/backend/README.md",
+   "bytes": 150006,
+   "md5": "e5c2bc5c3cbf578a5397a83880ab18a7",
+   "sha256": "1fa3e3bb057dd2117b73bb6bc14ad41fdf98e82527d7d96d4c647cbbd6ae3fed"
+  },
+  "tests/test_platform_lt15c_lock_readonly.py": {
+   "path": "tests/test_platform_lt15c_lock_readonly.py",
+   "bytes": 38103,
+   "md5": "0f741c41970cb21578b42037c68c4f52",
+   "sha256": "41b59172eb93cbd8460d9d4b0a2f71c36ede28cad87bfac167dae3cb89da84dd"
+  },
+  "tests/test_platform_api.py": {
+   "path": "tests/test_platform_api.py",
+   "bytes": 109440,
+   "md5": "f2cce2484149703e42d9683ab9f77e17",
+   "sha256": "684126dc6d95b50aa248ebb3a3547c16add26a4bc525a1f69314d991afc43c3e"
+  },
+  "tests/test_platform_replay_jobs.py": {
+   "path": "tests/test_platform_replay_jobs.py",
+   "bytes": 106478,
+   "md5": "c33f9bea590d1ca7baeab7250d0c46d7",
+   "sha256": "c7f4f44e432fdf52984701337b5976f7d0e299add550fe33afe64cded61f0ac0"
+  },
+  "tests/test_platform_local_replay_adapter.py": {
+   "path": "tests/test_platform_local_replay_adapter.py",
+   "bytes": 91270,
+   "md5": "68f5ffd859fa4a7d6897eb52235481f9",
+   "sha256": "29bc491e481901f3937771f70e48d2697952ae7703a9df945259611510ad6f53"
+  },
+  "tests/test_platform_lt11c.py": {
+   "path": "tests/test_platform_lt11c.py",
+   "bytes": 62619,
+   "md5": "3b5eb702d3bbcfacf9debe3cc7735644",
+   "sha256": "ec0d0d0bfdc0805db79533020b33f635326c514d9fd1321cbe1b591c0951d8a0"
+  },
+  "tests/test_web_lt14.py": {
+   "path": "tests/test_web_lt14.py",
+   "bytes": 25543,
+   "md5": "5d7595492e0d2f2605286d66e7fb93ca",
+   "sha256": "7615ed8609640112791d974484067337fe5d3b2bee601ac50b09586f7d7cdab8"
+  },
+  "platform/backend/LT-WO-15C_EVIDENCE.json": {
+   "path": "platform/backend/LT-WO-15C_EVIDENCE.json",
+   "bytes": 38588,
+   "md5": "50c957d7243516ea5e3215520e165bef",
+   "sha256": "f50d1026c97de58fb3f1a97be3d5046179f97406dcf7eaea36dd341b26013a4e"
+  },
+  "platform/backend/LT-WO-15C_VERIFICATION.md": {
+   "path": "platform/backend/LT-WO-15C_VERIFICATION.md",
+   "bytes": 20893,
+   "md5": "c8c47dbe086ec17d22466bfd4de0a3af",
+   "sha256": "e915f698cb7816b6305a166f4e639c109b8b5fd0c9c15fa04ee37e8b16c27a40"
+  },
+  "platform/backend/LT-WO-15C_RECEIPT.md": {
+   "path": "platform/backend/LT-WO-15C_RECEIPT.md",
+   "bytes": 16222,
+   "md5": "73afc9aed4ecd78cb2cb704398065156",
+   "sha256": "ba964e7dea4678c1196878028ca3bd791e8ec44a8f67c67b210fc4365aadabde"
+  }
+ },
+ "test_results": [
+  {
+   "suite": "LT-WO-15C new regression",
+   "interpreter": "Python 3.9.13",
+   "command": "py -3.9 -B -m unittest tests.test_platform_lt15c_lock_readonly",
+   "ran": 11,
+   "passed": 11,
+   "failed": 0,
+   "skipped": 0,
+   "duration_s": 7.095,
+   "rc": 0,
+   "log": "platform/backend/lt15c_test_logs/clean_lt15c_py39.log",
+   "log_bytes": 115,
+   "log_md5": "b0ff8275e2a24926d3fbce7cdcffdee3",
+   "log_sha256": "2a94e0fdb1f7a5cf301b25cb7eae02749ee9e5609d500896fe910d4b46e4bfa7"
+  },
+  {
+   "suite": "backend full",
+   "interpreter": "Python 3.9.13",
+   "command": "py -3.9 -B -m unittest tests.test_p0 tests.test_kea2_adapter tests.test_platform_graph tests.test_platform_reducer tests.test_platform_api tests.test_platform_replay_jobs tests.test_platform_local_replay_adapter tests.test_platform_lt11c tests.test_platform_lt15c_lock_readonly",
+   "ran": 183,
+   "passed": 183,
+   "failed": 0,
+   "skipped": 0,
+   "duration_s": 97.413,
+   "rc": 0,
+   "log": "platform/backend/lt15c_test_logs/clean_backend_py39.log",
+   "log_bytes": 289,
+   "log_md5": "d54bd060d06a0944fd1e6d0d6df4b8d2",
+   "log_sha256": "b1328242acc61c70ff0a9997cf261bd0f2d2f30754e274f1a0a73e0db6ad3426"
+  },
+  {
+   "suite": "backend full",
+   "interpreter": "Anaconda Python 3.11.7 (no FastAPI/httpx)",
+   "command": "D:\\Anaconda\\python.exe -B -m unittest <same 9 modules>",
+   "ran": 183,
+   "passed": 122,
+   "failed": 0,
+   "skipped": 61,
+   "skipped_breakdown": {
+    "platform_api_http": 28,
+    "replay_jobs_http": 13,
+    "local_adapter_http": 8,
+    "lt11c_http": 7,
+    "lt15c_http_cli": 5
+   },
+   "skip_reason": "Anaconda lacks FastAPI/httpx; HTTP/CLI tests skip by design",
+   "duration_s": 13.799,
+   "rc": 0,
+   "log": "platform/backend/lt15c_test_logs/clean_backend_anaconda.log",
+   "log_bytes": 302,
+   "log_md5": "2c18425e7fc07b8597032e34498738d4",
+   "log_sha256": "0574752a51dafb21fbfdd8fd0368e4626d4c2d760efe59eb67a6810664da9bdc"
+  },
+  {
+   "suite": "original 55 (A)",
+   "interpreter": "Python 3.9.13",
+   "command": "py -3.9 -B -m unittest tests.test_platform_api tests.test_platform_lt11c",
+   "ran": 55,
+   "passed": 55,
+   "failed": 0,
+   "skipped": 0,
+   "duration_s": 22.511,
+   "rc": 0,
+   "log": "platform/backend/lt15c_test_logs/clean_orig55_api_lt11c.log",
+   "log_bytes": 160,
+   "log_md5": "b51b40fa7e50c82854121f5125f30582",
+   "log_sha256": "420a1bf6bb3f5b9776708ac86ed9b5c0804c76acf68b4b7003f66f9ef48e614d"
+  },
+  {
+   "suite": "original 55 (B)",
+   "interpreter": "Python 3.9.13",
+   "command": "py -3.9 -B -m unittest tests.test_platform_replay_jobs tests.test_platform_local_replay_adapter tests.test_platform_lt11c",
+   "ran": 55,
+   "passed": 55,
+   "failed": 0,
+   "skipped": 0,
+   "duration_s": 76.191,
+   "rc": 0,
+   "log": "platform/backend/lt15c_test_logs/clean_orig55_replay_local_lt11c.log",
+   "log_bytes": 160,
+   "log_md5": "2f961c2f9fced94f6fe37fe7110107c8",
+   "log_sha256": "efcc68e5d6835fb25b30d8d1e5e32ce09013b7a034a774a64156205c9555a75b"
+  },
+  {
+   "suite": "web 27",
+   "interpreter": "Python 3.9.13",
+   "command": "py -3.9 -B -m unittest tests.test_web_lt14 tests.test_web_api_contract tests.test_web_m3_package",
+   "ran": 27,
+   "passed": 27,
+   "failed": 0,
+   "skipped": 0,
+   "duration_s": 2.373,
+   "rc": 0,
+   "log": "platform/backend/lt15c_test_logs/clean_web27_py39.log",
+   "log_bytes": 131,
+   "log_md5": "832c7570ee7884a8d05026bbf4dc5692",
+   "log_sha256": "23ae0ab6072796af12299a65e513cd3f44f475b5181ffccdc22ee5171bdab7c7"
+  },
+  {
+   "suite": "web 27",
+   "interpreter": "Anaconda Python 3.11.7",
+   "command": "D:\\Anaconda\\python.exe -B -m unittest tests.test_web_lt14 tests.test_web_api_contract tests.test_web_m3_package",
+   "ran": 27,
+   "passed": 27,
+   "failed": 0,
+   "skipped": 0,
+   "duration_s": 2.192,
+   "rc": 0,
+   "log": "platform/backend/lt15c_test_logs/clean_web27_anaconda.log",
+   "log_bytes": 131,
+   "log_md5": "d524fc2fd0097f02cff7424cd07614a5",
+   "log_sha256": "02f1f771e1cd217777080f0b41af27d763883db4f490881461121f3a3ef7b2d6"
+  },
+  {
+   "suite": "web 31 (incl LT-15B 4)",
+   "interpreter": "Python 3.9.13",
+   "command": "py -3.9 -B -m unittest tests.test_web_lt14 tests.test_web_lt15b tests.test_web_api_contract tests.test_web_m3_package",
+   "ran": 31,
+   "passed": 31,
+   "failed": 0,
+   "skipped": 0,
+   "duration_s": 7.254,
+   "rc": 0,
+   "log": "platform/backend/lt15c_test_logs/clean_web31_py39.log",
+   "log_bytes": 135,
+   "log_md5": "b8e0161f8a3bb3e068081f60c0e80735",
+   "log_sha256": "c82d9229db09d9acafd499c45d329854c320823898811da1166812ade0107d65"
+  }
+ ],
+ "evidence": {
+  "path": "platform/backend/LT-WO-15C_EVIDENCE.json",
+  "bytes": 38588,
+  "sha256": "f50d1026c97de58fb3f1a97be3d5046179f97406dcf7eaea36dd341b26013a4e",
+  "md5": "50c957d7243516ea5e3215520e165bef",
+  "steps": [
+   "import_api_no_default_lock",
+   "writer1_started",
+   "active_runs_and_staging_seeded",
+   "second_writer_rejected",
+   "observer_started",
+   "observer_verified",
+   "observer_stopped",
+   "isolated_root_verified",
+   "isolated_stopped",
+   "writer1_killed",
+   "stale_lock_written",
+   "restart_recovery_verified",
+   "cleanup_verified"
+  ],
+  "import_api_no_default_lock": {
+   "returncode": 0,
+   "stdout": "_LazyDefaultApp",
+   "repo_lock_existed_before": false,
+   "repo_lock_exists_after": false,
+   "repo_runs_dirs_same": true,
+   "repo_runs_dir_count": 22
+  },
+  "second_writer": {
+   "returncode": 3,
+   "port_second_listening": false,
+   "runs_tree_unchanged": true,
+   "queued_manifest_unchanged": true,
+   "replaying_manifest_unchanged": true,
+   "staging_q_exists": true,
+   "staging_r_exists": true,
+   "replay_interrupted_present": false,
+   "code": "RUNS_ROOT_LOCKED",
+   "holder_pid": 70564
+  },
+  "observer": {
+   "step": "observer_verified",
+   "active_run": {
+    "state": "REPLAYING",
+    "status": 200,
+    "status_field": "replay_running"
+   },
+   "writes": {
+    "DELETE /api/runs/lt15c-ev-replaying": {
+     "allow": "GET, HEAD",
+     "code": "READ_ONLY",
+     "status": 403
+    },
+    "OPTIONS /api/runs": {
+     "allow": "GET, HEAD",
+     "code": "READ_ONLY",
+     "status": 403
+    },
+    "PATCH /api/runs/lt15c-ev-replaying": {
+     "allow": "GET, HEAD",
+     "code": "READ_ONLY",
+     "status": 403
+    },
+    "POST /api/packages": {
+     "allow": "GET, HEAD",
+     "code": "READ_ONLY",
+     "status": 403
+    },
+    "POST /api/runs": {
+     "allow": "GET, HEAD",
+     "code": "READ_ONLY",
+     "status": 403
+    },
+    "POST /api/runs/lt15c-ev-replaying/replay": {
+     "allow": "GET, HEAD",
+     "code": "READ_ONLY",
+     "status": 403
+    },
+    "PUT /api/runs/lt15c-ev-replaying": {
+     "allow": "GET, HEAD",
+     "code": "READ_ONLY",
+     "status": 403
+    }
+   },
+   "side_effects": {
+    "lock_holder_unchanged": true,
+    "locked_run_still_replaying": true,
+    "queued_manifest_unchanged": true,
+    "replaying_manifest_unchanged": true,
+    "runs_tree_unchanged": true,
+    "should_not_exist_run_absent": true,
+    "staging_q_exists": true,
+    "staging_r_exists": true
+   }
+  },
+  "isolated": {
+   "initial_run_ids": [],
+   "create_b_status": 201,
+   "b_run_ids": [
+    "lt15c-ev-isolated-b"
+   ],
+   "a_run_ids": [
+    "lt15c-ev-replaying",
+    "lt15c-ev-queued"
+   ],
+   "a_tree_unchanged": true,
+   "lock_paths_differ": true
+  },
+  "restart": {
+   "step": "restart_recovery_verified",
+   "recovered": {
+    "lt15c-ev-queued": {
+     "state": "VERDICT",
+     "status": "replay_interrupted",
+     "replay_status": "INTERRUPTED",
+     "execution_status": null,
+     "recovered_from": "QUEUED",
+     "replay_result_file_exists": false
+    },
+    "lt15c-ev-replaying": {
+     "state": "VERDICT",
+     "status": "replay_interrupted",
+     "replay_status": "INTERRUPTED",
+     "execution_status": "INFRA_ERROR",
+     "recovered_from": "REPLAYING",
+     "replay_result_file_exists": false
+    }
+   },
+   "staging_cleaned": [
+    ".replay_staging_lt15c-ev-queued_aaaaaaaaaaaa.tmp",
+    ".replay_staging_lt15c-ev-replaying_bbbbbbbbbbbb.tmp"
+   ],
+   "lock_pid": 74192,
+   "restart_pid": 74192,
+   "stale_pid_did_not_block": true
+  },
+  "cleanup": {
+   "ports_after": {
+    "8150": false,
+    "8151": false,
+    "8152": false,
+    "8153": false
+   },
+   "adb_after": "List of devices attached",
+   "emulator_qemu_processes": 0,
+   "staging_under_runs_a": [],
+   "lock_file_retained_after_clean_shutdown": true,
+   "all_evidence_ports_free": true
+  }
+ },
+ "protected_assets": {
+  "summary": {
+   "lt11c_stage_b_root": {
+    "files": 97,
+    "bytes": 6179830,
+    "tree_digest_sha256": "6b9dbc2949e021d4de6ac267fb01ac6fca6f2fb170e63d468e03492e5fa39939",
+    "unchanged_from_lt15a": true
+   },
+   "lt11c_stage_b_child": {
+    "files": 89,
+    "bytes": 5924583,
+    "tree_digest_sha256": "7d2d07394f6b31363bf244000a974afd9b7644bc8ee8ed5492c16e42d85e7493",
+    "unchanged_from_lt15a": true
+   },
+   "lt13_negative": {
+    "files": 89,
+    "bytes": 5360349,
+    "tree_digest_sha256": "4bcfda0a78f613ed55e1d0e7899f32ab5065d7bc7b15fc67324268b33eb67821",
+    "unchanged_from_lt15a": true
+   },
+   "lt15_repeat_real_v2_root": {
+    "files": 96,
+    "bytes": 6641854,
+    "tree_digest_sha256": "c0bb220a4d70c2a0e824f3beee83b8a4f3b23f8ffbe3d05bbe6f4485f99ad878",
+    "unchanged_from_lt15a": true
+   },
+   "lt15_repeat_real_v2_child": {
+    "files": 89,
+    "bytes": 6436691,
+    "tree_digest_sha256": "5e5c1b9ce7c3ae4c03a44f7e0285e57a3da83ac42d5813690fe60f52e9d91596",
+    "unchanged_from_lt15a": true
+   },
+   "uploads": {
+    "files": 499,
+    "bytes": 308587016,
+    "tree_digest_sha256": "2820d60275e697059dca102ca06d3d3c388fdd176a0ce7f2da809c0ce82ce6cd",
+    "matches_lt15a": true
+   },
+   "platform_device": {
+    "files": 93,
+    "bytes": 2912021,
+    "tree_digest_sha256": "97c9c222c78ff5c04754159d9296f764f4b74e8815f3db6b56f34a816dcbe93a",
+    "matches_lt15a": true
+   },
+   "contracts": {
+    "files": 5,
+    "bytes": 78448,
+    "tree_digest_sha256": "95cef8b4806a92d27d48cb46b24e2d6ac23768557698678ed219d549257d0a4b",
+    "matches_lt15a": true
+   },
+   "packages": {
+    "files": 4,
+    "bytes": 65062687,
+    "tree_digest_sha256": "ed316446f3c112cd30cad143434eb6c83f3aa3f4098fd62826002f9474fbd21a",
+    "matches_lt15a": true
+   },
+   "experiments": {
+    "files": 6,
+    "bytes": 137861,
+    "tree_digest_sha256": "f81b79a04d16110fc355359824a7d475190ebc8c1d5471327e208b4238c7ff70",
+    "matches_lt15a": true
+   },
+   "agentic_replayer": {
+    "files": 40,
+    "bytes": 227646,
+    "tree_digest_sha256": "077b80b839c83ecfbab4147a0efb8f2c3b1c860ef1ff50ca41abaabcd5f93bdf",
+    "matches_lt15a": true
+   },
+   "web_vs_lt15a_pre": {
+    "files": 18018,
+    "added_count": 14,
+    "changed_existing_count": 2,
+    "removed_count": 0,
+    "added_matches_lt15b_final": true,
+    "changed_paths": [
+     "docs/verify/lt14_file_hashes.json",
+     "docs/verify/verification.md"
+    ],
+    "changed_matches_lt15b_final": true,
+    "note": "LT-15B session added 14 web files and updated 2 existing verification files (with its own backups); LT-WO-15C made no web changes."
+   },
+   "frozen_replayer": {
+    "path": "D:\\KEA\\v1.0.3\\Kea2\\Reducer_kea\\version_8.1\\Replayer_Mode1.py",
+    "exists": true,
+    "sha256": "eb226d009e52246fddbe06ea5362b9dca6b8d62e0362b912c0eac4321e7ae39b",
+    "matches_frozen": true
+   }
+  },
+  "runs": {
+   "dir_count": 22,
+   "dirs": [
+    "api_smoke_v1",
+    "device_smoke_v1",
+    "graph_smoke_v1",
+    "lt10_replay_v81_v1",
+    "lt10_replay_v90_v1",
+    "lt11c_stage_b_real_v1",
+    "lt11c_stage_b_real_v1__device",
+    "lt12_oracle_audit_v81_v1",
+    "lt12_oracle_audit_v90_v1",
+    "lt12_oracle_selftest_v1",
+    "lt12b_replay_v81_positive_v1",
+    "lt12b_replay_v81_positive_v2",
+    "lt12c_device_replay_v81_v1",
+    "lt13_device_replay_v81_negative_v1",
+    "lt15_repeat_real_v2",
+    "lt15_repeat_real_v2__device",
+    "m3_upload_ui_v1",
+    "p0-offline-example-r1",
+    "replay_stub_invalid_result_v1",
+    "replay_stub_invalid_trace_v1",
+    "replay_stub_smoke_v1",
+    "run_upload_smoke_v1"
+   ],
+   "matches_lt15a_post_dirs": true,
+   "key_files_match_lt15a_post": true,
+   "staging_dirs": []
+  },
+  "frozen_replayer": {
+   "path": "D:\\KEA\\v1.0.3\\Kea2\\Reducer_kea\\version_8.1\\Replayer_Mode1.py",
+   "exists": true,
+   "sha256": "eb226d009e52246fddbe06ea5362b9dca6b8d62e0362b912c0eac4321e7ae39b",
+   "matches_frozen": true
+  },
+  "repo_root_lock_absent": true,
+  "repo_runs_lock_files": [],
+  "changed_source_backend": {
+   "old_count": 43,
+   "current_count": 42,
+   "changed_old": [
+    "README.md",
+    "api.py",
+    "run_service.py"
+   ],
+   "added": [
+    "LT-WO-15A_INCIDENT_EVIDENCE.json",
+    "LT-WO-15A_INCIDENT_FILE_HASHES.json",
+    "LT-WO-15A_INCIDENT_REPORT.md",
+    "LT-WO-15C_BACKUP_RECORD.json",
+    "LT-WO-15C_EVIDENCE.json",
+    "LT-WO-15C_RECEIPT.md",
+    "LT-WO-15C_VERIFICATION.md",
+    "README.md.bak_lt15c_pre_20261218_readme",
+    "api.py.bak_lt15c_pre_20261218_api",
+    "lt15c_test_logs/clean_backend_anaconda.log",
+    "lt15c_test_logs/clean_backend_py39.log",
+    "lt15c_test_logs/clean_lt15c_py39.log",
+    "lt15c_test_logs/clean_orig55_api_lt11c.log",
+    "lt15c_test_logs/clean_orig55_replay_local_lt11c.log",
+    "lt15c_test_logs/clean_web27_anaconda.log",
+    "lt15c_test_logs/clean_web27_py39.log",
+    "lt15c_test_logs/clean_web31_py39.log",
+    "run_service.py.bak_lt15c_pre_20261218_run_service",
+    "runs_root_lock.py"
+   ],
+   "removed": [
+    "__pycache__/api.cpython-39.pyc",
+    "__pycache__/contract_validation.cpython-312.pyc",
+    "__pycache__/contract_validation.cpython-39.pyc",
+    "__pycache__/graph_builder.cpython-312.pyc",
+    "__pycache__/graph_builder.cpython-39.pyc",
+    "__pycache__/local_replay_adapter.cpython-312.pyc",
+    "__pycache__/local_replay_adapter.cpython-39.pyc",
+    "__pycache__/offline_dry_run.cpython-312.pyc",
+    "__pycache__/offline_dry_run.cpython-39.pyc",
+    "__pycache__/package_store.cpython-312.pyc",
+    "__pycache__/package_store.cpython-39.pyc",
+    "__pycache__/reducer.cpython-312.pyc",
+    "__pycache__/reducer.cpython-39.pyc",
+    "__pycache__/replay_adapter.cpython-312.pyc",
+    "__pycache__/replay_adapter.cpython-39.pyc",
+    "__pycache__/replay_validation.cpython-312.pyc",
+    "__pycache__/replay_validation.cpython-39.pyc",
+    "__pycache__/replay_validation.py.cpython-39.pyc",
+    "__pycache__/run_service.cpython-312.pyc",
+    "__pycache__/run_service.cpython-39.pyc"
+   ],
+   "removed_source": [],
+   "removed_pycache": [
+    "__pycache__/api.cpython-39.pyc",
+    "__pycache__/contract_validation.cpython-312.pyc",
+    "__pycache__/contract_validation.cpython-39.pyc",
+    "__pycache__/graph_builder.cpython-312.pyc",
+    "__pycache__/graph_builder.cpython-39.pyc",
+    "__pycache__/local_replay_adapter.cpython-312.pyc",
+    "__pycache__/local_replay_adapter.cpython-39.pyc",
+    "__pycache__/offline_dry_run.cpython-312.pyc",
+    "__pycache__/offline_dry_run.cpython-39.pyc",
+    "__pycache__/package_store.cpython-312.pyc",
+    "__pycache__/package_store.cpython-39.pyc",
+    "__pycache__/reducer.cpython-312.pyc",
+    "__pycache__/reducer.cpython-39.pyc",
+    "__pycache__/replay_adapter.cpython-312.pyc",
+    "__pycache__/replay_adapter.cpython-39.pyc",
+    "__pycache__/replay_validation.cpython-312.pyc",
+    "__pycache__/replay_validation.cpython-39.pyc",
+    "__pycache__/replay_validation.py.cpython-39.pyc",
+    "__pycache__/run_service.cpython-312.pyc",
+    "__pycache__/run_service.cpython-39.pyc"
+   ],
+   "note": "removed entries are __pycache__ cache files only; source files unchanged except README.md/api.py/run_service.py"
+  },
+  "changed_source_tests": {
+   "old_count": 56,
+   "current_count": 33,
+   "changed_old": [
+    "test_platform_api.py",
+    "test_platform_local_replay_adapter.py",
+    "test_platform_lt11c.py",
+    "test_platform_replay_jobs.py",
+    "test_web_lt14.py"
+   ],
+   "added": [
+    "test_platform_api.py.bak_lt15c_pre_20261218_api",
+    "test_platform_local_replay_adapter.py.bak_lt15c_pre_20261218_local_adapter",
+    "test_platform_lt11c.py.bak_lt15c_pre_20261218_lt11c",
+    "test_platform_lt15c_lock_readonly.py",
+    "test_platform_replay_jobs.py.bak_lt15c_pre_20261218_replay_jobs",
+    "test_web_lt14.py.bak_lt15c_pre_20261218_web_lt14",
+    "test_web_lt15b.py"
+   ],
+   "removed": [
+    "__pycache__/test_device_lifecycle.cpython-312.pyc",
+    "__pycache__/test_device_lifecycle.cpython-39.pyc",
+    "__pycache__/test_device_oracle.cpython-312.pyc",
+    "__pycache__/test_device_oracle.cpython-39.pyc",
+    "__pycache__/test_device_profile.cpython-312.pyc",
+    "__pycache__/test_device_profile.cpython-39.pyc",
+    "__pycache__/test_device_profile_compare.cpython-312.pyc",
+    "__pycache__/test_device_profile_compare.cpython-39.pyc",
+    "__pycache__/test_device_reset.cpython-312.pyc",
+    "__pycache__/test_device_reset.cpython-39.pyc",
+    "__pycache__/test_kea2_adapter.cpython-312.pyc",
+    "__pycache__/test_kea2_adapter.cpython-39.pyc",
+    "__pycache__/test_p0.cpython-312.pyc",
+    "__pycache__/test_p0.cpython-39.pyc",
+    "__pycache__/test_platform_api.cpython-312.pyc",
+    "__pycache__/test_platform_api.cpython-39.pyc",
+    "__pycache__/test_platform_graph.cpython-312.pyc",
+    "__pycache__/test_platform_graph.cpython-39.pyc",
+    "__pycache__/test_platform_local_replay_adapter.cpython-312.pyc",
+    "__pycache__/test_platform_local_replay_adapter.cpython-39.pyc",
+    "__pycache__/test_platform_lt11c.cpython-312.pyc",
+    "__pycache__/test_platform_lt11c.cpython-39.pyc",
+    "__pycache__/test_platform_reducer.cpython-312.pyc",
+    "__pycache__/test_platform_reducer.cpython-39.pyc",
+    "__pycache__/test_platform_replay_jobs.cpython-312.pyc",
+    "__pycache__/test_platform_replay_jobs.cpython-39.pyc",
+    "__pycache__/test_web_api_contract.cpython-312.pyc",
+    "__pycache__/test_web_api_contract.cpython-39.pyc",
+    "__pycache__/test_web_m3_package.cpython-312.pyc",
+    "__pycache__/test_web_m3_package.cpython-39.pyc"
+   ],
+   "removed_source": [],
+   "removed_pycache": [
+    "__pycache__/test_device_lifecycle.cpython-312.pyc",
+    "__pycache__/test_device_lifecycle.cpython-39.pyc",
+    "__pycache__/test_device_oracle.cpython-312.pyc",
+    "__pycache__/test_device_oracle.cpython-39.pyc",
+    "__pycache__/test_device_profile.cpython-312.pyc",
+    "__pycache__/test_device_profile.cpython-39.pyc",
+    "__pycache__/test_device_profile_compare.cpython-312.pyc",
+    "__pycache__/test_device_profile_compare.cpython-39.pyc",
+    "__pycache__/test_device_reset.cpython-312.pyc",
+    "__pycache__/test_device_reset.cpython-39.pyc",
+    "__pycache__/test_kea2_adapter.cpython-312.pyc",
+    "__pycache__/test_kea2_adapter.cpython-39.pyc",
+    "__pycache__/test_p0.cpython-312.pyc",
+    "__pycache__/test_p0.cpython-39.pyc",
+    "__pycache__/test_platform_api.cpython-312.pyc",
+    "__pycache__/test_platform_api.cpython-39.pyc",
+    "__pycache__/test_platform_graph.cpython-312.pyc",
+    "__pycache__/test_platform_graph.cpython-39.pyc",
+    "__pycache__/test_platform_local_replay_adapter.cpython-312.pyc",
+    "__pycache__/test_platform_local_replay_adapter.cpython-39.pyc",
+    "__pycache__/test_platform_lt11c.cpython-312.pyc",
+    "__pycache__/test_platform_lt11c.cpython-39.pyc",
+    "__pycache__/test_platform_reducer.cpython-312.pyc",
+    "__pycache__/test_platform_reducer.cpython-39.pyc",
+    "__pycache__/test_platform_replay_jobs.cpython-312.pyc",
+    "__pycache__/test_platform_replay_jobs.cpython-39.pyc",
+    "__pycache__/test_web_api_contract.cpython-312.pyc",
+    "__pycache__/test_web_api_contract.cpython-39.pyc",
+    "__pycache__/test_web_m3_package.cpython-312.pyc",
+    "__pycache__/test_web_m3_package.cpython-39.pyc"
+   ],
+   "note": "removed entries are __pycache__ cache files only; source test files unchanged except the 5 modified + 1 new + 1 LT-15B test"
+  },
+  "pycache_cleanup": {
+   "platform_backend_pycache_exists": false,
+   "tests_pycache_exists": false,
+   "device_pycache_unchanged": true,
+   "agentic_pycache_unchanged": true,
+   "note": "Generated __pycache__ under platform/backend and tests (including pre-existing 3.12/3.9 caches and this round's py_compile/test caches) were removed at the end; .py source/test files are unaffected. platform/device and agentic_replayer caches were not touched."
+  },
+  "note": "runs/lt11c_stage_b*, runs/lt13*, runs/lt15_repeat_real_v2*, uploads/, platform/device/, contracts/, packages/, experiments/, agentic_replayer/, frozen Replayer, runs/ key files: unchanged. web/ is at LT-15B final state (+14/-0/2 changed, all LT-15B); LT-WO-15C wrote nothing to web/. Generated backend/tests __pycache__ was removed at end; no source/test source removed."
+ },
+ "lt14_guard_update": {
+  "file": "tests/test_web_lt14.py",
+  "backup": "tests/test_web_lt14.py.bak_lt15c_pre_20261218_web_lt14",
+  "reason": "LT-14 UNCHANGED_SHA256 and frozen web manifest pinned old platform/backend/api.py; LT-WO-15C is authorized to change api.py.",
+  "pre_web27": "25/27 passed; 2 failures = test_scope_outside_web_and_old_runs_unchanged + test_file_hash_manifest_zero_mismatches, both only platform/backend/api.py hash freeze",
+  "change": "Re-baselined only platform/backend/api.py in UNCHANGED_SHA256 + LT15C_AUTHORIZED_HASH_UPDATES; exempted the guard file's own self-hash manifest entry (LT15C_SELF_UPDATED_PATHS); web/ and web/docs/verify/lt14_file_hashes.json NOT modified",
+  "post_web27": "27/27 passed (Python 3.9 and Anaconda); web 31 (incl LT-15B 4) 31/31"
+ },
+ "no_device_confirmation": {
+  "real_device_launched": false,
+  "avd_launched": false,
+  "replayer_launched": false,
+  "real_llm_called": false,
+  "evidence_services_launch_options": "all services launched with replay_adapter=none (no --replay-adapter/--allow-real-device/--allow-oracle-verdict); see LT-WO-15C_EVIDENCE.json commands",
+  "adb_empty": true,
+  "emulator_qemu_none": true
+ },
+ "final_state": {
+  "checked_at": "2026-12-18T11:27:21+08:00",
+  "ports_8000_8001_5554_8150_8151_8152_8153_listening": {
+   "8000": false,
+   "8001": false,
+   "5554": false,
+   "8150": false,
+   "8151": false,
+   "8152": false,
+   "8153": false
+  },
+  "adb_devices": "List of devices attached",
+  "emulator_qemu_processes": [],
+  "repo_default_lock_absent": true,
+  "repo_runs_staging": [],
+  "pycache_backend_exists": false,
+  "pycache_tests_exists": false,
+  "runs_dir_count": 22,
+  "web_file_count": 18018
+ },
+ "file_hashes_self": {
+  "path": "platform/backend/LT-WO-15C_FILE_HASHES.json",
+  "note": "self hash reported in delivery message"
+ },
+ "deliverable_hashes_note": {
+  "platform/backend/LT-WO-15C_RECEIPT.md": {
+   "path": "platform/backend/LT-WO-15C_RECEIPT.md",
+   "bytes": 16222,
+   "md5": "73afc9aed4ecd78cb2cb704398065156",
+   "sha256": "ba964e7dea4678c1196878028ca3bd791e8ec44a8f67c67b210fc4365aadabde"
+  },
+  "platform/backend/LT-WO-15C_VERIFICATION.md": {
+   "path": "platform/backend/LT-WO-15C_VERIFICATION.md",
+   "bytes": 20893,
+   "md5": "c8c47dbe086ec17d22466bfd4de0a3af",
+   "sha256": "e915f698cb7816b6305a166f4e639c109b8b5fd0c9c15fa04ee37e8b16c27a40"
+  }
+ }
+}

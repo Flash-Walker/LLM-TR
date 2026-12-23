@@ -1,0 +1,44 @@
+{
+  "adapter": {
+    "kind": "mock",
+    "mock": true,
+    "model": "mock-target-round-v1",
+    "name": "mock-target-round",
+    "provider": "offline-mock"
+  },
+  "graph_sha256": "4121c5f2518b34fab71a60761ecea0231f89a0c8e901ae7fd01c9ed3e520db3d",
+  "keep": [
+    "wiki_rename102_v2-line-000033",
+    "wiki_rename102_v2-line-000034",
+    "wiki_rename102_v2-line-000035",
+    "wiki_rename102_v2-line-000036",
+    "wiki_rename102_v2-line-000038"
+  ],
+  "mock_run": true,
+  "note": "LT-WO-13 negative-control candidate keep: 5 events from M3 keep, removing line-000037 (OK confirm click). Offline mock candidate; NOT a real model response and NOT a replay/Oracle verdict.",
+  "parse": {
+    "error": null,
+    "format": "raw_json_object",
+    "ok": true
+  },
+  "prompt_file": "reducer_prompt.txt",
+  "prompt_sha256": "fb9718c6026a5f669741ed7d144caf9d1f9db2fbe97a67d635d3f4155497b69c",
+  "prompt_version": "reducer-prompt-v1",
+  "rationale": "Mock target-round strategy: keep all events of the PBT round(s) containing the required anchors (pbt-03), plus any anchor outside those rounds. Deterministic offline mock, not a real model judgment.",
+  "raw_output_file": "reducer_raw_response.txt",
+  "schema": "llm-tr-candidate-keep-1",
+  "trace_id": "wiki_rename102_v2",
+  "lt13_derived_from": {
+    "source": "D:\\KEA\\LLM-TR\\runs\\m3_upload_ui_v1\\candidate_keep.json",
+    "source_sha256": "e613d66bee7b8dd71e5e441b5511491871c240826b6bbd41291a60f7ab31281c",
+    "removed_event": "wiki_rename102_v2-line-000037",
+    "kept_source_lines": [
+      33,
+      34,
+      35,
+      36,
+      38
+    ],
+    "action_count": 3
+  }
+}

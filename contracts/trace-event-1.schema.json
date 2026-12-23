@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llm-tr:contract:trace-event-1",
+  "title": "LLM-TR trace event (trace-event-1)",
+  "description": "Frozen contract for one normalized Kea2 trace event (one JSON object per line of normalized.jsonl). The wire value of schema_version remains 'ar-event-1' because agentic_replayer/trace_schema.py (EVENT_SCHEMA) and the existing 70-event normalized trace already use it; contract id trace-event-1 freezes that wire format. All eleven top-level field names are copied verbatim from trace_schema.py EVENT_FIELDS and no new top-level field names are introduced. source_line_1based, source_idx_0based and monkey_steps_count are three independent required integer fields and must not be merged, renamed, or derived from one another.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "source_line_1based",
+    "source_idx_0based",
+    "monkey_steps_count",
+    "pbt_id",
+    "boundary",
+    "action",
+    "payload",
+    "locator_hints",
+    "evidence_refs"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ar-event-1",
+      "description": "Wire schema version, fixed to 'ar-event-1' for compatibility with agentic_replayer.trace_schema.EVENT_SCHEMA and experiments/wiki_rename102_v2/organized/normalized.jsonl. 'trace-event-1' is the contract file id, not a replacement wire value."
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque event identifier, unique within a trace. The Kea2 adapter emits '<trace_id>-line-<source_line_1based:06d>' (for example wiki_rename102_v2-line-000004); the contract requires uniqueness within a trace, not a fixed pattern."
+    },
+    "source_line_1based": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1-based physical line number of the record in the source steps.log. Separate column: it is not source_idx_0based and not monkey_steps_count."
+    },
+    "source_idx_0based": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "0-based event index in the source steps.log (the Kea2 adapter sets source_line_1based - 1). Separate column: it is not monkey_steps_count."
+    },
+    "monkey_steps_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Kea2 MonkeyStepsCount reported on the source line: a 1-based Monkey step counter, 0 allowed for markers before the first Monkey step. It is neither the source line nor the event index; Script/ScriptInfo records keep the current step count (18 for the last PBT round in the wiki sample)."
+    },
+    "pbt_id": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "PBT round identifier (for example 'pbt-01') when the event belongs to a PBT round, otherwise null. The Kea2 sample assigns pbt-01..pbt-03 to Script and ScriptInfo events and null to Monkey events."
+    },
+    "boundary": {
+      "type": "string",
+      "enum": ["action", "pbt_start", "pbt_pass", "pbt_fail"],
+      "description": "Event role. 'action' events carry action + payload. 'pbt_start' / 'pbt_pass' / 'pbt_fail' are PBT boundary markers with action=null and payload={} (mirrors trace_schema.BOUNDARIES)."
+    },
+    "action": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Normalized action name for boundary='action'; null for PBT boundary markers. Known names in the wiki sample: click, setText, long_click, back, pressKey, scroll_left_right, scroll_right_left, scroll_top_down, scroll_bottom_up. Only click and setText are executable by P0; other names are valid trace data but fail P0 compile with UNSUPPORTED_ACTION."
+    },
+    "payload": {
+      "type": "object",
+      "description": "Action payload. PBT markers require {}. setText requires exactly {'text': string}. click allows {} (Monkey click; the only P0-executable click payload) or {'jsonrpc_params': [number, ...]} (Script coordinate-based click evidence; not executable by P0 and must not be executed as raw coordinates). pressKey requires exactly {'key': string}. Other actions accept an object; in the wiki sample they carry {}."
+    },
+    "locator_hints": {
+      "$ref": "#/$defs/locatorHints"
+    },
+    "evidence_refs": {
+      "$ref": "#/$defs/evidenceRefs"
+    }
+  },
+  "$defs": {
+    "locatorHints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resource_id", "content_desc", "text", "class_name", "bounds"],
+      "description": "Locator hints extracted from the event widget. All five keys are always present and are string or null (same shape as trace_schema.LOCATOR_FIELDS).",
+      "properties": {
+        "resource_id": {
+          "type": ["string", "null"],
+          "description": "Android resource-id value from the event widget, or null."
+        },
+        "content_desc": {
+          "type": ["string", "null"],
+          "description": "Android content-desc value from the event widget, or null."
+        },
+        "text": {
+          "type": ["string", "null"],
+          "description": "Android text value from the event widget, or null."
+        },
+        "class_name": {
+          "type": ["string", "null"],
+          "description": "Fully qualified Android widget class name, or null."
+        },
+        "bounds": {
+          "type": ["string", "null"],
+          "description": "Android bounds string such as '[0,0][1080,2424]', or null."
+        }
+      }
+    },
+    "evidenceRefs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pre_xml", "post_xml", "screenshot"],
+      "description": "Paths to source-package evidence for the event, relative to the package root; each value is a path string or null. All 70 wiki events carry a screenshot; 50 Monkey events carry both pre_xml and post_xml; Script actions carry neither XML; PBT markers carry one boundary XML. Coverage consequences are modeled by graph-1 coverage, not by this schema.",
+      "properties": {
+        "pre_xml": {
+          "type": ["string", "null"],
+          "description": "Pre-event accessibility XML path (for example 'xml/0-145942727-00001.xml'), or null."
+        },
+        "post_xml": {
+          "type": ["string", "null"],
+          "description": "Post-event accessibility XML path (for example 'xml/1-145945892-00002.xml'), or null."
+        },
+        "screenshot": {
+          "type": ["string", "null"],
+          "description": "Event screenshot path (for example 'screenshots/screenshot-1-065942676.png'), or null."
+        }
+      }
+    },
+    "setTextPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text"],
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Exact text payload passed to setText."
+        }
+      }
+    },
+    "emptyPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "maxProperties": 0
+    },
+    "clickPayload": {
+      "description": "click payload is either empty (Monkey click, P0-executable) or a Script coordinate payload recorded under jsonrpc_params (evidence only; P0 rejects non-empty click payloads and does not execute raw coordinates).",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/emptyPayload"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["jsonrpc_params"],
+          "properties": {
+            "jsonrpc_params": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number"
+              },
+              "description": "Raw Kea2 Script click parameters, retained for audit only. In the wiki sample all 10 Script clicks are numeric coordinates (4 with 3 parameters including 1000, 6 with 2 parameters); this v1 contract requires numbers and a future non-numeric click parameter shape would require a v2 contract."
+            }
+          }
+        }
+      ]
+    },
+    "pressKeyPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Key name passed to pressKey (for example 'back')."
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "boundary": {
+            "const": "action"
+          }
+        },
+        "required": ["boundary"]
+      },
+      "then": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "payload": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "action": {
+            "type": "null"
+          },
+          "payload": {
+            "const": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "boundary": {
+            "const": "action"
+          },
+          "action": {
+            "const": "setText"
+          }
+        },
+        "required": ["boundary", "action"]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/setTextPayload"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "boundary": {
+            "const": "action"
+          },
+          "action": {
+            "const": "click"
+          }
+        },
+        "required": ["boundary", "action"]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/clickPayload"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "boundary": {
+            "const": "action"
+          },
+          "action": {
+            "const": "pressKey"
+          }
+        },
+        "required": ["boundary", "action"]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/pressKeyPayload"
+          }
+        }
+      }
+    }
+  ]
+}

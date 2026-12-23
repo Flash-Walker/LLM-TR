@@ -1,0 +1,14 @@
+{
+  "profile_path": "D:\\KEA\\LLM-TR\\platform\\device\\profiles\\wiki_rename102_v2_device_profile_v1.json",
+  "schema_path": "D:\\KEA\\LLM-TR\\contracts\\device-profile-1.schema.json",
+  "schema_draft": "2020-12",
+  "validator": "jsonschema.Draft202012Validator",
+  "jsonschema_version": "4.19.2",
+  "interpreter": "D:\\Anaconda\\python.exe",
+  "schema_valid": true,
+  "schema_errors": [],
+  "profile_hash_stored": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+  "profile_hash_recomputed": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+  "hash_match": true,
+  "result": "PASS"
+}

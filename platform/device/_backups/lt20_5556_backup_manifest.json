@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-12-22T14:53:15",
+  "stamp": "lt20_pre_20261222_5556",
+  "files": [
+    {
+      "path": "platform\\device\\device_common.py",
+      "backup": "D:\\KEA\\LLM-TR\\platform\\device\\device_common.py.bak_lt20_pre_20261222_5556",
+      "sha256": "835ba6d8ebaf9d80c635f510b0655de92d2d01d7b3d5463e40315b4592989bde",
+      "md5": "d457244c9b8d36906f6416c3ec0c5914",
+      "backup_sha256": "835ba6d8ebaf9d80c635f510b0655de92d2d01d7b3d5463e40315b4592989bde"
+    },
+    {
+      "path": "platform\\device\\device_lifecycle.py",
+      "backup": "D:\\KEA\\LLM-TR\\platform\\device\\device_lifecycle.py.bak_lt20_pre_20261222_5556",
+      "sha256": "4c652f945b757c8e5ec66e95e4678b3a794ae220961c88c51ec20dd9af2b8f6b",
+      "md5": "d026a12ccb7e144332ff19ac8e1950e3",
+      "backup_sha256": "4c652f945b757c8e5ec66e95e4678b3a794ae220961c88c51ec20dd9af2b8f6b"
+    },
+    {
+      "path": "platform\\device\\device_replay.py",
+      "backup": "D:\\KEA\\LLM-TR\\platform\\device\\device_replay.py.bak_lt20_pre_20261222_5556",
+      "sha256": "d2de4c1cb94f6ffa91863e6a6c81aa7b5ca1636db1c6a922e0b706f65bc48e62",
+      "md5": "2a3fcfadf35f45a2492846396a6b5a2b",
+      "backup_sha256": "d2de4c1cb94f6ffa91863e6a6c81aa7b5ca1636db1c6a922e0b706f65bc48e62"
+    },
+    {
+      "path": "platform\\device\\clean_reset_binding.py",
+      "backup": "D:\\KEA\\LLM-TR\\platform\\device\\clean_reset_binding.py.bak_lt20_pre_20261222_5556",
+      "sha256": "5adeeb0af10c58b282e215426ca4bf30757579addd66499b5406a598daaa19e3",
+      "md5": "9f9be1ce0967775b6907970f7da91132",
+      "backup_sha256": "5adeeb0af10c58b282e215426ca4bf30757579addd66499b5406a598daaa19e3"
+    },
+    {
+      "path": "platform\\device\\independent_oracle.py",
+      "backup": "D:\\KEA\\LLM-TR\\platform\\device\\independent_oracle.py.bak_lt20_pre_20261222_5556",
+      "sha256": "0aa093e51a1c9807013036e47601cea55cd8aed0549d958ebb58150696ac3457",
+      "md5": "e95d6ecd3eeb0aa9ceeba47e8674235c",
+      "backup_sha256": "0aa093e51a1c9807013036e47601cea55cd8aed0549d958ebb58150696ac3457"
+    }
+  ]
+}

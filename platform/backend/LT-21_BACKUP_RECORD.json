@@ -1,0 +1,188 @@
+{
+  "schema": "llm-tr-lt21-backup-record-1",
+  "task": "LT-21",
+  "title": "Backend API wiring for the real-model reducer explicit opt-in path (offline implementation + offline unit tests only)",
+  "created_at": "2026-12-22T16:06:00+08:00",
+  "note": "Every pre-existing file modified by LT-21 was copied to a sibling .bak_lt21_pre_20261222_<name> backup before editing; each backup was verified byte-identical to the pre-change original (backup_sha256 == pre_sha256). New files require no backup. No real provider config/key was read or copied; tests used only a system-temp fake providers file and a 127.0.0.1 loopback fake HTTP provider; the repository runs/ directory was not written.",
+  "files": [
+    {
+      "path": "platform/backend/api.py",
+      "role": "source: CLI argument parsing/validation, build_app_from_args/create_app passthrough, run_server/main wiring, health launch_options",
+      "pre_bytes": 32402,
+      "pre_sha256": "f508d60e96da291b92df0b8d3fc2003f45e2b0e5795e59680800b122d1c2abfd",
+      "post_bytes": 40197,
+      "post_sha256": "f41bc3e4ea9ee0d6d6487a0db70113e9586fd4a4db7943420de3574352932f05",
+      "backup_path": "platform/backend/api.py.bak_lt21_pre_20261222_api",
+      "backup_bytes": 32402,
+      "backup_sha256": "f508d60e96da291b92df0b8d3fc2003f45e2b0e5795e59680800b122d1c2abfd",
+      "identical": true
+    },
+    {
+      "path": "platform/backend/run_service.py",
+      "role": "source: describe() reducer-side health fields (redacted booleans + model name only)",
+      "pre_bytes": 144908,
+      "pre_sha256": "97dc995e3f6678a2255d9bb0cae2e02de2fb91a9400e3b585a9eb3f6813d8251",
+      "post_bytes": 146458,
+      "post_sha256": "80356aa04a45aabc1f7dc9b5d067e2621dccad68a4cd4a761966e04b9e0f8aa5",
+      "backup_path": "platform/backend/run_service.py.bak_lt21_pre_20261222_run_service",
+      "backup_bytes": 144908,
+      "backup_sha256": "97dc995e3f6678a2255d9bb0cae2e02de2fb91a9400e3b585a9eb3f6813d8251",
+      "identical": true
+    },
+    {
+      "path": "platform/backend/README.md",
+      "role": "docs: LT-21 CLI flags, health fields, launch_options redaction note",
+      "pre_bytes": 174553,
+      "pre_sha256": "b808d9bfced64f7dc3dd46c7e7002a6953ad6a3ba19c769e16b123fad8c7592c",
+      "post_bytes": 178326,
+      "post_sha256": "60db4af4703a7340bb161f149fabe39392ab99bee3434d5c81b0ca85cf59f4ca",
+      "backup_path": "platform/backend/README.md.bak_lt21_pre_20261222_readme",
+      "backup_bytes": 174553,
+      "backup_sha256": "b808d9bfced64f7dc3dd46c7e7002a6953ad6a3ba19c769e16b123fad8c7592c",
+      "identical": true
+    },
+    {
+      "path": "tests/test_platform_lt11c.py",
+      "role": "test: launch_options exact-dict assertions extended with the two new reduction keys (defaults)",
+      "pre_bytes": 62619,
+      "pre_sha256": "ec0d0d0bfdc0805db79533020b33f635326c514d9fd1321cbe1b591c0951d8a0",
+      "post_bytes": 63154,
+      "post_sha256": "787e0f5d6341e29fbcd68db1a6589a4ec6670138d7d6a97c0959b5ef1031d517",
+      "backup_path": "tests/test_platform_lt11c.py.bak_lt21_pre_20261222_lt11c_tests",
+      "backup_bytes": 62619,
+      "backup_sha256": "ec0d0d0bfdc0805db79533020b33f635326c514d9fd1321cbe1b591c0951d8a0",
+      "identical": true
+    },
+    {
+      "path": "tests/test_platform_lt15c_lock_readonly.py",
+      "role": "test: read-only observer launch_options exact-dict assertion extended with the two new reduction keys (defaults)",
+      "pre_bytes": 38103,
+      "pre_sha256": "41b59172eb93cbd8460d9d4b0a2f71c36ede28cad87bfac167dae3cb89da84dd",
+      "post_bytes": 38293,
+      "post_sha256": "8a95bad86815a5a933a65904192b2eba36a745a0476150a95faf903264cc1db8",
+      "backup_path": "tests/test_platform_lt15c_lock_readonly.py.bak_lt21_pre_20261222_lt15c_tests",
+      "backup_bytes": 38103,
+      "backup_sha256": "41b59172eb93cbd8460d9d4b0a2f71c36ede28cad87bfac167dae3cb89da84dd",
+      "identical": true
+    }
+  ],
+  "new_files": [
+    {
+      "path": "tests/test_platform_lt21_real_reduction.py",
+      "bytes": 24116,
+      "sha256": "dfc7f222bb753028d3e25a9614e8d5cccdcef803efb0f8776b944b5e12edc232",
+      "note": "12 offline unittest cases: default mock does not load llm_model_adapter; unauthorized/mismatched/read-only combinations fail closed; loopback fake reaches VALIDATED with mock=false/real_model_called=true and full artifacts; HTTP 500 and parse failure fail closed without mock fallback; missing config file / missing provider entry fail startup; provider label absent from health/artifacts/errors. Temporary providers file lives in system temp (outside the repository); repository runs/ is never written."
+    }
+  ],
+  "verification": {
+    "test_runner": "C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python39\\python.exe -X utf8 -B -m unittest",
+    "suites": [
+      "tests.test_platform_api",
+      "tests.test_platform_lt16a_llm_adapter",
+      "tests.test_platform_reducer",
+      "tests.test_platform_lt11c",
+      "tests.test_platform_replay_jobs",
+      "tests.test_platform_lt15c_lock_readonly",
+      "tests.test_platform_lt21_real_reduction"
+    ],
+    "tests_total": 148,
+    "result": "OK"
+  },
+  "follow_up_records": [
+    {
+      "record": "LT-21B",
+      "title": "Replay backfill must preserve the reducer-stage real_model_called flag",
+      "created_at": "2026-12-22T16:40:00+08:00",
+      "note": "Follow-up fix on top of the LT-21 state. The LT-21 historical pre/post values above are preserved unchanged. run_service.py was backed up again before this edit; the backup was verified byte-identical to the LT-21 post-change state (backup_sha256 == pre_sha256).",
+      "files": [
+        {
+          "path": "platform/backend/run_service.py",
+          "role": "source: replay success / invalid / adapter-error backfill now merge (OR) the reducer-stage real_model_called flag instead of replacing it; adapter error no longer resets an already-recorded true to false; replay block adapter_metadata keeps its own existing semantics",
+          "pre_bytes": 146458,
+          "pre_sha256": "80356aa04a45aabc1f7dc9b5d067e2621dccad68a4cd4a761966e04b9e0f8aa5",
+          "post_bytes": 147170,
+          "post_sha256": "8a67444c28e18468c006ff08b2a4bf450808cf6fabac7e1434451000a1b66cca",
+          "backup_path": "platform/backend/run_service.py.bak_lt21b_pre_20261222_run_service",
+          "backup_bytes": 146458,
+          "backup_sha256": "80356aa04a45aabc1f7dc9b5d067e2621dccad68a4cd4a761966e04b9e0f8aa5",
+          "identical": true,
+          "changed_lines": [
+            "_finalize_replay_success: manifest[\"real_model_called\"] = bool(manifest.get(\"real_model_called\", False)) or real_model_called",
+            "_apply_replay_invalid_locked: manifest[\"real_model_called\"] = bool(manifest.get(\"real_model_called\", False)) or bool(metadata.get(\"real_model_called\", False))",
+            "_finalize_replay_adapter_error: manifest[\"real_model_called\"] = bool(manifest.get(\"real_model_called\", False)) (keep existing reducer-stage flag)"
+          ]
+        },
+        {
+          "path": "tests/test_platform_lt21_real_reduction.py",
+          "role": "test: added RealReductionReplayPreservationTests (real reducer + stub replay keeps mock=false/real_model_called=true/model; mock replay keeps real_model_called=false)",
+          "pre_bytes": 24116,
+          "pre_sha256": "dfc7f222bb753028d3e25a9614e8d5cccdcef803efb0f8776b944b5e12edc232",
+          "post_bytes": 30131,
+          "post_sha256": "6de62043583ab8e8bcec5059a1fe25eb840a40bed8d2e4cba612774afa9de0e3"
+        }
+      ],
+      "verification": {
+        "suites": [
+          "tests.test_platform_api",
+          "tests.test_platform_lt16a_llm_adapter",
+          "tests.test_platform_reducer",
+          "tests.test_platform_lt11c",
+          "tests.test_platform_replay_jobs",
+          "tests.test_platform_lt15c_lock_readonly",
+          "tests.test_platform_lt21_real_reduction"
+        ],
+        "tests_total": 150,
+        "result": "OK"
+      }
+    },
+    {
+      "record": "LT-21C",
+      "title": "API run detail notes must reflect real-model reduction / replay truth",
+      "created_at": "2026-12-22T16:30:00+08:00",
+      "note": "Follow-up truthfulness fix discovered while validating real DS runs: GET /api/runs/{id} returned stale manifest.notes seeded for the mock path ('No real LLM/model call ... mock output'). get_run now computes notes via _result_notes(flags, view); create_run also rewrites manifest.notes truthfully for real-model reductions. Historical LT-21/LT-21B pre/post values preserved unchanged. Both files backed up beforehand and backups verified byte-identical to pre-change state.",
+      "files": [
+        {
+          "path": "platform/backend/run_service.py",
+          "role": "source: get_run notes = _result_notes(flags, view); create_run updates manifest.notes for real-model reductions",
+          "changed_lines": [
+            "get_run: \"notes\": self._result_notes(flags, view)",
+            "create_run: if is_real_reduction: manifest[\"notes\"] = [real-model truth notes]"
+          ],
+          "pre_bytes": 147170,
+          "pre_sha256": "8a67444c28e18468c006ff08b2a4bf450808cf6fabac7e1434451000a1b66cca",
+          "post_bytes": 147677,
+          "post_sha256": "f118452d07921fd1f15b567c1518e021c2fee267a69bfc8d6e07f36ecab330e1",
+          "backup_path": "platform/backend/run_service.py.bak_lt21c_pre_20261222_run_service",
+          "backup_bytes": 147170,
+          "backup_sha256": "8a67444c28e18468c006ff08b2a4bf450808cf6fabac7e1434451000a1b66cca",
+          "identical": true
+        },
+        {
+          "path": "tests/test_platform_lt21_real_reduction.py",
+          "role": "test: assert real-model run detail notes never claim mock/no real call, before and after replay; mock run notes keep 'No real model was called'",
+          "pre_bytes": 30131,
+          "pre_sha256": "6de62043583ab8e8bcec5059a1fe25eb840a40bed8d2e4cba612774afa9de0e3",
+          "post_bytes": 30590,
+          "post_sha256": "605a00632c95816fb3cf02202b3f3192a31bfa00a9c20aabf96c908841072d8f",
+          "backup_path": "tests/test_platform_lt21_real_reduction.py.bak_lt21c_pre_20261222_lt21_tests",
+          "backup_bytes": 30131,
+          "backup_sha256": "6de62043583ab8e8bcec5059a1fe25eb840a40bed8d2e4cba612774afa9de0e3",
+          "identical": true
+        }
+      ],
+      "verification": {
+        "suites": [
+          "tests.test_platform_api",
+          "tests.test_platform_lt16a_llm_adapter",
+          "tests.test_platform_reducer",
+          "tests.test_platform_lt11c",
+          "tests.test_platform_replay_jobs",
+          "tests.test_platform_lt15c_lock_readonly",
+          "tests.test_platform_lt21_real_reduction"
+        ],
+        "tests_run": 150,
+        "result": "OK"
+      }
+    }
+  ]
+}

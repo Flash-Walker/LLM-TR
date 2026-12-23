@@ -1,0 +1,2832 @@
+{
+ "schema": "llm-tr-lt15d-file-hashes-1",
+ "task": "LT-WO-15D",
+ "generated_at": "2026-12-18T12:05:34+08:00",
+ "result": "PASS: lt15_repeat_real_v3 VERDICT/ok/COMPLETED/TARGET_VIOLATION/target=true; child ingested; evidence 43; cleanup clean; lock released (file retained); A + C = 2 valid repeats",
+ "scope": "Single real repeat run #3 in exclusive window; no code/device/contract/Replayer/history-run changes. New: runs/lt15_repeat_real_v3, runs/lt15_repeat_real_v3__device, repo-root lock file (LT-15C design, retained/released), LT-WO-15D docs/evidence/hashes.",
+ "no_existing_files_modified": true,
+ "backup_note": "LT-WO-15D modified no existing file; no pre-change backups required (lock file is a new runtime artifact from LT-WO-15C; runs are new).",
+ "command": "py -3.9 -B platform\\backend\\api.py --port 8000 --replay-adapter local-device --allow-real-device --allow-oracle-verdict",
+ "backend": {
+  "pid": 70676,
+  "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+  "lock_holder": {
+   "pid": 70676,
+   "acquired_at": "2026-12-18T03:57:38.706Z"
+  },
+  "health_initial": {
+   "status": "ok",
+   "read_only": false,
+   "auto_recover_replay": true,
+   "runs_root": "D:\\KEA\\LLM-TR\\runs",
+   "runs_root_lock": {
+    "schema": "llm-tr-runs-root-lock-info-1",
+    "mode": "exclusive-writer",
+    "held": true,
+    "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+    "runs_root": "D:\\KEA\\LLM-TR\\runs",
+    "mechanism": "msvcrt.locking(LK_NBLCK,1)",
+    "stale_lock_policy": "OS lock auto-released on process exit/crash; leftover lock file/PID metadata never blocks a restart",
+    "pid": 70676,
+    "acquired_at": "2026-12-18T03:57:38.706Z",
+    "holder": {
+     "schema": "llm-tr-runs-root-lock-1",
+     "runs_root": "D:\\KEA\\LLM-TR\\runs",
+     "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+     "pid": 70676,
+     "service": "llm-tr-backend",
+     "version": "0.4.0",
+     "purpose": "writable",
+     "acquired_at": "2026-12-18T03:57:38.706Z",
+     "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+     "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart"
+    }
+   },
+   "replay_adapter": {
+    "name": "local-device-replay-adapter",
+    "kind": "device-subprocess",
+    "is_mock": false,
+    "version": "8.1"
+   },
+   "replay_real_device_enabled": true,
+   "oracle_verdict_capability": true,
+   "oracle_verdict_enabled": true,
+   "launch_options": {
+    "replay_adapter": "local-device",
+    "allow_real_device": true,
+    "allow_oracle_verdict": true
+   },
+   "replay_staging_cleanup": {
+    "schema": "llm-tr-replay-staging-cleanup-1",
+    "runs_root": "runs",
+    "pattern": ".replay_staging_<run_id>_<12 lowercase hex>.tmp",
+    "scanned_matching": 0,
+    "cleaned": [],
+    "refused": [],
+    "errors": [],
+    "cleaned_count": 0,
+    "refused_count": 0,
+    "error_count": 0,
+    "at": "2026-12-18T03:57:38.707Z"
+   },
+   "time": "2026-12-18T03:57:47.778Z"
+  },
+  "health_post_replay": {
+   "status": "ok",
+   "read_only": false,
+   "auto_recover_replay": true,
+   "runs_root": "D:\\KEA\\LLM-TR\\runs",
+   "runs_root_lock": {
+    "schema": "llm-tr-runs-root-lock-info-1",
+    "mode": "exclusive-writer",
+    "held": true,
+    "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+    "runs_root": "D:\\KEA\\LLM-TR\\runs",
+    "mechanism": "msvcrt.locking(LK_NBLCK,1)",
+    "stale_lock_policy": "OS lock auto-released on process exit/crash; leftover lock file/PID metadata never blocks a restart",
+    "pid": 70676,
+    "acquired_at": "2026-12-18T03:57:38.706Z",
+    "holder": {
+     "schema": "llm-tr-runs-root-lock-1",
+     "runs_root": "D:\\KEA\\LLM-TR\\runs",
+     "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+     "pid": 70676,
+     "service": "llm-tr-backend",
+     "version": "0.4.0",
+     "purpose": "writable",
+     "acquired_at": "2026-12-18T03:57:38.706Z",
+     "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+     "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart"
+    }
+   },
+   "replay_adapter": {
+    "name": "local-device-replay-adapter",
+    "kind": "device-subprocess",
+    "is_mock": false,
+    "version": "8.1"
+   },
+   "replay_real_device_enabled": true,
+   "oracle_verdict_capability": true,
+   "oracle_verdict_enabled": true,
+   "launch_options": {
+    "replay_adapter": "local-device",
+    "allow_real_device": true,
+    "allow_oracle_verdict": true
+   },
+   "replay_staging_cleanup": {
+    "schema": "llm-tr-replay-staging-cleanup-1",
+    "runs_root": "runs",
+    "pattern": ".replay_staging_<run_id>_<12 lowercase hex>.tmp",
+    "scanned_matching": 0,
+    "cleaned": [],
+    "refused": [],
+    "errors": [],
+    "cleaned_count": 0,
+    "refused_count": 0,
+    "error_count": 0,
+    "at": "2026-12-18T03:57:38.707Z"
+   },
+   "time": "2026-12-18T04:00:48.006Z"
+  }
+ },
+ "run": {
+  "run_id": "lt15_repeat_real_v3",
+  "child_run_id": "lt15_repeat_real_v3__device",
+  "package": {
+   "status": 200,
+   "package_id": "pkg_cfde57d5823e9a96",
+   "sha256": "cfde57d5823e9a9630f97e79b7c3e3307cbea93cef4b4920c8566acaf5d4baa8",
+   "trace_id": "wiki_rename102_v2",
+   "checks": [
+    [
+     "zip_safety",
+     "PASS"
+    ],
+    [
+     "zip_limits",
+     "PASS"
+    ],
+    [
+     "required_files",
+     "PASS"
+    ],
+    [
+     "device_profile",
+     "PASS"
+    ],
+    [
+     "canonical",
+     "PASS"
+    ],
+    [
+     "vc_violation_checks",
+     "PASS"
+    ],
+    [
+     "trace_organization",
+     "PASS"
+    ]
+   ]
+  },
+  "create_status": 201,
+  "state": "VERDICT",
+  "status": "ok",
+  "request": {
+   "bytes": 1649,
+   "sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4"
+  },
+  "child_request": {
+   "bytes": 46874,
+   "sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041"
+  },
+  "candidate": {
+   "keep": [
+    "wiki_rename102_v2-line-000033",
+    "wiki_rename102_v2-line-000034",
+    "wiki_rename102_v2-line-000035",
+    "wiki_rename102_v2-line-000036",
+    "wiki_rename102_v2-line-000037",
+    "wiki_rename102_v2-line-000038"
+   ],
+   "keep_count": 6,
+   "action_count": 4,
+   "sha256": "e613d66bee7b8dd71e5e441b5511491871c240826b6bbd41291a60f7ab31281c",
+   "bytes": 1199,
+   "candidate_sha256_expected": "7feb842305af8ea7b82190a40e15236c1ea10d8f10151f60660cea39f4bd9188"
+  },
+  "device_profile_hash": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+  "trigger_log": [
+   {
+    "at": "2026-12-18T11:57:57+08:00",
+    "event": "pre_trigger_gate",
+    "health_status": "ok",
+    "health_read_only": false,
+    "health_auto_recover_replay": true,
+    "health_runs_root": "D:\\KEA\\LLM-TR\\runs",
+    "health_replay_adapter": {
+     "name": "local-device-replay-adapter",
+     "kind": "device-subprocess",
+     "is_mock": false,
+     "version": "8.1"
+    },
+    "health_replay_real_device_enabled": true,
+    "health_oracle_verdict_capability": true,
+    "health_launch_options": {
+     "replay_adapter": "local-device",
+     "allow_real_device": true,
+     "allow_oracle_verdict": true
+    },
+    "lock_info": {
+     "schema": "llm-tr-runs-root-lock-info-1",
+     "mode": "exclusive-writer",
+     "held": true,
+     "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+     "runs_root": "D:\\KEA\\LLM-TR\\runs",
+     "mechanism": "msvcrt.locking(LK_NBLCK,1)",
+     "stale_lock_policy": "OS lock auto-released on process exit/crash; leftover lock file/PID metadata never blocks a restart",
+     "pid": 70676,
+     "acquired_at": "2026-12-18T03:57:38.706Z",
+     "holder": {
+      "schema": "llm-tr-runs-root-lock-1",
+      "runs_root": "D:\\KEA\\LLM-TR\\runs",
+      "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+      "pid": 70676,
+      "service": "llm-tr-backend",
+      "version": "0.4.0",
+      "purpose": "writable",
+      "acquired_at": "2026-12-18T03:57:38.706Z",
+      "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+      "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart"
+     }
+    },
+    "lock_meta": {
+     "acquired_at": "2026-12-18T03:57:38.706Z",
+     "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+     "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+     "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+     "pid": 70676,
+     "purpose": "writable",
+     "runs_root": "D:\\KEA\\LLM-TR\\runs",
+     "schema": "llm-tr-runs-root-lock-1",
+     "service": "llm-tr-backend",
+     "version": "0.4.0"
+    },
+    "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+    "port_8000": true,
+    "port_8001": false,
+    "port_5554": false,
+    "adb": "List of devices attached",
+    "processes": [
+     {
+      "image": "python.exe",
+      "pid": "70676"
+     },
+     {
+      "image": "python.exe",
+      "pid": "71216"
+     }
+    ],
+    "staging": [],
+    "run_state": "VALIDATED",
+    "run_status": "ok",
+    "device_started": false,
+    "child_exists": false,
+    "target_dir_exists": true,
+    "dsh_subprocess_count": 3
+   },
+   {
+    "at": "2026-12-18T11:57:57+08:00",
+    "event": "trigger_post_replay"
+   },
+   {
+    "at": "2026-12-18T11:57:57+08:00",
+    "event": "enqueue_response",
+    "status": 202,
+    "job_id": "replay-41f5e8e164a8",
+    "state": "QUEUED",
+    "replay_keys": [
+     "status",
+     "adapter",
+     "job_id",
+     "attempt",
+     "queued_at",
+     "started_at",
+     "finished_at",
+     "progress",
+     "execution_status",
+     "oracle_status",
+     "target_reproduced",
+     "root_request_sha256",
+     "request_binding",
+     "verdict",
+     "result_path",
+     "result_sha256",
+     "result_bytes",
+     "validation",
+     "errors",
+     "reserved_states",
+     "reason",
+     "oracle_verdict_allowed",
+     "require_device_profile"
+    ],
+    "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+    "request_binding": {
+     "schema": "llm-tr-replay-request-binding-1",
+     "root_request_path": "request.json",
+     "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+     "root_request_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+     "root_request_replay_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+     "root_request_matches_record": true,
+     "root_request_is_symlink": false,
+     "evidence_request_path": null,
+     "child_request_path": "replay/request.json",
+     "child_request_sha256": null,
+     "child_request_is_symlink": false,
+     "bindings_separate": false,
+     "at": "2026-12-18T03:57:57.815Z"
+    }
+   },
+   {
+    "at": "2026-12-18T11:57:57+08:00",
+    "event": "state_change",
+    "state": "REPLAYING",
+    "status": "replay_running",
+    "replay_status": "REPLAYING",
+    "progress": {
+     "job_id": "replay-41f5e8e164a8",
+     "stage": "starting"
+    },
+    "execution_status": null,
+    "oracle_status": "NOT_EVALUABLE",
+    "target": null,
+    "device_started": false,
+    "replay_started": true
+   },
+   {
+    "at": "2026-12-18T11:57:59+08:00",
+    "event": "state_change",
+    "state": "REPLAYING",
+    "status": "replay_running",
+    "replay_status": "REPLAYING",
+    "progress": {
+     "child_run_id": "lt15_repeat_real_v3__device",
+     "package_id": "pkg_cfde57d5823e9a96",
+     "runner": "real",
+     "stage": "device-subprocess-starting",
+     "version": "8.1"
+    },
+    "execution_status": null,
+    "oracle_status": "NOT_EVALUABLE",
+    "target": null,
+    "device_started": false,
+    "replay_started": true
+   },
+   {
+    "at": "2026-12-18T12:00:26+08:00",
+    "event": "state_change",
+    "state": "VERDICT",
+    "status": "ok",
+    "replay_status": "COMPLETED",
+    "progress": {
+     "child_run_id": "lt15_repeat_real_v3__device",
+     "execution_status": "COMPLETED",
+     "runner": "real",
+     "stage": "device-result-ingested"
+    },
+    "execution_status": "COMPLETED",
+    "oracle_status": "TARGET_VIOLATION",
+    "target": true,
+    "device_started": true,
+    "replay_started": true
+   }
+  ],
+  "enqueue": {
+   "status": 202,
+   "body": {
+    "accepted": true,
+    "queued": true,
+    "run_id": "lt15_repeat_real_v3",
+    "state": "QUEUED",
+    "job_id": "replay-41f5e8e164a8",
+    "adapter": {
+     "name": "local-device-replay-adapter",
+     "kind": "device-subprocess",
+     "is_mock": false,
+     "version": "8.1"
+    },
+    "replay": {
+     "status": "QUEUED",
+     "adapter": {
+      "name": "local-device-replay-adapter",
+      "kind": "device-subprocess",
+      "is_mock": false,
+      "version": "8.1"
+     },
+     "job_id": "replay-41f5e8e164a8",
+     "attempt": 1,
+     "queued_at": "2026-12-18T03:57:57.814Z",
+     "started_at": null,
+     "finished_at": null,
+     "progress": {
+      "stage": "queued",
+      "job_id": "replay-41f5e8e164a8"
+     },
+     "execution_status": null,
+     "oracle_status": "NOT_EVALUABLE",
+     "target_reproduced": null,
+     "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+     "request_binding": {
+      "schema": "llm-tr-replay-request-binding-1",
+      "root_request_path": "request.json",
+      "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+      "root_request_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+      "root_request_replay_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+      "root_request_matches_record": true,
+      "root_request_is_symlink": false,
+      "evidence_request_path": null,
+      "child_request_path": "replay/request.json",
+      "child_request_sha256": null,
+      "child_request_is_symlink": false,
+      "bindings_separate": false,
+      "at": "2026-12-18T03:57:57.815Z"
+     },
+     "verdict": null,
+     "result_path": null,
+     "result_sha256": null,
+     "result_bytes": null,
+     "validation": null,
+     "errors": [],
+     "reserved_states": [
+      "QUEUED",
+      "REPLAYING",
+      "VERDICT"
+     ],
+     "reason": "Replay not started. Configure a replay adapter (explicit opt-in: --replay-adapter local-device; tests inject adapters) and POST /api/runs/{run_id}/replay; the default server refuses replay with 503 and never performs device operations implicitly.",
+     "oracle_verdict_allowed": true,
+     "require_device_profile": true
+    },
+    "links": {
+     "self": "/api/runs/lt15_repeat_real_v3",
+     "result": "/api/runs/lt15_repeat_real_v3/result",
+     "artifacts": "/api/runs/lt15_repeat_real_v3/artifacts",
+     "replay": "/api/runs/lt15_repeat_real_v3/replay",
+     "replay_result": "/api/runs/lt15_repeat_real_v3/replay-result",
+     "web": "/"
+    }
+   }
+  }
+ },
+ "root_run": {
+  "path": "runs/lt15_repeat_real_v3",
+  "file_count": 97,
+  "total_bytes": 6669813,
+  "tree_digest_sha256": "d9054e84fb74b1a35e907d3eba21386bb007d9d6e193b8ff3e7c954651260fa3",
+  "replay_files": {
+   "count": 88,
+   "bytes": 6402852,
+   "tree_digest": "d70a862bd62c6022ee1912950ab77a364054ec4631e887ef202223c6bacc0460"
+  },
+  "files": {
+   "candidate_keep.json": {
+    "bytes": 1199,
+    "sha256": "e613d66bee7b8dd71e5e441b5511491871c240826b6bbd41291a60f7ab31281c"
+   },
+   "graph.json": {
+    "bytes": 56192,
+    "sha256": "4121c5f2518b34fab71a60761ecea0231f89a0c8e901ae7fd01c9ed3e520db3d"
+   },
+   "graph_build_report.json": {
+    "bytes": 115503,
+    "sha256": "f30f273b67e41777f90639dcc3403bcf6b03cb2ba70a787dd878eb6739dd85ee"
+   },
+   "manifest.json": {
+    "bytes": 52323,
+    "sha256": "4296c8aab4ece8172dee551102b3b16666ddd2b2aa1d624ba8e83d9dd0e7b97a"
+   },
+   "reducer_prompt.txt": {
+    "bytes": 22683,
+    "sha256": "fb9718c6026a5f669741ed7d144caf9d1f9db2fbe97a67d635d3f4155497b69c"
+   },
+   "reducer_raw_response.txt": {
+    "bytes": 423,
+    "sha256": "1797a0011b905c1e60d43fba4691607f337b9c0d87a93ef62f0c8f96422e5f80"
+   },
+   "replay/after_activity.txt": {
+    "bytes": 30066,
+    "sha256": "7fe86b55973ee80e8c81345652c1e905a60395996799fa819f0b279dfe8f9a43"
+   },
+   "replay/before_activity.txt": {
+    "bytes": 25642,
+    "sha256": "294c6c269224b337a6045d94ef3358db1b742946fb6d94653e4b0f49a4856cfd"
+   },
+   "replay/boot_wait.log": {
+    "bytes": 1411,
+    "sha256": "494df65b078d5c5fd778775b607c3080afd0d35e983bcea1edb10bb100c1cb9f"
+   },
+   "replay/candidate.jsonl": {
+    "bytes": 1467,
+    "sha256": "7feb842305af8ea7b82190a40e15236c1ea10d8f10151f60660cea39f4bd9188"
+   },
+   "replay/candidate_keep.json": {
+    "bytes": 1199,
+    "sha256": "e613d66bee7b8dd71e5e441b5511491871c240826b6bbd41291a60f7ab31281c"
+   },
+   "replay/clean_reset_binding_validation.json": {
+    "bytes": 7509,
+    "sha256": "1fb043241855de34f0b91d01aeb36d61f7008d1d7fe9e8b996375cbaa3dd02c5"
+   },
+   "replay/clean_reset_contract_precheck.json": {
+    "bytes": 7538,
+    "sha256": "2ca86521b3fffd475b44a59edb02b62b50274da2f18a382b13060968c350364f"
+   },
+   "replay/cleanup_verification.json": {
+    "bytes": 572,
+    "sha256": "6d1479f6353a71ea73d0eb89c7fd09bd8515fcd356b9d4f72d7a008c46d2285e"
+   },
+   "replay/device_manifest.json": {
+    "bytes": 44958,
+    "sha256": "8a774334afcfd7a3119e79105fdb007a6da25af88aaa9c3fc73e67e05fb60cd7"
+   },
+   "replay/device_profile.json": {
+    "bytes": 1146,
+    "sha256": "448997cac8cc5ffcdc95db429473394cbfb40d6f225934fd2ef6a09a9330ad84"
+   },
+   "replay/device_profile_baseline.json": {
+    "bytes": 872,
+    "sha256": "405773f6eb77f55a7a181c1d018a04d694ec2080098d499b2b82b9344df048e3"
+   },
+   "replay/emulator_stderr.log": {
+    "bytes": 5658,
+    "sha256": "79847dce1f2e7535efe052907911f1355ba720cea2c1feb2ad9cfe55c47776ab"
+   },
+   "replay/emulator_stdout.log": {
+    "bytes": 7600,
+    "sha256": "a7dff4334fa1f77f2d8f0f254532997b423a9ecd7c31151ebcbb270c4d73e165"
+   },
+   "replay/emulator_stop.json": {
+    "bytes": 691,
+    "sha256": "82978545d6bfcdf7d886286741ff3de5e4ff5e4cf6da1695d90577df51ed1f1f"
+   },
+   "replay/events.jsonl": {
+    "bytes": 4807,
+    "sha256": "ce0e6f137fbb8870a30f174ebcd894f0d77ed101c76affe9eb1aa63504c83722"
+   },
+   "replay/ime/after_apply.json": {
+    "bytes": 1969,
+    "sha256": "6edc681bca9edfdeb16d99a9be03a1ab26bfe0cdd6920c3610deca24cb224a40"
+   },
+   "replay/ime/after_apply_commands.json": {
+    "bytes": 1752,
+    "sha256": "4ddefaba9ee726c0dc3143af4b2e7672dd748378b55cd296a9d5031b0484335b"
+   },
+   "replay/ime/after_apply_dumpsys_input_method.txt": {
+    "bytes": 720198,
+    "sha256": "ce5a69bfc4eb32bee55b76b76e15d94195188fec7a6262226374b6b029ff1c32"
+   },
+   "replay/ime/after_reset.json": {
+    "bytes": 1969,
+    "sha256": "e49d95b9ad150edac90079beee3b372c89c6cf4bb6e4c9432fa2e362121fd785"
+   },
+   "replay/ime/after_reset_commands.json": {
+    "bytes": 1752,
+    "sha256": "f156008c528c315eca977cf72ddd5af049a4a685941b94bbfbe861d967ce4ab1"
+   },
+   "replay/ime/after_reset_dumpsys_input_method.txt": {
+    "bytes": 762898,
+    "sha256": "e243e7b7d61159425646f5a44383715e3df72e45cebfc56a7a6c851d0040ae74"
+   },
+   "replay/ime/after_restore.json": {
+    "bytes": 1855,
+    "sha256": "c007ae96f584ebaf69dfecc3bad507fecf0d87e45435017fce7be395b9464926"
+   },
+   "replay/ime/after_restore_commands.json": {
+    "bytes": 1711,
+    "sha256": "808220deb492c3716b8feb3c1852223bb77cdbe198844ec64babd39df0b5c45b"
+   },
+   "replay/ime/after_restore_dumpsys_input_method.txt": {
+    "bytes": 92595,
+    "sha256": "8e5b8361e13636e69b669ad8b9f4ec3bb95563c67a9571076bddd778bf33af5d"
+   },
+   "replay/ime/before_apply.json": {
+    "bytes": 1852,
+    "sha256": "916d3a2800a7d7531491c77d44c17915ff8c47c29ffaed444d0792acc9c6882c"
+   },
+   "replay/ime/before_apply_commands.json": {
+    "bytes": 1711,
+    "sha256": "7a305426ed712e331220d6d85b2f48fb6efd66d9cdd7161c5b010af9d1c8e99b"
+   },
+   "replay/ime/before_apply_dumpsys_input_method.txt": {
+    "bytes": 78574,
+    "sha256": "0af89fa92c3262b25244a8c0b75ff6b2fb87c766643b4aa9937142f4a89defa5"
+   },
+   "replay/ime/ime_environment.json": {
+    "bytes": 11095,
+    "sha256": "e7f4df3563987dbaef6fdeab4c58be2a9e88df70c2d01720504feea08b8db3ed"
+   },
+   "replay/install_result.json": {
+    "bytes": 1045,
+    "sha256": "c0ba6b170744861223c6a17f26ee6fbe2dbd8da4c6f996101aaa8b93000d6a8b"
+   },
+   "replay/launch.json": {
+    "bytes": 878,
+    "sha256": "4942673b74863c5e114ac51bcff2de0ef2a85cb2d28a205489c7119b7d1be649"
+   },
+   "replay/oracle/input_contract_clean_reset.json": {
+    "bytes": 3607,
+    "sha256": "220f198062ae9eaf0eada2a77f11d2d541935725c82fb59d6fb44ff19a9e05f0"
+   },
+   "replay/oracle_result.json": {
+    "bytes": 11365,
+    "sha256": "25c3b6e7b6515b5be82d87ad7e0603ebb189b1a61cdc0b8b8addf5316807afe7"
+   },
+   "replay/pre_replay_gate.json": {
+    "bytes": 2813,
+    "sha256": "9e405ab340060e60ee36c60e45e392f81fc56c6d4447b1ce7ba759151f2034d3"
+   },
+   "replay/preflight.json": {
+    "bytes": 5635,
+    "sha256": "d1f9794a0791c3691868f1c506f3068a8c2e70d9bbe8915f35b994c00d02dd3b"
+   },
+   "replay/profile_comparison.json": {
+    "bytes": 2020,
+    "sha256": "6b2b41b043eee0dabe6ce5a3cf028b040df5d6d1cad86ff603410e9980bed8b9"
+   },
+   "replay/raw/commands.json": {
+    "bytes": 3776,
+    "sha256": "b0e9002f51d09e2ba434137899c7fe28c40be54d228975d6cd58d0e6d6063b28"
+   },
+   "replay/raw/dumpsys_input.txt": {
+    "bytes": 77356,
+    "sha256": "18f67c32b5bf1621729392b698c00929fa1e1f2d6466c546d0c127785a32e495"
+   },
+   "replay/raw/dumpsys_package.txt": {
+    "bytes": 24733,
+    "sha256": "7cb142bd1c5d5b273b8ebe99360b7bb9176f4fd83632d9285cb24b8c22c82dc1"
+   },
+   "replay/raw/dumpsys_package_after_install.txt": {
+    "bytes": 24733,
+    "sha256": "e91d42c3cdcd1737bec02acc1f80d33cff1b1ce1b644eb339c49fd8356c7ec96"
+   },
+   "replay/raw/dumpsys_window_displays.txt": {
+    "bytes": 18438,
+    "sha256": "4375fa98aaed27e764de47251927c48606c1be52de75b4a30051b736cc0f5faa"
+   },
+   "replay/raw/emu_avd_name.txt": {
+    "bytes": 13,
+    "sha256": "a59fd12e454f6d1a1e95dd60fff8b689340fe5dc9ad86bd16c05a03d5429a778"
+   },
+   "replay/raw/emu_avd_name_boot_verify.txt": {
+    "bytes": 13,
+    "sha256": "a59fd12e454f6d1a1e95dd60fff8b689340fe5dc9ad86bd16c05a03d5429a778"
+   },
+   "replay/raw/getprop.txt": {
+    "bytes": 23675,
+    "sha256": "f593ddeff4426fdc59d0c39375c81b9be457cfc87b477a3322f5a815db6229f5"
+   },
+   "replay/raw/install_stderr.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "replay/raw/install_stdout.txt": {
+    "bytes": 36,
+    "sha256": "781a31c82430c97897af612ece5e0ca2205e301cb5ff121ce2660541ea5182c7"
+   },
+   "replay/raw/parsed_fields.json": {
+    "bytes": 3152,
+    "sha256": "92752e318fba83923c37757f0370908064f4f514e361c0fcb4e2f8384346b864"
+   },
+   "replay/raw/pm_path.txt": {
+    "bytes": 99,
+    "sha256": "004b97f6c13adb441d38de502ee37c0f2420150547902c8cd0a4981498a967fa"
+   },
+   "replay/raw/replay_mismatch.jsonl": {
+    "bytes": 3221,
+    "sha256": "b55bd5009e31e566a2e67b048fcb8bd5d2a38747d1b6e7a1f948228f1d60a69a"
+   },
+   "replay/raw/replayer_internal.json": {
+    "bytes": 4326,
+    "sha256": "99134b2514a49c91e2c29220c1005159ab534962a440eadcded15415a55d1dce"
+   },
+   "replay/raw/replayer_result_v81.json": {
+    "bytes": 1356,
+    "sha256": "b6c886fdc9810a7e32bda63e795a5d4e1fb13235ab8a3b6c6bcd40655ad7cc9d"
+   },
+   "replay/raw/settings_accelerometer_rotation.txt": {
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+   },
+   "replay/raw/settings_auto_time_zone.txt": {
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+   },
+   "replay/raw/settings_font_scale.txt": {
+    "bytes": 4,
+    "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+   },
+   "replay/raw/settings_system_locales.txt": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+   },
+   "replay/raw/settings_user_rotation.txt": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+   },
+   "replay/raw/sys_boot_completed.txt": {
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+   },
+   "replay/raw/wm_density.txt": {
+    "bytes": 22,
+    "sha256": "c4d910beb2bd2a0e1934a659e6f50c1ce400c0186723be9ba5dacf57bc99b11e"
+   },
+   "replay/raw/wm_size.txt": {
+    "bytes": 25,
+    "sha256": "0c1dc85b173e71c1512ac91a4c1f824067135014349738f3321e49557c229141"
+   },
+   "replay/reference/lt10_v81_reset_after_reference.xml": {
+    "bytes": 39379,
+    "sha256": "6474514ff8f2172ed18f806947a76d0a47f145ecbcf25e7e0b07a17b127887a7"
+   },
+   "replay/replay-result-1.schema_validation.json": {
+    "bytes": 585,
+    "sha256": "98b36bf8f9a4b2dd8704acf1baed24daa50bde76efc5aaadaaf7220828d4cddf"
+   },
+   "replay/replay_after_activity.txt": {
+    "bytes": 30267,
+    "sha256": "0815d7577c9e474ddbc091fef12330a3bd31f2754c356948ce7473c87d0c256d"
+   },
+   "replay/replay_after_state.json": {
+    "bytes": 361,
+    "sha256": "730cdc3fc2a907a3fab7b5e1217b36f508513b50882f61124aa740432f88f2bc"
+   },
+   "replay/replay_stdout.log": {
+    "bytes": 5053,
+    "sha256": "c243101f268480fd97ef5ee6baf4476c7616b53f7580195b9f206154ec6e7161"
+   },
+   "replay/replayer_process.json": {
+    "bytes": 2810,
+    "sha256": "e82f0d82f4b73f06e50f75b5788f97d4223350aa186363c2512b4ef48fa736dd"
+   },
+   "replay/replayer_runner.json": {
+    "bytes": 4559,
+    "sha256": "d41565ea7d5d448245c7a10da1f77bb2b78806c87c8c7ed13f1392e90c971c75"
+   },
+   "replay/replayer_stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "replay/request.json": {
+    "bytes": 46874,
+    "sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041"
+   },
+   "replay/reset/after.png": {
+    "bytes": 126919,
+    "sha256": "38c82844b0880ea1d1d4eabbfe2924be8c78adb484eea176d10045c15e74292f"
+   },
+   "replay/reset/after.xml": {
+    "bytes": 39379,
+    "sha256": "6474514ff8f2172ed18f806947a76d0a47f145ecbcf25e7e0b07a17b127887a7"
+   },
+   "replay/reset/before.png": {
+    "bytes": 1401665,
+    "sha256": "95372e0ac6e06e6fe5a7b81172d926f36d705f46c437bc8b5758ed9eff45159d"
+   },
+   "replay/reset/before.xml": {
+    "bytes": 13991,
+    "sha256": "5ee6556ec1b3e12a04105bdd04e256924ade5ee77168e6d5ad3ee6de885f1f4d"
+   },
+   "replay/reset/reset_result.json": {
+    "bytes": 3457,
+    "sha256": "1d942ea0843d44be4c926b5c8a618b99b40611a7a7d6c169fbfeefa0ac0bdbb7"
+   },
+   "replay/reset/reset_stderr.log": {
+    "bytes": 298,
+    "sha256": "64582b215764ac35a538af396fd2dd6dbdbf4e313627777114de3243383d9d2a"
+   },
+   "replay/reset/reset_stdout.log": {
+    "bytes": 582,
+    "sha256": "b99b6e60ce37ca4e6e8c1937befa111a466a3262b16c186fbb7b4fb9f4bab3ce"
+   },
+   "replay/reset_after_state.json": {
+    "bytes": 325,
+    "sha256": "3dbe692ce0f6a8eab44086ad9793d9762a72ba1d4dbd807e548005f1caccfdd8"
+   },
+   "replay/reset_before_state.json": {
+    "bytes": 298,
+    "sha256": "08287c182d52d32853ce8f5eb941571648c46f011ba3878b7fbc0545817aa6fe"
+   },
+   "replay/run.log": {
+    "bytes": 2619,
+    "sha256": "0aec4377e1143abcac2b2a407e0d69abe871fa8e681314f8a4c3012d6c925ef8"
+   },
+   "replay/screenshots/replay_after.png": {
+    "bytes": 126893,
+    "sha256": "6f8ec48236d01ffcf2e75ed0f4dc489bc017c902d375534632493aa37612faee"
+   },
+   "replay/screenshots/screenshot-18-070152687.png": {
+    "bytes": 323590,
+    "sha256": "99e212cdfd7330bc6d671e2fd3d0d41dca8cdbf5092eaa12a4e034b2a07866eb"
+   },
+   "replay/screenshots/screenshot-18-070157871.png": {
+    "bytes": 321544,
+    "sha256": "cd9f97d9c02d545d154f2883b498a9548dd065f5c9132fa746d7dbd7b7d678c6"
+   },
+   "replay/screenshots/screenshot-18-070201682.png": {
+    "bytes": 396237,
+    "sha256": "3cfb2da0eb02544ab368f507a9888fc121c77a0a0bbefa3dbfdf7b31f7048bf4"
+   },
+   "replay/screenshots/screenshot-18-070207519.png": {
+    "bytes": 469532,
+    "sha256": "78dd3fb5a357122452d1ec831801e6ac75821bc8388dbc16e3a51553961e6c54"
+   },
+   "replay/screenshots/screenshot-18-070209973.png": {
+    "bytes": 483901,
+    "sha256": "c15e027e612c424b5dc16d8093b5041b61b08ee8eaa3171ed82f2568c88873cb"
+   },
+   "replay/screenshots/screenshot-18-070216027.png": {
+    "bytes": 322274,
+    "sha256": "77f1bb88faaa07f01c07c203bdd489f7f084d262dbaa8de44b0598f303faf359"
+   },
+   "replay/summary.json": {
+    "bytes": 51523,
+    "sha256": "78f229e96473245b9492b8858a5b34ffc6b2f1c4a5f896e9aa3d938f2e5158b1"
+   },
+   "replay/xml/18-150152542-00021.xml": {
+    "bytes": 57565,
+    "sha256": "2a61981aa016d2c89065f0fe92e670f0c80f5c3eb951195d9c1b12820729f461"
+   },
+   "replay/xml/18-150218899-00022.xml": {
+    "bytes": 57568,
+    "sha256": "e488d5cd849dd014d0b9b053e9d0910175201f4acb0ed0f3aa9bf7610628bb73"
+   },
+   "replay/xml/replay_after.xml": {
+    "bytes": 39383,
+    "sha256": "04e37ddddbcefe7074228c89bd59ad38d96b4d60bbc88cbe5af4c062f00e96da"
+   },
+   "replay-result-1.json": {
+    "bytes": 12285,
+    "sha256": "5e7259acba70692a1280764f90e9210ba736eea55d18132938d66f42c9a782ee"
+   },
+   "request.json": {
+    "bytes": 1649,
+    "sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4"
+   },
+   "validation.json": {
+    "bytes": 4704,
+    "sha256": "74a65a26296c0b13ea08aabb7302a5910f8f856de483dcdc8eb7ae626fd52f4b"
+   }
+  }
+ },
+ "child_run": {
+  "path": "runs/lt15_repeat_real_v3__device",
+  "file_count": 89,
+  "total_bytes": 6414772,
+  "tree_digest_sha256": "7fa475515aee9dd993ce168b21ea6f85a807566f9084da3d8daec070dc6b84dc",
+  "files": {
+   "after_activity.txt": {
+    "bytes": 30066,
+    "sha256": "7fe86b55973ee80e8c81345652c1e905a60395996799fa819f0b279dfe8f9a43"
+   },
+   "before_activity.txt": {
+    "bytes": 25642,
+    "sha256": "294c6c269224b337a6045d94ef3358db1b742946fb6d94653e4b0f49a4856cfd"
+   },
+   "boot_wait.log": {
+    "bytes": 1411,
+    "sha256": "494df65b078d5c5fd778775b607c3080afd0d35e983bcea1edb10bb100c1cb9f"
+   },
+   "candidate.jsonl": {
+    "bytes": 1467,
+    "sha256": "7feb842305af8ea7b82190a40e15236c1ea10d8f10151f60660cea39f4bd9188"
+   },
+   "candidate_keep.json": {
+    "bytes": 1199,
+    "sha256": "e613d66bee7b8dd71e5e441b5511491871c240826b6bbd41291a60f7ab31281c"
+   },
+   "clean_reset_binding_validation.json": {
+    "bytes": 7509,
+    "sha256": "1fb043241855de34f0b91d01aeb36d61f7008d1d7fe9e8b996375cbaa3dd02c5"
+   },
+   "clean_reset_contract_precheck.json": {
+    "bytes": 7538,
+    "sha256": "2ca86521b3fffd475b44a59edb02b62b50274da2f18a382b13060968c350364f"
+   },
+   "cleanup_verification.json": {
+    "bytes": 572,
+    "sha256": "6d1479f6353a71ea73d0eb89c7fd09bd8515fcd356b9d4f72d7a008c46d2285e"
+   },
+   "device_profile.json": {
+    "bytes": 1146,
+    "sha256": "448997cac8cc5ffcdc95db429473394cbfb40d6f225934fd2ef6a09a9330ad84"
+   },
+   "device_profile_baseline.json": {
+    "bytes": 872,
+    "sha256": "405773f6eb77f55a7a181c1d018a04d694ec2080098d499b2b82b9344df048e3"
+   },
+   "emulator_stderr.log": {
+    "bytes": 5658,
+    "sha256": "79847dce1f2e7535efe052907911f1355ba720cea2c1feb2ad9cfe55c47776ab"
+   },
+   "emulator_stdout.log": {
+    "bytes": 7600,
+    "sha256": "a7dff4334fa1f77f2d8f0f254532997b423a9ecd7c31151ebcbb270c4d73e165"
+   },
+   "emulator_stop.json": {
+    "bytes": 691,
+    "sha256": "82978545d6bfcdf7d886286741ff3de5e4ff5e4cf6da1695d90577df51ed1f1f"
+   },
+   "events.jsonl": {
+    "bytes": 4807,
+    "sha256": "ce0e6f137fbb8870a30f174ebcd894f0d77ed101c76affe9eb1aa63504c83722"
+   },
+   "ime/after_apply.json": {
+    "bytes": 1969,
+    "sha256": "6edc681bca9edfdeb16d99a9be03a1ab26bfe0cdd6920c3610deca24cb224a40"
+   },
+   "ime/after_apply_commands.json": {
+    "bytes": 1752,
+    "sha256": "4ddefaba9ee726c0dc3143af4b2e7672dd748378b55cd296a9d5031b0484335b"
+   },
+   "ime/after_apply_dumpsys_input_method.txt": {
+    "bytes": 720198,
+    "sha256": "ce5a69bfc4eb32bee55b76b76e15d94195188fec7a6262226374b6b029ff1c32"
+   },
+   "ime/after_reset.json": {
+    "bytes": 1969,
+    "sha256": "e49d95b9ad150edac90079beee3b372c89c6cf4bb6e4c9432fa2e362121fd785"
+   },
+   "ime/after_reset_commands.json": {
+    "bytes": 1752,
+    "sha256": "f156008c528c315eca977cf72ddd5af049a4a685941b94bbfbe861d967ce4ab1"
+   },
+   "ime/after_reset_dumpsys_input_method.txt": {
+    "bytes": 762898,
+    "sha256": "e243e7b7d61159425646f5a44383715e3df72e45cebfc56a7a6c851d0040ae74"
+   },
+   "ime/after_restore.json": {
+    "bytes": 1855,
+    "sha256": "c007ae96f584ebaf69dfecc3bad507fecf0d87e45435017fce7be395b9464926"
+   },
+   "ime/after_restore_commands.json": {
+    "bytes": 1711,
+    "sha256": "808220deb492c3716b8feb3c1852223bb77cdbe198844ec64babd39df0b5c45b"
+   },
+   "ime/after_restore_dumpsys_input_method.txt": {
+    "bytes": 92595,
+    "sha256": "8e5b8361e13636e69b669ad8b9f4ec3bb95563c67a9571076bddd778bf33af5d"
+   },
+   "ime/before_apply.json": {
+    "bytes": 1852,
+    "sha256": "916d3a2800a7d7531491c77d44c17915ff8c47c29ffaed444d0792acc9c6882c"
+   },
+   "ime/before_apply_commands.json": {
+    "bytes": 1711,
+    "sha256": "7a305426ed712e331220d6d85b2f48fb6efd66d9cdd7161c5b010af9d1c8e99b"
+   },
+   "ime/before_apply_dumpsys_input_method.txt": {
+    "bytes": 78574,
+    "sha256": "0af89fa92c3262b25244a8c0b75ff6b2fb87c766643b4aa9937142f4a89defa5"
+   },
+   "ime/ime_environment.json": {
+    "bytes": 11095,
+    "sha256": "e7f4df3563987dbaef6fdeab4c58be2a9e88df70c2d01720504feea08b8db3ed"
+   },
+   "install_result.json": {
+    "bytes": 1045,
+    "sha256": "c0ba6b170744861223c6a17f26ee6fbe2dbd8da4c6f996101aaa8b93000d6a8b"
+   },
+   "launch.json": {
+    "bytes": 878,
+    "sha256": "4942673b74863c5e114ac51bcff2de0ef2a85cb2d28a205489c7119b7d1be649"
+   },
+   "manifest.json": {
+    "bytes": 44958,
+    "sha256": "8a774334afcfd7a3119e79105fdb007a6da25af88aaa9c3fc73e67e05fb60cd7"
+   },
+   "oracle/input_contract_clean_reset.json": {
+    "bytes": 3607,
+    "sha256": "220f198062ae9eaf0eada2a77f11d2d541935725c82fb59d6fb44ff19a9e05f0"
+   },
+   "oracle_result.json": {
+    "bytes": 11365,
+    "sha256": "25c3b6e7b6515b5be82d87ad7e0603ebb189b1a61cdc0b8b8addf5316807afe7"
+   },
+   "pre_replay_gate.json": {
+    "bytes": 2813,
+    "sha256": "9e405ab340060e60ee36c60e45e392f81fc56c6d4447b1ce7ba759151f2034d3"
+   },
+   "preflight.json": {
+    "bytes": 5635,
+    "sha256": "d1f9794a0791c3691868f1c506f3068a8c2e70d9bbe8915f35b994c00d02dd3b"
+   },
+   "profile_comparison.json": {
+    "bytes": 2020,
+    "sha256": "6b2b41b043eee0dabe6ce5a3cf028b040df5d6d1cad86ff603410e9980bed8b9"
+   },
+   "raw/commands.json": {
+    "bytes": 3776,
+    "sha256": "b0e9002f51d09e2ba434137899c7fe28c40be54d228975d6cd58d0e6d6063b28"
+   },
+   "raw/dumpsys_input.txt": {
+    "bytes": 77356,
+    "sha256": "18f67c32b5bf1621729392b698c00929fa1e1f2d6466c546d0c127785a32e495"
+   },
+   "raw/dumpsys_package.txt": {
+    "bytes": 24733,
+    "sha256": "7cb142bd1c5d5b273b8ebe99360b7bb9176f4fd83632d9285cb24b8c22c82dc1"
+   },
+   "raw/dumpsys_package_after_install.txt": {
+    "bytes": 24733,
+    "sha256": "e91d42c3cdcd1737bec02acc1f80d33cff1b1ce1b644eb339c49fd8356c7ec96"
+   },
+   "raw/dumpsys_window_displays.txt": {
+    "bytes": 18438,
+    "sha256": "4375fa98aaed27e764de47251927c48606c1be52de75b4a30051b736cc0f5faa"
+   },
+   "raw/emu_avd_name.txt": {
+    "bytes": 13,
+    "sha256": "a59fd12e454f6d1a1e95dd60fff8b689340fe5dc9ad86bd16c05a03d5429a778"
+   },
+   "raw/emu_avd_name_boot_verify.txt": {
+    "bytes": 13,
+    "sha256": "a59fd12e454f6d1a1e95dd60fff8b689340fe5dc9ad86bd16c05a03d5429a778"
+   },
+   "raw/getprop.txt": {
+    "bytes": 23675,
+    "sha256": "f593ddeff4426fdc59d0c39375c81b9be457cfc87b477a3322f5a815db6229f5"
+   },
+   "raw/install_stderr.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "raw/install_stdout.txt": {
+    "bytes": 36,
+    "sha256": "781a31c82430c97897af612ece5e0ca2205e301cb5ff121ce2660541ea5182c7"
+   },
+   "raw/parsed_fields.json": {
+    "bytes": 3152,
+    "sha256": "92752e318fba83923c37757f0370908064f4f514e361c0fcb4e2f8384346b864"
+   },
+   "raw/pm_path.txt": {
+    "bytes": 99,
+    "sha256": "004b97f6c13adb441d38de502ee37c0f2420150547902c8cd0a4981498a967fa"
+   },
+   "raw/replay_mismatch.jsonl": {
+    "bytes": 3221,
+    "sha256": "b55bd5009e31e566a2e67b048fcb8bd5d2a38747d1b6e7a1f948228f1d60a69a"
+   },
+   "raw/replayer_internal.json": {
+    "bytes": 4326,
+    "sha256": "99134b2514a49c91e2c29220c1005159ab534962a440eadcded15415a55d1dce"
+   },
+   "raw/replayer_result_v81.json": {
+    "bytes": 1356,
+    "sha256": "b6c886fdc9810a7e32bda63e795a5d4e1fb13235ab8a3b6c6bcd40655ad7cc9d"
+   },
+   "raw/settings_accelerometer_rotation.txt": {
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+   },
+   "raw/settings_auto_time_zone.txt": {
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+   },
+   "raw/settings_font_scale.txt": {
+    "bytes": 4,
+    "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+   },
+   "raw/settings_system_locales.txt": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+   },
+   "raw/settings_user_rotation.txt": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+   },
+   "raw/sys_boot_completed.txt": {
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+   },
+   "raw/wm_density.txt": {
+    "bytes": 22,
+    "sha256": "c4d910beb2bd2a0e1934a659e6f50c1ce400c0186723be9ba5dacf57bc99b11e"
+   },
+   "raw/wm_size.txt": {
+    "bytes": 25,
+    "sha256": "0c1dc85b173e71c1512ac91a4c1f824067135014349738f3321e49557c229141"
+   },
+   "reference/lt10_v81_reset_after_reference.xml": {
+    "bytes": 39379,
+    "sha256": "6474514ff8f2172ed18f806947a76d0a47f145ecbcf25e7e0b07a17b127887a7"
+   },
+   "replay-result-1.json": {
+    "bytes": 11920,
+    "sha256": "621379c573d0c2b51dce5e2784abefcadbeab4a501584e3194b7f2ec58435dad"
+   },
+   "replay-result-1.schema_validation.json": {
+    "bytes": 585,
+    "sha256": "98b36bf8f9a4b2dd8704acf1baed24daa50bde76efc5aaadaaf7220828d4cddf"
+   },
+   "replay_after_activity.txt": {
+    "bytes": 30267,
+    "sha256": "0815d7577c9e474ddbc091fef12330a3bd31f2754c356948ce7473c87d0c256d"
+   },
+   "replay_after_state.json": {
+    "bytes": 361,
+    "sha256": "730cdc3fc2a907a3fab7b5e1217b36f508513b50882f61124aa740432f88f2bc"
+   },
+   "replayer_process.json": {
+    "bytes": 2810,
+    "sha256": "e82f0d82f4b73f06e50f75b5788f97d4223350aa186363c2512b4ef48fa736dd"
+   },
+   "replayer_runner.json": {
+    "bytes": 4559,
+    "sha256": "d41565ea7d5d448245c7a10da1f77bb2b78806c87c8c7ed13f1392e90c971c75"
+   },
+   "replayer_stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "replayer_stdout.log": {
+    "bytes": 5053,
+    "sha256": "c243101f268480fd97ef5ee6baf4476c7616b53f7580195b9f206154ec6e7161"
+   },
+   "request.json": {
+    "bytes": 46874,
+    "sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041"
+   },
+   "reset/after.png": {
+    "bytes": 126919,
+    "sha256": "38c82844b0880ea1d1d4eabbfe2924be8c78adb484eea176d10045c15e74292f"
+   },
+   "reset/after.xml": {
+    "bytes": 39379,
+    "sha256": "6474514ff8f2172ed18f806947a76d0a47f145ecbcf25e7e0b07a17b127887a7"
+   },
+   "reset/before.png": {
+    "bytes": 1401665,
+    "sha256": "95372e0ac6e06e6fe5a7b81172d926f36d705f46c437bc8b5758ed9eff45159d"
+   },
+   "reset/before.xml": {
+    "bytes": 13991,
+    "sha256": "5ee6556ec1b3e12a04105bdd04e256924ade5ee77168e6d5ad3ee6de885f1f4d"
+   },
+   "reset/reset_result.json": {
+    "bytes": 3457,
+    "sha256": "1d942ea0843d44be4c926b5c8a618b99b40611a7a7d6c169fbfeefa0ac0bdbb7"
+   },
+   "reset/reset_stderr.log": {
+    "bytes": 298,
+    "sha256": "64582b215764ac35a538af396fd2dd6dbdbf4e313627777114de3243383d9d2a"
+   },
+   "reset/reset_stdout.log": {
+    "bytes": 582,
+    "sha256": "b99b6e60ce37ca4e6e8c1937befa111a466a3262b16c186fbb7b4fb9f4bab3ce"
+   },
+   "reset_after_state.json": {
+    "bytes": 325,
+    "sha256": "3dbe692ce0f6a8eab44086ad9793d9762a72ba1d4dbd807e548005f1caccfdd8"
+   },
+   "reset_before_state.json": {
+    "bytes": 298,
+    "sha256": "08287c182d52d32853ce8f5eb941571648c46f011ba3878b7fbc0545817aa6fe"
+   },
+   "run.log": {
+    "bytes": 2619,
+    "sha256": "0aec4377e1143abcac2b2a407e0d69abe871fa8e681314f8a4c3012d6c925ef8"
+   },
+   "screenshots/replay_after.png": {
+    "bytes": 126893,
+    "sha256": "6f8ec48236d01ffcf2e75ed0f4dc489bc017c902d375534632493aa37612faee"
+   },
+   "screenshots/screenshot-18-070152687.png": {
+    "bytes": 323590,
+    "sha256": "99e212cdfd7330bc6d671e2fd3d0d41dca8cdbf5092eaa12a4e034b2a07866eb"
+   },
+   "screenshots/screenshot-18-070157871.png": {
+    "bytes": 321544,
+    "sha256": "cd9f97d9c02d545d154f2883b498a9548dd065f5c9132fa746d7dbd7b7d678c6"
+   },
+   "screenshots/screenshot-18-070201682.png": {
+    "bytes": 396237,
+    "sha256": "3cfb2da0eb02544ab368f507a9888fc121c77a0a0bbefa3dbfdf7b31f7048bf4"
+   },
+   "screenshots/screenshot-18-070207519.png": {
+    "bytes": 469532,
+    "sha256": "78dd3fb5a357122452d1ec831801e6ac75821bc8388dbc16e3a51553961e6c54"
+   },
+   "screenshots/screenshot-18-070209973.png": {
+    "bytes": 483901,
+    "sha256": "c15e027e612c424b5dc16d8093b5041b61b08ee8eaa3171ed82f2568c88873cb"
+   },
+   "screenshots/screenshot-18-070216027.png": {
+    "bytes": 322274,
+    "sha256": "77f1bb88faaa07f01c07c203bdd489f7f084d262dbaa8de44b0598f303faf359"
+   },
+   "summary.json": {
+    "bytes": 51523,
+    "sha256": "78f229e96473245b9492b8858a5b34ffc6b2f1c4a5f896e9aa3d938f2e5158b1"
+   },
+   "xml/18-150152542-00021.xml": {
+    "bytes": 57565,
+    "sha256": "2a61981aa016d2c89065f0fe92e670f0c80f5c3eb951195d9c1b12820729f461"
+   },
+   "xml/18-150218899-00022.xml": {
+    "bytes": 57568,
+    "sha256": "e488d5cd849dd014d0b9b053e9d0910175201f4acb0ed0f3aa9bf7610628bb73"
+   },
+   "xml/replay_after.xml": {
+    "bytes": 39383,
+    "sha256": "04e37ddddbcefe7074228c89bd59ad38d96b4d60bbc88cbe5af4c062f00e96da"
+   }
+  }
+ },
+ "key_hashes": {
+  "runs/lt15_repeat_real_v3/replay-result-1.json": {
+   "path": "runs/lt15_repeat_real_v3/replay-result-1.json",
+   "bytes": 12285,
+   "md5": "2b95d80f27621d914343140f36d0639d",
+   "sha256": "5e7259acba70692a1280764f90e9210ba736eea55d18132938d66f42c9a782ee"
+  },
+  "runs/lt15_repeat_real_v3/manifest.json": {
+   "path": "runs/lt15_repeat_real_v3/manifest.json",
+   "bytes": 52323,
+   "md5": "9d0bc0b881a58018a6b4aa4b0a4b5734",
+   "sha256": "4296c8aab4ece8172dee551102b3b16666ddd2b2aa1d624ba8e83d9dd0e7b97a"
+  },
+  "runs/lt15_repeat_real_v3/request.json": {
+   "path": "runs/lt15_repeat_real_v3/request.json",
+   "bytes": 1649,
+   "md5": "d4446f43245f243a61e946db7027a2ef",
+   "sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4"
+  },
+  "runs/lt15_repeat_real_v3/candidate_keep.json": {
+   "path": "runs/lt15_repeat_real_v3/candidate_keep.json",
+   "bytes": 1199,
+   "md5": "beaedb03b4f4e63fcf1455d2cf963838",
+   "sha256": "e613d66bee7b8dd71e5e441b5511491871c240826b6bbd41291a60f7ab31281c"
+  },
+  "runs/lt15_repeat_real_v3/validation.json": {
+   "path": "runs/lt15_repeat_real_v3/validation.json",
+   "bytes": 4704,
+   "md5": "97b370217349404c35e0477fd5bbbd6a",
+   "sha256": "74a65a26296c0b13ea08aabb7302a5910f8f856de483dcdc8eb7ae626fd52f4b"
+  },
+  "runs/lt15_repeat_real_v3/replay/request.json": {
+   "path": "runs/lt15_repeat_real_v3/replay/request.json",
+   "bytes": 46874,
+   "md5": "b6c16b3212c1c709788c25705d0698fb",
+   "sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041"
+  },
+  "runs/lt15_repeat_real_v3/replay/xml/replay_after.xml": {
+   "path": "runs/lt15_repeat_real_v3/replay/xml/replay_after.xml",
+   "bytes": 39383,
+   "md5": "9bc2b40054e9845b5b8cb21dfbd7b400",
+   "sha256": "04e37ddddbcefe7074228c89bd59ad38d96b4d60bbc88cbe5af4c062f00e96da"
+  },
+  "runs/lt15_repeat_real_v3/replay/run.log": {
+   "path": "runs/lt15_repeat_real_v3/replay/run.log",
+   "bytes": 2619,
+   "md5": "cbd3fbad8f1a1938c23f4f9f59044989",
+   "sha256": "0aec4377e1143abcac2b2a407e0d69abe871fa8e681314f8a4c3012d6c925ef8"
+  },
+  "runs/lt15_repeat_real_v3__device/replay-result-1.json": {
+   "path": "runs/lt15_repeat_real_v3__device/replay-result-1.json",
+   "bytes": 11920,
+   "md5": "3c7ed65013543d89bf1fda3d99d89be3",
+   "sha256": "621379c573d0c2b51dce5e2784abefcadbeab4a501584e3194b7f2ec58435dad"
+  },
+  "runs/lt15_repeat_real_v3__device/manifest.json": {
+   "path": "runs/lt15_repeat_real_v3__device/manifest.json",
+   "bytes": 44958,
+   "md5": "15f60ae903e2a1dcdc0ae0137289ac68",
+   "sha256": "8a774334afcfd7a3119e79105fdb007a6da25af88aaa9c3fc73e67e05fb60cd7"
+  },
+  "runs/lt15_repeat_real_v3__device/request.json": {
+   "path": "runs/lt15_repeat_real_v3__device/request.json",
+   "bytes": 46874,
+   "md5": "b6c16b3212c1c709788c25705d0698fb",
+   "sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041"
+  },
+  "runs/lt15_repeat_real_v3__device/oracle_result.json": {
+   "path": "runs/lt15_repeat_real_v3__device/oracle_result.json",
+   "bytes": 11365,
+   "md5": "c3b09bc6b2eeb9c2c64a40d221e170ec",
+   "sha256": "25c3b6e7b6515b5be82d87ad7e0603ebb189b1a61cdc0b8b8addf5316807afe7"
+  },
+  "runs/lt15_repeat_real_v3__device/cleanup_verification.json": {
+   "path": "runs/lt15_repeat_real_v3__device/cleanup_verification.json",
+   "bytes": 572,
+   "md5": "766ec5662ac010ab47a6e410064f4d04",
+   "sha256": "6d1479f6353a71ea73d0eb89c7fd09bd8515fcd356b9d4f72d7a008c46d2285e"
+  },
+  "runs/lt15_repeat_real_v3__device/emulator_stop.json": {
+   "path": "runs/lt15_repeat_real_v3__device/emulator_stop.json",
+   "bytes": 691,
+   "md5": "bfb6afe4d3ef6d35f92cb87690a6f816",
+   "sha256": "82978545d6bfcdf7d886286741ff3de5e4ff5e4cf6da1695d90577df51ed1f1f"
+  },
+  "runs/lt15_repeat_real_v3__device/ime/ime_environment.json": {
+   "path": "runs/lt15_repeat_real_v3__device/ime/ime_environment.json",
+   "bytes": 11095,
+   "md5": "6b693d6717e7e43b3ca980381ddc04df",
+   "sha256": "e7f4df3563987dbaef6fdeab4c58be2a9e88df70c2d01720504feea08b8db3ed"
+  },
+  "runs/lt15_repeat_real_v3__device/run.log": {
+   "path": "runs/lt15_repeat_real_v3__device/run.log",
+   "bytes": 2619,
+   "md5": "cbd3fbad8f1a1938c23f4f9f59044989",
+   "sha256": "0aec4377e1143abcac2b2a407e0d69abe871fa8e681314f8a4c3012d6c925ef8"
+  },
+  "runs/lt11c_stage_b_real_v1/replay-result-1.json": {
+   "path": "runs/lt11c_stage_b_real_v1/replay-result-1.json",
+   "bytes": 12289,
+   "md5": "b6f0dd994428d0aad2bb14f2e493a2c3",
+   "sha256": "3b4d59d26835c246b3b7ca7180bb0c7d542eeee06417eda8f96132b0b90d4bdd"
+  },
+  "runs/lt11c_stage_b_real_v1/manifest.json": {
+   "path": "runs/lt11c_stage_b_real_v1/manifest.json",
+   "bytes": 52525,
+   "md5": "bf4c6d893fef98fbad9414100f5be250",
+   "sha256": "32097e90658d097ffd6ebe17d2748c437bc65d8b4b02862158ceadbae1693238"
+  },
+  "runs/lt11c_stage_b_real_v1/request.json": {
+   "path": "runs/lt11c_stage_b_real_v1/request.json",
+   "bytes": 1651,
+   "md5": "12e1f5b4430f140c30ef98bcc877aafb",
+   "sha256": "eb8813a0122b0eb12da568b160d008ad29d9a6e72e35ff210f0caf3d33fa2fe2"
+  },
+  "runs/lt11c_stage_b_real_v1__device/replay-result-1.json": {
+   "path": "runs/lt11c_stage_b_real_v1__device/replay-result-1.json",
+   "bytes": 11924,
+   "md5": "e6bcb7bacc27bf362e88b7a473951530",
+   "sha256": "ccba4c39bb2b12143b2907a46e5d1bead944de23d46f602cdc505cadb0d29c55"
+  },
+  "runs/lt11c_stage_b_real_v1__device/request.json": {
+   "path": "runs/lt11c_stage_b_real_v1__device/request.json",
+   "bytes": 46882,
+   "md5": "7bb92a33052613bbb451466edda8d8ac",
+   "sha256": "9e291ef3c12766a6d556ccf288b634d50c46fb26127a23151f91bfac9248e92b"
+  },
+  "runs/lt15_repeat_real_v2/manifest.json": {
+   "path": "runs/lt15_repeat_real_v2/manifest.json",
+   "bytes": 14730,
+   "md5": "58cd456b3bb90a106bd20196696c3fac",
+   "sha256": "630536a2b3d6e51bc2952135a0de2714d4a11e20ba06a165504e8d0e4bc2526c"
+  },
+  "runs/lt15_repeat_real_v2/request.json": {
+   "path": "runs/lt15_repeat_real_v2/request.json",
+   "bytes": 1649,
+   "md5": "c9b4e2d34ea72c5e39110efb81e1ebe6",
+   "sha256": "06b23b2f80a9c142c4d3be8822fbef53279ba1cecf73bc2324a30bc14525456a"
+  },
+  "runs/lt15_repeat_real_v2__device/replay-result-1.json": {
+   "path": "runs/lt15_repeat_real_v2__device/replay-result-1.json",
+   "bytes": 11920,
+   "md5": "d00247be4bbf30f54fb9f4c23d5a6ffa",
+   "sha256": "7c9aa09d3c10a45cdea11a96f20ee8ce27aab8f721d1843a882585c559146fd0"
+  },
+  "runs/lt15_repeat_real_v2__device/request.json": {
+   "path": "runs/lt15_repeat_real_v2__device/request.json",
+   "bytes": 46874,
+   "md5": "ab1173851abe240ec87e879a3c59693e",
+   "sha256": "c888a94e519708e48644483b430d680724c47e4ad92293c26ed66720e54ac17b"
+  },
+  "platform/backend/api.py": {
+   "path": "platform/backend/api.py",
+   "bytes": 32402,
+   "md5": "57a7ae47c702822437c64e1af8c8a840",
+   "sha256": "f508d60e96da291b92df0b8d3fc2003f45e2b0e5795e59680800b122d1c2abfd"
+  },
+  "platform/backend/run_service.py": {
+   "path": "platform/backend/run_service.py",
+   "bytes": 140806,
+   "md5": "e5536a657af2581a518061ae28ecbff7",
+   "sha256": "ae9de2613ea8af935d7270f2c1a3a1fdece0fe30257559ee84512cacf4258854"
+  },
+  "platform/backend/runs_root_lock.py": {
+   "path": "platform/backend/runs_root_lock.py",
+   "bytes": 14915,
+   "md5": "c3f09d1ec53f52ca62c5696f9d12a9c5",
+   "sha256": "7e66796c50d9bc4dbc6b458dd6095a070e1224a2ed08fc36cf30115c920a5a81"
+  },
+  "platform/backend/README.md": {
+   "path": "platform/backend/README.md",
+   "bytes": 150006,
+   "md5": "e5c2bc5c3cbf578a5397a83880ab18a7",
+   "sha256": "1fa3e3bb057dd2117b73bb6bc14ad41fdf98e82527d7d96d4c647cbbd6ae3fed"
+  },
+  "platform/backend/LT-WO-15C_RECEIPT.md": {
+   "path": "platform/backend/LT-WO-15C_RECEIPT.md",
+   "bytes": 16222,
+   "md5": "73afc9aed4ecd78cb2cb704398065156",
+   "sha256": "ba964e7dea4678c1196878028ca3bd791e8ec44a8f67c67b210fc4365aadabde"
+  },
+  "platform/backend/LT-WO-15C_FILE_HASHES.json": {
+   "path": "platform/backend/LT-WO-15C_FILE_HASHES.json",
+   "bytes": 36740,
+   "md5": "8db89e7a8b9c0ccba970d8788edc59fb",
+   "sha256": "5ef4d758cb7eb9e00250684e8ce29c76b5178975799ae3e689287778fe39844c"
+  },
+  "tests/test_platform_lt15c_lock_readonly.py": {
+   "path": "tests/test_platform_lt15c_lock_readonly.py",
+   "bytes": 38103,
+   "md5": "0f741c41970cb21578b42037c68c4f52",
+   "sha256": "41b59172eb93cbd8460d9d4b0a2f71c36ede28cad87bfac167dae3cb89da84dd"
+  },
+  "tests/test_web_lt14.py": {
+   "path": "tests/test_web_lt14.py",
+   "bytes": 25543,
+   "md5": "5d7595492e0d2f2605286d66e7fb93ca",
+   "sha256": "7615ed8609640112791d974484067337fe5d3b2bee601ac50b09586f7d7cdab8"
+  },
+  "packages/wiki_rename102_v2_platform_package.zip": {
+   "path": "packages/wiki_rename102_v2_platform_package.zip",
+   "bytes": 64999523,
+   "md5": "83a1c4ec415524e8f2c7ea831c7c87fa",
+   "sha256": "cfde57d5823e9a9630f97e79b7c3e3307cbea93cef4b4920c8566acaf5d4baa8"
+  },
+  "uploads/pkg_cfde57d5823e9a96/source.zip": {
+   "path": "uploads/pkg_cfde57d5823e9a96/source.zip",
+   "bytes": 64999523,
+   "md5": "83a1c4ec415524e8f2c7ea831c7c87fa",
+   "sha256": "cfde57d5823e9a9630f97e79b7c3e3307cbea93cef4b4920c8566acaf5d4baa8"
+  },
+  "uploads/pkg_cfde57d5823e9a96/extracted/device_profile.json": {
+   "path": "uploads/pkg_cfde57d5823e9a96/extracted/device_profile.json",
+   "bytes": 872,
+   "md5": "d14b61664675d25bcea771a8e1cb8d8f",
+   "sha256": "405773f6eb77f55a7a181c1d018a04d694ec2080098d499b2b82b9344df048e3"
+  },
+  "uploads/pkg_cfde57d5823e9a96/extracted/vc/violation_checks.py": {
+   "path": "uploads/pkg_cfde57d5823e9a96/extracted/vc/violation_checks.py",
+   "bytes": 42828,
+   "md5": "bedc638f02ffbfae8640287fc4c7155b",
+   "sha256": "c03da2cc69158913d18469a97d7cf9cf25b5800d682d1e4aa93b7603c4323be4"
+  }
+ },
+ "verification": {
+  "root_rr": {
+   "exists": true,
+   "bytes": 12285,
+   "sha256": "5e7259acba70692a1280764f90e9210ba736eea55d18132938d66f42c9a782ee",
+   "md5": "2b95d80f27621d914343140f36d0639d",
+   "schema": null,
+   "run_id": "lt15_repeat_real_v3",
+   "is_replay_result": null,
+   "execution_status": "COMPLETED",
+   "oracle_status": "TARGET_VIOLATION",
+   "target_reproduced": true,
+   "counts": {
+    "input_event_count": 6,
+    "input_action_count": 4,
+    "actual_action_count": 4,
+    "skipped_event_count": null,
+    "unresolved_event_count": null,
+    "extra_action_count": null,
+    "violation_count": null,
+    "evidence_file_count": null
+   },
+   "skipped_events": [
+    {
+     "after_event_id": null,
+     "event_id": "wiki_rename102_v2-line-000033",
+     "reason": "PBT_BOUNDARY_ONLY"
+    },
+    {
+     "after_event_id": null,
+     "event_id": "wiki_rename102_v2-line-000038",
+     "reason": "PBT_BOUNDARY_ONLY"
+    }
+   ],
+   "unresolved_events": [],
+   "extra_actions": null,
+   "violation": {
+    "code": "TITLE_TRUNCATED_PREFIX",
+    "context": "post-replay Saved page at pbt-03 fail boundary (step 38): target reading list at recorded row index 1 (container bounds [42, 1255, 804, 1312]) displays truncated item_title 'f}&('; old target title 'beta' is absent; surrounding rows match recorded context; rename dialog is closed; target binding established (row slot/geometry + context + old-name removal).",
+    "event_id": "wiki_rename102_v2-line-000038",
+    "evidence_path": "replay/xml/replay_after.xml",
+    "expected": "f}&(<%xW",
+    "observed": "f}&(",
+    "pbt_id": "pbt-03",
+    "step": 38
+   },
+   "hashes": {
+    "app_apk_sha256": "fa74af46178fd7b5b113580741413b5dd8e74bd79afed8548716a25bd60cd9e1",
+    "candidate_trace_sha256": "7feb842305af8ea7b82190a40e15236c1ea10d8f10151f60660cea39f4bd9188",
+    "device_profile_hash": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+    "normalized_trace_sha256": "21bf1d6d5677ac414a436b7392014d14162c9dea3e40fa70fec01d274a1f8390",
+    "request_sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041",
+    "reset_preset_sha256": "7c559f66c30906e9208637e2bb797be4088d15dbaed97082e378b456f6140367",
+    "source_trace_sha256": "7bc19cafc4656f84b32206fe6c2c93640b18a6fe5a96aa2384428984e3476e2a",
+    "vc_sha256": "220f198062ae9eaf0eada2a77f11d2d541935725c82fb59d6fb44ff19a9e05f0"
+   },
+   "evidence": {
+    "run_dir": "runs/lt15_repeat_real_v3",
+    "manifest": "replay/device_manifest.json",
+    "events": "replay/events.jsonl",
+    "oracle_result": "replay/oracle_result.json",
+    "replay_log": "replay/replay_stdout.log",
+    "candidate_trace": "replay/candidate.jsonl",
+    "request": "replay/request.json",
+    "device_profile": "replay/device_profile_baseline.json"
+   }
+  },
+  "root_manifest": {
+   "sha256": "4296c8aab4ece8172dee551102b3b16666ddd2b2aa1d624ba8e83d9dd0e7b97a",
+   "bytes": 52323,
+   "state": "VERDICT",
+   "status": "ok",
+   "device_started": true,
+   "replay_started": true,
+   "real_model_called": false,
+   "is_replay_result": null,
+   "replay_result_path": "replay-result-1.json",
+   "reserved_states_entered": true,
+   "state_history": [
+    "UPLOADED",
+    "NORMALIZED",
+    "REDUCED",
+    "VALIDATED",
+    "QUEUED",
+    "REPLAYING",
+    "VERDICT"
+   ],
+   "replay": {
+    "status": "COMPLETED",
+    "attempt": 1,
+    "job_id": "replay-41f5e8e164a8",
+    "execution_status": "COMPLETED",
+    "oracle_status": "TARGET_VIOLATION",
+    "target_reproduced": true,
+    "oracle_verdict_allowed": true,
+    "require_device_profile": true,
+    "errors": [],
+    "adapter": {
+     "is_mock": false,
+     "kind": "device-subprocess",
+     "name": "local-device-replay-adapter",
+     "version": "8.1"
+    },
+    "adapter_metadata": {
+     "adapter": "local-device-replay-adapter",
+     "adapter_version": "lt-wo-11b-local-replay-adapter-1",
+     "child_run_dir": "D:\\KEA\\LLM-TR\\runs\\lt15_repeat_real_v3__device",
+     "child_run_id": "lt15_repeat_real_v3__device",
+     "device_replay_path": "D:\\KEA\\LLM-TR\\platform\\device\\device_replay.py",
+     "device_started": true,
+     "evidence_dir": "replay",
+     "fixture": false,
+     "progress": {
+      "child_run_id": "lt15_repeat_real_v3__device",
+      "execution_status": "COMPLETED",
+      "runner": "real",
+      "stage": "device-result-ingested"
+     },
+     "real_model_called": false,
+     "returncode": 0,
+     "runner": "real",
+     "version": "8.1"
+    },
+    "result_path": "replay-result-1.json",
+    "result_sha256": "5e7259acba70692a1280764f90e9210ba736eea55d18132938d66f42c9a782ee",
+    "result_bytes": 12285,
+    "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+    "request_binding": {
+     "at": "2026-12-18T04:00:26.027Z",
+     "bindings_separate": true,
+     "child_request_is_symlink": false,
+     "child_request_path": "replay/request.json",
+     "child_request_sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041",
+     "evidence_request_path": "replay/request.json",
+     "root_request_is_symlink": false,
+     "root_request_matches_record": true,
+     "root_request_path": "request.json",
+     "root_request_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+     "root_request_replay_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+     "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+     "schema": "llm-tr-replay-request-binding-1"
+    }
+   }
+  },
+  "binding": {
+   "manifest_request_device_profile_hash": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+   "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+   "root_request_bytes": 1649,
+   "manifest_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+   "manifest_replay_root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+   "child_request_sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041",
+   "child_request_bytes": 46874,
+   "evidence_request": "replay/request.json",
+   "request_binding": {
+    "at": "2026-12-18T04:00:26.027Z",
+    "bindings_separate": true,
+    "child_request_is_symlink": false,
+    "child_request_path": "replay/request.json",
+    "child_request_sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041",
+    "evidence_request_path": "replay/request.json",
+    "root_request_is_symlink": false,
+    "root_request_matches_record": true,
+    "root_request_path": "request.json",
+    "root_request_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+    "root_request_replay_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+    "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+    "schema": "llm-tr-replay-request-binding-1"
+   },
+   "root_matches_record": true,
+   "bindings_separate": true,
+   "evidence_request_is_replay_request": true,
+   "root_request_sha_matches_enqueue": true
+  },
+  "child_rr": {
+   "exists": true,
+   "bytes": 11920,
+   "sha256": "621379c573d0c2b51dce5e2784abefcadbeab4a501584e3194b7f2ec58435dad",
+   "execution_status": "COMPLETED",
+   "oracle_status": "TARGET_VIOLATION",
+   "target_reproduced": true,
+   "violation": {
+    "observed": "f}&(",
+    "expected": "f}&(<%xW",
+    "step": 38,
+    "context": "post-replay Saved page at pbt-03 fail boundary (step 38): target reading list at recorded row index 1 (container bounds [42, 1255, 804, 1312]) displays truncated item_title 'f}&('; old target title 'beta' is absent; surrounding rows match recorded context; rename dialog is closed; target binding established (row slot/geometry + context + old-name removal).",
+    "evidence_path": "xml/replay_after.xml",
+    "code": "TITLE_TRUNCATED_PREFIX",
+    "event_id": "wiki_rename102_v2-line-000038",
+    "pbt_id": "pbt-03"
+   },
+   "counts": {
+    "input_event_count": 6,
+    "input_action_count": 4,
+    "actual_action_count": 4,
+    "skipped_event_count": null,
+    "unresolved_event_count": null
+   },
+   "evidence_count": 43,
+   "hashes": {
+    "candidate_trace_sha256": "7feb842305af8ea7b82190a40e15236c1ea10d8f10151f60660cea39f4bd9188",
+    "device_profile_hash": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+    "source_trace_sha256": "7bc19cafc4656f84b32206fe6c2c93640b18a6fe5a96aa2384428984e3476e2a",
+    "request_sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041",
+    "app_apk_sha256": "fa74af46178fd7b5b113580741413b5dd8e74bd79afed8548716a25bd60cd9e1",
+    "reset_preset_sha256": "7c559f66c30906e9208637e2bb797be4088d15dbaed97082e378b456f6140367",
+    "vc_sha256": "220f198062ae9eaf0eada2a77f11d2d541935725c82fb59d6fb44ff19a9e05f0",
+    "normalized_trace_sha256": "21bf1d6d5677ac414a436b7392014d14162c9dea3e40fa70fec01d274a1f8390"
+   }
+  },
+  "child_manifest": {
+   "sha256": "8a774334afcfd7a3119e79105fdb007a6da25af88aaa9c3fc73e67e05fb60cd7",
+   "bytes": 44958,
+   "run_id": "lt15_repeat_real_v3__device",
+   "no_real_llm": true,
+   "mock_candidate": true,
+   "candidate_lines": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "version": "8.1",
+   "replayer": {
+    "replayer_path": "D:\\KEA\\v1.0.3\\Kea2\\Reducer_kea\\version_8.1\\Replayer_Mode1.py",
+    "replayer_sha256": "eb226d009e52246fddbe06ea5362b9dca6b8d62e0362b912c0eac4321e7ae39b",
+    "replayer_bytes": 163533,
+    "vc_path": "D:\\KEA\\LLM-TR\\uploads\\pkg_cfde57d5823e9a96\\extracted\\vc\\violation_checks.py",
+    "vc_sha256": "c03da2cc69158913d18469a97d7cf9cf25b5800d682d1e4aa93b7603c4323be4",
+    "vc_bytes": 42828,
+    "version": "8.1",
+    "known_pair": true,
+    "label": "Replayer_Mode1 v8.1"
+   }
+  },
+  "child_oracle": {
+   "sha256": "25c3b6e7b6515b5be82d87ad7e0603ebb189b1a61cdc0b8b8addf5316807afe7",
+   "bytes": 11365,
+   "status": null,
+   "target_reproduced": true
+  },
+  "cleanup": {
+   "schema": "llm-tr-lt12c-cleanup-verification-1",
+   "checked_at": "2026-12-18T12:00:23+08:00",
+   "adb_devices_returncode": 0,
+   "adb_serials": [],
+   "port_5554_in_use": false,
+   "initial_emulator_qemu_processes_after": [
+    "\"emulator.exe\",\"68020\",\"Console\",\"1\",\"11,828 K\""
+   ],
+   "emulator_qemu_processes_after": [],
+   "emulator_stop": {
+    "status": "stopped",
+    "pid": 70516,
+    "adb_emu_kill": {
+     "returncode": 0,
+     "stdout": "OK: killing emulator, bye bye\n\nOK\n\n",
+     "stderr": ""
+    }
+   },
+   "clean": true,
+   "ime_restored": true
+  },
+  "emulator_stop": {
+   "started_at": "2026-12-18T11:59:59+08:00",
+   "pid": 70516,
+   "adb_emu_kill": {
+    "returncode": 0,
+    "stdout": "OK: killing emulator, bye bye\n\nOK\n\n",
+    "stderr": ""
+   },
+   "taskkill": null,
+   "process_returncode": 0,
+   "already_exited": false,
+   "status": "stopped",
+   "serial_present_before_stop": true,
+   "stopped_at": "2026-12-18T12:00:01+08:00",
+   "still_running": false,
+   "adb_serials_after": [],
+   "adb_devices_after_returncode": 0,
+   "initial_emulator_qemu_processes_after": [
+    "\"emulator.exe\",\"68020\",\"Console\",\"1\",\"11,828 K\""
+   ],
+   "emulator_qemu_processes_after": [],
+   "port_5554_in_use_after": false,
+   "cleanup_wait_seconds": 35.0,
+   "clean": true
+  },
+  "ime": {
+   "restored": true,
+   "before": {
+    "show_ime_with_hard_keyboard": "0",
+    "default_input_method": "com.github.uiautomator/.AdbKeyboard"
+   },
+   "after_restore": {
+    "show_ime_with_hard_keyboard": "0",
+    "default_input_method": "com.github.uiautomator/.AdbKeyboard"
+   },
+   "mode": "gboard-show-ime"
+  },
+  "validator": {
+   "valid": true,
+   "errors": [],
+   "warnings": [],
+   "checks": [
+    [
+     "schema",
+     "PASS"
+    ],
+    [
+     "identity",
+     "PASS"
+    ],
+    [
+     "execution_oracle_target",
+     "PASS"
+    ],
+    [
+     "evidence",
+     "PASS"
+    ],
+    [
+     "request_binding",
+     "PASS"
+    ],
+    [
+     "hashes",
+     "PASS"
+    ],
+    [
+     "counts",
+     "PASS"
+    ]
+   ]
+  },
+  "evidence_check": {
+   "files": 43,
+   "all_exist": true,
+   "all_bytes_match": true,
+   "all_sha_match": true,
+   "all_under_replay": true
+  },
+  "api_replay_result_status": 200,
+  "api_replay_result_matches_file": true,
+  "details": {
+   "root_rr_hashes": {
+    "app_apk_sha256": "fa74af46178fd7b5b113580741413b5dd8e74bd79afed8548716a25bd60cd9e1",
+    "candidate_trace_sha256": "7feb842305af8ea7b82190a40e15236c1ea10d8f10151f60660cea39f4bd9188",
+    "device_profile_hash": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+    "normalized_trace_sha256": "21bf1d6d5677ac414a436b7392014d14162c9dea3e40fa70fec01d274a1f8390",
+    "request_sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041",
+    "reset_preset_sha256": "7c559f66c30906e9208637e2bb797be4088d15dbaed97082e378b456f6140367",
+    "source_trace_sha256": "7bc19cafc4656f84b32206fe6c2c93640b18a6fe5a96aa2384428984e3476e2a",
+    "vc_sha256": "220f198062ae9eaf0eada2a77f11d2d541935725c82fb59d6fb44ff19a9e05f0"
+   },
+   "root_rr_versions": {
+    "adapter_version": "lt-wo-12c-formal-device-replay-1",
+    "agent_model": null,
+    "agent_policy": "no-agent",
+    "agent_prompt_version": null,
+    "oracle_policy": "independent clean-reset Oracle on actual replay_after XML + contract; legacy Replayer bug_reproduced/verdict_kind never used",
+    "oracle_version": "independent-wiki-rename-oracle-1",
+    "platform_version": "llm-tr-platform-0.3.0",
+    "replayer_version": "Replayer_Mode1 v8.1 (sha256=eb226d009e52246fddbe06ea5362b9dca6b8d62e0362b912c0eac4321e7ae39b) [LT-WO-12C formal entry]",
+    "reset_policy": "one reset per run via uploaded package RestartWiki_rename.py + preset_3lists.db; no -wipe-data"
+   },
+   "root_rr_schema_version": "replay-result-1",
+   "root_rr_run_id": "lt15_repeat_real_v3",
+   "root_rr_extra_violations": [],
+   "root_rr_violation_count": 1,
+   "root_rr_evidence_count": 43,
+   "root_rr_evidence_request": "replay/request.json",
+   "root_rr_evidence_run_dir": "runs/lt15_repeat_real_v3",
+   "root_rr_replay_sha256": null,
+   "root_rr_replay_result_equals_root": null,
+   "root_manifest_replay_verdict": {
+    "execution_status": "COMPLETED",
+    "is_oracle_verdict": true,
+    "is_replay_result": true,
+    "kind": "oracle_verdict",
+    "oracle_status": "TARGET_VIOLATION",
+    "target_reproduced": true
+   },
+   "root_manifest_replay_is_replay_result": true,
+   "root_manifest_replay_is_oracle_verdict": true,
+   "api_detail_is_replay_result": true,
+   "api_detail_replay_verdict": {
+    "kind": "oracle_verdict",
+    "execution_status": "COMPLETED",
+    "oracle_status": "TARGET_VIOLATION",
+    "target_reproduced": true,
+    "is_replay_result": true,
+    "is_oracle_verdict": true
+   },
+   "api_detail_result_kind": null,
+   "api_detail_result_ready": null,
+   "child_rr_bytes": 11920,
+   "child_rr_sha256": "621379c573d0c2b51dce5e2784abefcadbeab4a501584e3194b7f2ec58435dad",
+   "child_rr_hashes": {
+    "candidate_trace_sha256": "7feb842305af8ea7b82190a40e15236c1ea10d8f10151f60660cea39f4bd9188",
+    "device_profile_hash": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+    "source_trace_sha256": "7bc19cafc4656f84b32206fe6c2c93640b18a6fe5a96aa2384428984e3476e2a",
+    "request_sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041",
+    "app_apk_sha256": "fa74af46178fd7b5b113580741413b5dd8e74bd79afed8548716a25bd60cd9e1",
+    "reset_preset_sha256": "7c559f66c30906e9208637e2bb797be4088d15dbaed97082e378b456f6140367",
+    "vc_sha256": "220f198062ae9eaf0eada2a77f11d2d541935725c82fb59d6fb44ff19a9e05f0",
+    "normalized_trace_sha256": "21bf1d6d5677ac414a436b7392014d14162c9dea3e40fa70fec01d274a1f8390"
+   },
+   "child_rr_versions": {
+    "replayer_version": "Replayer_Mode1 v8.1 (sha256=eb226d009e52246fddbe06ea5362b9dca6b8d62e0362b912c0eac4321e7ae39b) [LT-WO-12C formal entry]",
+    "oracle_version": "independent-wiki-rename-oracle-1",
+    "platform_version": "llm-tr-platform-0.3.0",
+    "adapter_version": "lt-wo-12c-formal-device-replay-1",
+    "oracle_policy": "independent clean-reset Oracle on actual replay_after XML + contract; legacy Replayer bug_reproduced/verdict_kind never used",
+    "reset_policy": "one reset per run via uploaded package RestartWiki_rename.py + preset_3lists.db; no -wipe-data",
+    "agent_policy": "no-agent",
+    "agent_model": null,
+    "agent_prompt_version": null
+   },
+   "child_manifest": {
+    "schema": "llm-tr-replay-evidence-manifest-1",
+    "run_id": "lt15_repeat_real_v3__device",
+    "no_real_llm": true,
+    "mock_candidate": true,
+    "candidate_lines": [
+     33,
+     34,
+     35,
+     36,
+     37,
+     38
+    ],
+    "candidate_event_count": null,
+    "candidate_action_count": 4,
+    "version": "8.1",
+    "replayer": {
+     "replayer_path": "D:\\KEA\\v1.0.3\\Kea2\\Reducer_kea\\version_8.1\\Replayer_Mode1.py",
+     "replayer_sha256": "eb226d009e52246fddbe06ea5362b9dca6b8d62e0362b912c0eac4321e7ae39b",
+     "replayer_bytes": 163533,
+     "vc_path": "D:\\KEA\\LLM-TR\\uploads\\pkg_cfde57d5823e9a96\\extracted\\vc\\violation_checks.py",
+     "vc_sha256": "c03da2cc69158913d18469a97d7cf9cf25b5800d682d1e4aa93b7603c4323be4",
+     "vc_bytes": 42828,
+     "version": "8.1",
+     "known_pair": true,
+     "label": "Replayer_Mode1 v8.1"
+    },
+    "agent_model": null,
+    "real_model_called": null,
+    "device_started": null
+   },
+   "child_manifest_keys": [
+    "attempt_note",
+    "authorization",
+    "baseline_profile",
+    "candidate_action_count",
+    "candidate_keep_sha256",
+    "candidate_line_count",
+    "candidate_lines",
+    "candidate_source",
+    "candidate_trace_sha256",
+    "clean_reset_binding_validation",
+    "clean_reset_contract",
+    "clean_reset_contract_precheck",
+    "cleanup",
+    "created_at",
+    "device",
+    "device_profile_baseline_file",
+    "device_profile_hash",
+    "emulator_stop",
+    "entry",
+    "events",
+    "execution_status",
+    "execution_status_pre_result",
+    "hashes",
+    "ime_environment",
+    "legacy_replayer_result",
+    "mock_candidate",
+    "no_real_llm",
+    "notes",
+    "oracle_contract",
+    "oracle_contract_precheck",
+    "oracle_result",
+    "oracle_selection_mode",
+    "oracle_selection_notes",
+    "oracle_status",
+    "post_replay_state",
+    "pre_replay_gate",
+    "precondition_missing_events",
+    "record_evidence",
+    "reference_reset_after_xml",
+    "reference_reset_after_xml_sha256",
+    "replay_evidence_audit",
+    "replay_process",
+    "replay_result",
+    "replayer",
+    "replayer_internal",
+    "replayer_legacy_vc_sha256",
+    "replayer_runner",
+    "reset",
+    "run_id",
+    "saved_page_state",
+    "schema",
+    "schema_validation",
+    "target_action_id",
+    "target_action_present_in_candidate",
+    "target_reproduced",
+    "task",
+    "unresolved_events",
+    "updated_at",
+    "version",
+    "versions",
+    "violation_details"
+   ],
+   "child_oracle_keys": [
+    "classification_context",
+    "contract",
+    "evaluated_at",
+    "evaluation_mode",
+    "evidence",
+    "execution_status_context",
+    "notes",
+    "oracle_status",
+    "oracle_version",
+    "post_state_observation",
+    "precondition_missing_events",
+    "schema",
+    "target_binding",
+    "target_reproduced",
+    "trace_id",
+    "unresolved_events",
+    "violation_details"
+   ],
+   "child_oracle_summary": {
+    "status": null,
+    "target_reproduced": true,
+    "is_oracle_verdict": null,
+    "mode": null,
+    "oracle_status": "TARGET_VIOLATION"
+   },
+   "child_request_keys": [
+    "attempt_note",
+    "authorization",
+    "baseline_profile",
+    "candidate_action_count",
+    "candidate_derivation",
+    "candidate_event_count",
+    "candidate_keep",
+    "candidate_keep_path",
+    "candidate_keep_sha256",
+    "candidate_lines",
+    "candidate_mock",
+    "candidate_source",
+    "candidate_trace",
+    "candidate_trace_bytes",
+    "candidate_trace_sha256",
+    "clean_reset_binding_validation",
+    "clean_reset_contract_precheck",
+    "cleanup",
+    "device",
+    "device_stop",
+    "entry",
+    "ime_environment_before_replay",
+    "ime_environment_final",
+    "ime_plan",
+    "ime_restore",
+    "legacy_replayer_result",
+    "mock_candidate",
+    "normalized_trace_sha256",
+    "oracle_contract",
+    "oracle_selection_mode",
+    "oracle_selection_notes",
+    "pre_replay_gate",
+    "precondition_missing_events",
+    "record_evidence",
+    "reference_reset_xml",
+    "replayer",
+    "replayer_legacy_vc_sha256",
+    "reset",
+    "run_id",
+    "saved_page_state",
+    "schema",
+    "source_map_sha256",
+    "source_package",
+    "source_steps_sha256",
+    "started_at",
+    "target_action_id",
+    "target_action_present_in_candidate",
+    "task",
+    "vc_note",
+    "version"
+   ],
+   "child_request_run_id": "lt15_repeat_real_v3__device",
+   "child_request_task": "LT-WO-12C",
+   "root_request_keys": [
+    "anchors",
+    "device_profile_hash",
+    "normalized_sha256",
+    "note",
+    "package_id",
+    "package_sha256",
+    "received_at",
+    "run_id",
+    "schema",
+    "server_resolved",
+    "source",
+    "source_map_sha256",
+    "trace_id"
+   ],
+   "root_request_run_id": "lt15_repeat_real_v3",
+   "root_request_ancors": null,
+   "candidate_keep_keys": [
+    "adapter",
+    "graph_sha256",
+    "keep",
+    "mock_run",
+    "note",
+    "parse",
+    "prompt_file",
+    "prompt_sha256",
+    "prompt_version",
+    "rationale",
+    "raw_output_file",
+    "schema",
+    "trace_id"
+   ],
+   "candidate_keep": {
+    "keep": [
+     "wiki_rename102_v2-line-000033",
+     "wiki_rename102_v2-line-000034",
+     "wiki_rename102_v2-line-000035",
+     "wiki_rename102_v2-line-000036",
+     "wiki_rename102_v2-line-000037",
+     "wiki_rename102_v2-line-000038"
+    ],
+    "keep_count": 6,
+    "action_count": 4,
+    "sha256": "e613d66bee7b8dd71e5e441b5511491871c240826b6bbd41291a60f7ab31281c",
+    "bytes": 1199,
+    "candidate_sha256_expected": "7feb842305af8ea7b82190a40e15236c1ea10d8f10151f60660cea39f4bd9188"
+   },
+   "log_checks": {
+    "reset_finished_count": 1,
+    "reset_pass_count": 1,
+    "wipe_data_present": false,
+    "replayer_duration_line": [
+     "[2026-12-18T11:59:53+08:00] replayer subprocess finished rc=0 timed_out=False duration=19.1s old_result=True"
+    ],
+    "replayer_start_lines": [
+     "[2026-12-18T11:59:53+08:00] replayer subprocess finished rc=0 timed_out=False duration=19.1s old_result=True",
+     "[2026-12-18T11:59:57+08:00] Replayer outcome=COMPLETED; Oracle selection mode=completed_oracle status=TARGET_VIOLATION target=True"
+    ],
+    "emulator_launch_line": [
+     "[2026-12-18T11:58:00+08:00] emulator launched pid=70516 args=['-avd', 'Pixel_9', '-port', '5554', '-no-window', '-no-audio', '-no-snapshot', '-no-boot-anim', '-gpu', 'swiftshader_indirect']"
+    ],
+    "ime_lines": [
+     "[2026-12-18T11:58:55+08:00] IME environment: mode=gboard-show-ime before(show_ime=0,default_ime=com.github.uiautomator/.AdbKeyboard,cur=com.github.uiautomator/.AdbKeyboard) after(show_ime=1,default_ime=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME,cur=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME) ready=True failures=[]",
+     "[2026-12-18T11:59:59+08:00] IME restore: restored=True errors=[]"
+    ],
+    "reset_lines": [
+     "[2026-12-18T11:59:02+08:00] pre-reset state: top=com.google.android.apps.nexuslauncher/.NexusLauncherActivity lists=[]",
+     "[2026-12-18T11:59:29+08:00] reset finished rc=0 marker=True lists=True timed_out=False duration=26.8s",
+     "[2026-12-18T11:59:33+08:00] reset PASS rc=0 lists=['alpha', 'beta', 'gamma']",
+     "[2026-12-18T11:59:33+08:00] clean-reset binding valid=True rows=['alpha', 'beta', 'gamma'] target_row=beta failures=[]",
+     "[2026-12-18T11:59:33+08:00] pre-replay gate: binding_valid=True ime_after_reset=True failures=[] gate_passed=True"
+    ],
+    "oracle_lines": [
+     "[2026-12-18T11:59:57+08:00] Replayer outcome=COMPLETED; Oracle selection mode=completed_oracle status=TARGET_VIOLATION target=True",
+     "[2026-12-18T12:00:25+08:00] replay-result-1 written: execution_status=COMPLETED oracle_status=TARGET_VIOLATION target=True violation_details=1 unresolved=0 schema=PASS",
+     "[2026-12-18T12:00:25+08:00] LT-WO-12C finished: status=TARGET_VIOLATION execution_status=COMPLETED oracle_status=TARGET_VIOLATION target=True"
+    ],
+    "wipe_mentions": [],
+    "attempt_mentions": [],
+    "real_llm_mentions": []
+   },
+   "root_log_matches_child": true,
+   "root_log_equals_child_log_sha": true,
+   "child_run_log_lines": 18,
+   "run_log_head": [
+    "[2026-12-18T11:57:58+08:00] LT-WO-12C formal replay start: run_id=lt15_repeat_real_v3__device version=8.1 ime_mode=gboard-show-ime",
+    "[2026-12-18T11:57:58+08:00] candidate PASS: 6 events (4 actions), lines=[33, 34, 35, 36, 37, 38] sha=7feb842305af8ea7b82190a40e15236c1ea10d8f10151f60660cea39f4bd9188 mock=True",
+    "[2026-12-18T11:58:00+08:00] emulator launched pid=70516 args=['-avd', 'Pixel_9', '-port', '5554', '-no-window', '-no-audio', '-no-snapshot', '-no-boot-anim', '-gpu', 'swiftshader_indirect']",
+    "[2026-12-18T11:58:36+08:00] boot completed in 36.2s; AVD=Pixel_9",
+    "[2026-12-18T11:58:46+08:00] install PASS: {'expected_version_name': '2.7.50550-alpha-2025-11-17', 'expected_version_code': '50550', 'actual_version_name': '2.7.50550-alpha-2025-11-17', 'actual_version_code': '50550', 'match': True, 'evidence_file': 'raw/dumpsys_package_after_install.txt'}"
+   ],
+   "run_log_tail": [
+    "[2026-12-18T11:59:33+08:00] clean-reset binding valid=True rows=['alpha', 'beta', 'gamma'] target_row=beta failures=[]",
+    "[2026-12-18T11:59:33+08:00] pre-replay gate: binding_valid=True ime_after_reset=True failures=[] gate_passed=True",
+    "[2026-12-18T11:59:53+08:00] replayer subprocess finished rc=0 timed_out=False duration=19.1s old_result=True",
+    "[2026-12-18T11:59:57+08:00] Replayer outcome=COMPLETED; Oracle selection mode=completed_oracle status=TARGET_VIOLATION target=True",
+    "[2026-12-18T11:59:59+08:00] IME restore: restored=True errors=[]",
+    "[2026-12-18T12:00:23+08:00] emulator stop status=stopped clean=True serials=[] processes=0 ime_restored=True",
+    "[2026-12-18T12:00:25+08:00] replay-result-1 written: execution_status=COMPLETED oracle_status=TARGET_VIOLATION target=True violation_details=1 unresolved=0 schema=PASS",
+    "[2026-12-18T12:00:25+08:00] LT-WO-12C finished: status=TARGET_VIOLATION execution_status=COMPLETED oracle_status=TARGET_VIOLATION target=True"
+   ]
+  }
+ },
+ "lock": {
+  "file": {
+   "path": ".runs.llm-tr-backend.lock",
+   "exists": true,
+   "bytes": 450,
+   "sha256": "d8acf78a815e03f37550a86387b953b674263b2a9f927dd44c4ec4fe706424f2",
+   "md5": "6d39802d2ee8cf0c70c1fbc0a1b22421",
+   "metadata": {
+    "acquired_at": "2026-12-18T03:57:38.706Z",
+    "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+    "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+    "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+    "pid": 70676,
+    "purpose": "writable",
+    "runs_root": "D:\\KEA\\LLM-TR\\runs",
+    "schema": "llm-tr-runs-root-lock-1",
+    "service": "llm-tr-backend",
+    "version": "0.4.0"
+   },
+   "os_lock_released": true,
+   "bytes_unchanged_by_probe": true
+  },
+  "post_stop": {
+   "at": "2026-12-18T12:01:43+08:00",
+   "ports": {
+    "8000": false,
+    "8001": false,
+    "5554": false
+   },
+   "adb": "List of devices attached",
+   "processes": [
+    {
+     "image": "python.exe",
+     "pid": "70636"
+    }
+   ],
+   "staging": [],
+   "lock_file": {
+    "path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+    "exists": true,
+    "bytes": 450,
+    "sha256_before_probe": "d8acf78a815e03f37550a86387b953b674263b2a9f927dd44c4ec4fe706424f2",
+    "sha256_after_probe": "d8acf78a815e03f37550a86387b953b674263b2a9f927dd44c4ec4fe706424f2",
+    "md5_after_probe": "6d39802d2ee8cf0c70c1fbc0a1b22421",
+    "bytes_unchanged_by_probe": true,
+    "metadata_before_probe": {
+     "acquired_at": "2026-12-18T03:57:38.706Z",
+     "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+     "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+     "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+     "pid": 70676,
+     "purpose": "writable",
+     "runs_root": "D:\\KEA\\LLM-TR\\runs",
+     "schema": "llm-tr-runs-root-lock-1",
+     "service": "llm-tr-backend",
+     "version": "0.4.0"
+    },
+    "metadata_after_probe": {
+     "acquired_at": "2026-12-18T03:57:38.706Z",
+     "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+     "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+     "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+     "pid": 70676,
+     "purpose": "writable",
+     "runs_root": "D:\\KEA\\LLM-TR\\runs",
+     "schema": "llm-tr-runs-root-lock-1",
+     "service": "llm-tr-backend",
+     "version": "0.4.0"
+    }
+   },
+   "os_lock_release_probe": {
+    "attempted": true,
+    "acquired": true,
+    "error": null
+   },
+   "released": true
+  }
+ },
+ "service_log_audit": {
+  "launch_command": "py -3.9 -B platform\\backend\\api.py --port 8000 --replay-adapter local-device --allow-real-device --allow-oracle-verdict",
+  "startup_line": "LLM-TR local backend starting on http://127.0.0.1:8000 (loopback only; read_only=False; runs_root=D:\\KEA\\LLM-TR\\runs; replay_adapter=local-device; allow_real_device=True; allow_oracle_verdict=True; mock/stub never accept Oracle verdicts)",
+  "server_process_pid": 70676,
+  "post_replay_count": 1,
+  "post_runs_count": 1,
+  "post_replay_status": 202,
+  "post_runs_status": 201,
+  "get_replay_result_count": 1,
+  "get_replay_result_status": 200,
+  "other_write_methods": "none observed",
+  "http_errors": "none observed (all responses 200/201/202)",
+  "retry_observed": false,
+  "notes": "Service log shows exactly one POST /api/runs/lt15_repeat_real_v3/replay (202) and one POST /api/runs (201); no second replay trigger, no DELETE/PUT/PATCH; server was stopped after evidence capture; job output was captured from the managed background job.",
+  "key_lines": [
+   "LLM-TR local backend starting on http://127.0.0.1:8000 (loopback only; read_only=False; runs_root=D:\\KEA\\LLM-TR\\runs; replay_adapter=local-device; allow_real_device=True; allow_oracle_verdict=True; mock/stub never accept Oracle verdicts)",
+   "INFO:     127.0.0.1:57113 - \"POST /api/runs HTTP/1.1\" 201 Created",
+   "INFO:     127.0.0.1:57133 - \"POST /api/runs/lt15_repeat_real_v3/replay HTTP/1.1\" 202 Accepted",
+   "INFO:     127.0.0.1:60742 - \"GET /api/runs/lt15_repeat_real_v3/replay-result HTTP/1.1\" 200 OK",
+   "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)"
+  ]
+ },
+ "no_device_or_retry": {
+  "real_device_launched": true,
+  "real_llm_called": false,
+  "wipe_data": false,
+  "attempts": 1,
+  "resets": 1,
+  "retries": 0,
+  "one_post_replay": true,
+  "manual_ingest": false,
+  "adapter_returncode": 0,
+  "fixture": false,
+  "no_real_llm": true,
+  "mock_candidate": true,
+  "agent_model": null
+ },
+ "comparison": {
+  "A": {
+   "run_id": "lt11c_stage_b_real_v1",
+   "triggered_at": "2026-12-17T20:19:21+08:00",
+   "verdict_at": "2026-12-17T20:22:09+08:00",
+   "job_id": "replay-97b18e494f70",
+   "root_state_chain": [
+    "UPLOADED",
+    "NORMALIZED",
+    "REDUCED",
+    "VALIDATED",
+    "QUEUED",
+    "REPLAYING",
+    "VERDICT"
+   ],
+   "root_verdict": {
+    "state": "VERDICT",
+    "status": "ok",
+    "execution_status": "COMPLETED",
+    "oracle_status": "TARGET_VIOLATION",
+    "target_reproduced": true,
+    "api_is_replay_result": true,
+    "verdict_is_replay_result": true
+   },
+   "root_rr": {
+    "bytes": 12289,
+    "sha256": "3b4d59d26835c246b3b7ca7180bb0c7d542eeee06417eda8f96132b0b90d4bdd"
+   },
+   "root_manifest_sha256": "32097e90658d097ffd6ebe17d2748c437bc65d8b4b02862158ceadbae1693238",
+   "root_request": {
+    "bytes": 1651,
+    "sha256": "eb8813a0122b0eb12da568b160d008ad29d9a6e72e35ff210f0caf3d33fa2fe2"
+   },
+   "child_request": {
+    "bytes": 46882,
+    "sha256": "9e291ef3c12766a6d556ccf288b634d50c46fb26127a23151f91bfac9248e92b"
+   },
+   "child_rr": {
+    "bytes": 11924,
+    "sha256": "ccba4c39bb2b12143b2907a46e5d1bead944de23d46f602cdc505cadb0d29c55"
+   },
+   "counts": {
+    "input_event_count": 6,
+    "input_action_count": 4,
+    "actual_action_count": 4,
+    "skipped": 2,
+    "unresolved": 0,
+    "extra_violations": 0,
+    "evidence_files": 43
+   },
+   "violation": "observed f&( / expected f}&(<%xW / step 38 / pbt-03 / TITLE_TRUNCATED_PREFIX / event_id wiki_rename102_v2-line-000038 / evidence_path replay/xml/replay_after.xml",
+   "files": {
+    "root": {
+     "count": 97,
+     "bytes": 6179830,
+     "tree_digest": "6b9dbc2949e021d4de6ac267fb01ac6fca6f2fb170e63d468e03492e5fa39939"
+    },
+    "child": {
+     "count": 89,
+     "bytes": 5924583,
+     "tree_digest": "7d2d07394f6b31363bf244000a974afd9b7644bc8ee8ed5492c16e42d85e7493"
+    }
+   },
+   "cleanup": "child cleanup clean=true, ime_restored=true, emulator stopped; root ingested",
+   "valid": true
+  },
+  "B": {
+   "run_id": "lt15_repeat_real_v2",
+   "triggered_at": "2026-12-18T09:53:55+08:00",
+   "interrupted_at": "2026-12-18T09:54:23+08:00",
+   "job_id": "replay-00f2dbacb3b5",
+   "root_state_chain": [
+    "UPLOADED",
+    "NORMALIZED",
+    "REDUCED",
+    "VALIDATED",
+    "QUEUED",
+    "REPLAYING",
+    "VERDICT(interrupted)"
+   ],
+   "root_verdict": {
+    "state": "VERDICT",
+    "status": "replay_interrupted",
+    "execution_status": "INFRA_ERROR",
+    "oracle_status": "NOT_EVALUABLE",
+    "target_reproduced": null,
+    "api_is_replay_result": false,
+    "verdict_is_replay_result": false
+   },
+   "root_rr": null,
+   "root_manifest_sha256": "630536a2b3d6e51bc2952135a0de2714d4a11e20ba06a165504e8d0e4bc2526c",
+   "root_request": {
+    "bytes": 1649,
+    "sha256": "06b23b2f80a9c142c4d3be8822fbef53279ba1cecf73bc2324a30bc14525456a"
+   },
+   "child_request": {
+    "bytes": 46874,
+    "sha256": "c888a94e519708e48644483b430d680724c47e4ad92293c26ed66720e54ac17b"
+   },
+   "child_rr": {
+    "bytes": 11920,
+    "sha256": "7c9aa09d3c10a45cdea11a96f20ee8ce27aab8f721d1843a882585c559146fd0"
+   },
+   "counts": {
+    "note": "child completed 6/4/4, skipped 2, evidence 43, but NOT ingested"
+   },
+   "files": {
+    "root": {
+     "count": 96,
+     "bytes": 6641854,
+     "tree_digest": "c0bb220a4d70c2a0e824f3beee83b8a4f3b23f8ffbe3d05bbe6f4485f99ad878"
+    },
+    "child": {
+     "count": 89,
+     "bytes": 6436691,
+     "tree_digest": "5e5c1b9ce7c3ae4c03a44f7e0285e57a3da83ac42d5813690fe60f52e9d91596"
+    }
+   },
+   "cleanup": "child cleanup clean=true, ime_restored=true, emulator stopped; root NOT ingested (no replay-result)",
+   "valid": false,
+   "failure": "external LT-15B read-only backend on shared runs/ triggered startup auto-recovery (fixed in LT-WO-15C)"
+  },
+  "C": {
+   "run_id": "lt15_repeat_real_v3",
+   "triggered_at": "2026-12-18T11:57:57+08:00",
+   "verdict_at": "2026-12-18T12:00:26+08:00",
+   "job_id": "replay-41f5e8e164a8",
+   "root_state_chain": [
+    "UPLOADED",
+    "NORMALIZED",
+    "REDUCED",
+    "VALIDATED",
+    "QUEUED",
+    "REPLAYING",
+    "VERDICT"
+   ],
+   "root_verdict": {
+    "sha256": "4296c8aab4ece8172dee551102b3b16666ddd2b2aa1d624ba8e83d9dd0e7b97a",
+    "bytes": 52323,
+    "state": "VERDICT",
+    "status": "ok",
+    "device_started": true,
+    "replay_started": true,
+    "real_model_called": false,
+    "is_replay_result": null,
+    "replay_result_path": "replay-result-1.json",
+    "reserved_states_entered": true,
+    "state_history": [
+     "UPLOADED",
+     "NORMALIZED",
+     "REDUCED",
+     "VALIDATED",
+     "QUEUED",
+     "REPLAYING",
+     "VERDICT"
+    ],
+    "replay": {
+     "status": "COMPLETED",
+     "attempt": 1,
+     "job_id": "replay-41f5e8e164a8",
+     "execution_status": "COMPLETED",
+     "oracle_status": "TARGET_VIOLATION",
+     "target_reproduced": true,
+     "oracle_verdict_allowed": true,
+     "require_device_profile": true,
+     "errors": [],
+     "adapter": {
+      "is_mock": false,
+      "kind": "device-subprocess",
+      "name": "local-device-replay-adapter",
+      "version": "8.1"
+     },
+     "adapter_metadata": {
+      "adapter": "local-device-replay-adapter",
+      "adapter_version": "lt-wo-11b-local-replay-adapter-1",
+      "child_run_dir": "D:\\KEA\\LLM-TR\\runs\\lt15_repeat_real_v3__device",
+      "child_run_id": "lt15_repeat_real_v3__device",
+      "device_replay_path": "D:\\KEA\\LLM-TR\\platform\\device\\device_replay.py",
+      "device_started": true,
+      "evidence_dir": "replay",
+      "fixture": false,
+      "progress": {
+       "child_run_id": "lt15_repeat_real_v3__device",
+       "execution_status": "COMPLETED",
+       "runner": "real",
+       "stage": "device-result-ingested"
+      },
+      "real_model_called": false,
+      "returncode": 0,
+      "runner": "real",
+      "version": "8.1"
+     },
+     "result_path": "replay-result-1.json",
+     "result_sha256": "5e7259acba70692a1280764f90e9210ba736eea55d18132938d66f42c9a782ee",
+     "result_bytes": 12285,
+     "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+     "request_binding": {
+      "at": "2026-12-18T04:00:26.027Z",
+      "bindings_separate": true,
+      "child_request_is_symlink": false,
+      "child_request_path": "replay/request.json",
+      "child_request_sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041",
+      "evidence_request_path": "replay/request.json",
+      "root_request_is_symlink": false,
+      "root_request_matches_record": true,
+      "root_request_path": "request.json",
+      "root_request_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+      "root_request_replay_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+      "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+      "schema": "llm-tr-replay-request-binding-1"
+     }
+    }
+   },
+   "root_rr": {
+    "bytes": 12285,
+    "sha256": "5e7259acba70692a1280764f90e9210ba736eea55d18132938d66f42c9a782ee"
+   },
+   "root_manifest_sha256": "4296c8aab4ece8172dee551102b3b16666ddd2b2aa1d624ba8e83d9dd0e7b97a",
+   "root_request": {
+    "bytes": 1649,
+    "sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4"
+   },
+   "child_request": {
+    "bytes": 46874,
+    "sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041"
+   },
+   "child_rr": {
+    "bytes": 11920,
+    "sha256": "621379c573d0c2b51dce5e2784abefcadbeab4a501584e3194b7f2ec58435dad"
+   },
+   "counts": {
+    "input_event_count": 6,
+    "input_action_count": 4,
+    "actual_action_count": 4,
+    "skipped": 2,
+    "unresolved": 0,
+    "extra_violations": 0,
+    "evidence_files": 43
+   },
+   "files": {
+    "root": {
+     "count": 97,
+     "bytes": 6669813,
+     "tree_digest_sha256": "d9054e84fb74b1a35e907d3eba21386bb007d9d6e193b8ff3e7c954651260fa3",
+     "replay_files": 88,
+     "replay_bytes": 6402852,
+     "replay_tree_digest": "d70a862bd62c6022ee1912950ab77a364054ec4631e887ef202223c6bacc0460"
+    },
+    "child": {
+     "count": 89,
+     "bytes": 6414772,
+     "tree_digest_sha256": "7fa475515aee9dd993ce168b21ea6f85a807566f9084da3d8daec070dc6b84dc"
+    }
+   },
+   "cleanup": "child cleanup clean=true, ime_restored=true, emulator stopped; root ingested normally; service stopped & lock released",
+   "valid": true
+  },
+  "hash_diffs": {
+   "A_vs_C_root": {
+    "same_count": 37,
+    "changed_count": 60,
+    "added_count": 0,
+    "removed_count": 0
+   },
+   "A_vs_C_child": {
+    "same_count": 32,
+    "changed_count": 57,
+    "added_count": 0,
+    "removed_count": 0
+   },
+   "B_vs_C_root": {
+    "same_count": 35,
+    "changed_count": 61,
+    "added_count": 1,
+    "removed_count": 0
+   },
+   "B_vs_C_child": {
+    "same_count": 30,
+    "changed_count": 59,
+    "added_count": 0,
+    "removed_count": 0
+   },
+   "A_vs_C_root_same_files": [
+    "candidate_keep.json",
+    "graph.json",
+    "reducer_prompt.txt",
+    "reducer_raw_response.txt",
+    "replay/candidate.jsonl",
+    "replay/candidate_keep.json",
+    "replay/device_profile_baseline.json",
+    "replay/events.jsonl",
+    "replay/oracle/input_contract_clean_reset.json",
+    "replay/raw/emu_avd_name.txt",
+    "replay/raw/emu_avd_name_boot_verify.txt",
+    "replay/raw/install_stderr.txt",
+    "replay/raw/install_stdout.txt",
+    "replay/raw/replayer_internal.json",
+    "replay/raw/replayer_result_v81.json",
+    "replay/raw/settings_accelerometer_rotation.txt",
+    "replay/raw/settings_auto_time_zone.txt",
+    "replay/raw/settings_font_scale.txt",
+    "replay/raw/settings_system_locales.txt",
+    "replay/raw/settings_user_rotation.txt",
+    "replay/raw/sys_boot_completed.txt",
+    "replay/raw/wm_density.txt",
+    "replay/raw/wm_size.txt",
+    "replay/reference/lt10_v81_reset_after_reference.xml",
+    "replay/replayer_stderr.log",
+    "replay/reset/after.xml",
+    "replay/reset/reset_stderr.log",
+    "replay/screenshots/screenshot-18-070152687.png",
+    "replay/screenshots/screenshot-18-070157871.png",
+    "replay/screenshots/screenshot-18-070201682.png",
+    "replay/screenshots/screenshot-18-070207519.png",
+    "replay/screenshots/screenshot-18-070209973.png",
+    "replay/screenshots/screenshot-18-070216027.png",
+    "replay/xml/18-150152542-00021.xml",
+    "replay/xml/18-150218899-00022.xml",
+    "replay/xml/replay_after.xml",
+    "validation.json"
+   ],
+   "A_vs_C_child_same_files": [
+    "candidate.jsonl",
+    "candidate_keep.json",
+    "device_profile_baseline.json",
+    "events.jsonl",
+    "oracle/input_contract_clean_reset.json",
+    "raw/emu_avd_name.txt",
+    "raw/emu_avd_name_boot_verify.txt",
+    "raw/install_stderr.txt",
+    "raw/install_stdout.txt",
+    "raw/replayer_internal.json",
+    "raw/replayer_result_v81.json",
+    "raw/settings_accelerometer_rotation.txt",
+    "raw/settings_auto_time_zone.txt",
+    "raw/settings_font_scale.txt",
+    "raw/settings_system_locales.txt",
+    "raw/settings_user_rotation.txt",
+    "raw/sys_boot_completed.txt",
+    "raw/wm_density.txt",
+    "raw/wm_size.txt",
+    "reference/lt10_v81_reset_after_reference.xml",
+    "replayer_stderr.log",
+    "reset/after.xml",
+    "reset/reset_stderr.log",
+    "screenshots/screenshot-18-070152687.png",
+    "screenshots/screenshot-18-070157871.png",
+    "screenshots/screenshot-18-070201682.png",
+    "screenshots/screenshot-18-070207519.png",
+    "screenshots/screenshot-18-070209973.png",
+    "screenshots/screenshot-18-070216027.png",
+    "xml/18-150152542-00021.xml",
+    "xml/18-150218899-00022.xml",
+    "xml/replay_after.xml"
+   ]
+  }
+ },
+ "protected_assets_pre_post": {
+  "stage_b_root_full": {
+   "equal_pre_post": true,
+   "pre_digest": "6b9dbc2949e021d4de6ac267fb01ac6fca6f2fb170e63d468e03492e5fa39939",
+   "post_digest": "6b9dbc2949e021d4de6ac267fb01ac6fca6f2fb170e63d468e03492e5fa39939",
+   "matches_lt15c": true
+  },
+  "stage_b_child_full": {
+   "equal_pre_post": true,
+   "pre_digest": "7d2d07394f6b31363bf244000a974afd9b7644bc8ee8ed5492c16e42d85e7493",
+   "post_digest": "7d2d07394f6b31363bf244000a974afd9b7644bc8ee8ed5492c16e42d85e7493",
+   "matches_lt15c": true
+  },
+  "v2_root_full": {
+   "equal_pre_post": true,
+   "pre_digest": "c0bb220a4d70c2a0e824f3beee83b8a4f3b23f8ffbe3d05bbe6f4485f99ad878",
+   "post_digest": "c0bb220a4d70c2a0e824f3beee83b8a4f3b23f8ffbe3d05bbe6f4485f99ad878",
+   "matches_lt15c": true
+  },
+  "v2_child_full": {
+   "equal_pre_post": true,
+   "pre_digest": "5e5c1b9ce7c3ae4c03a44f7e0285e57a3da83ac42d5813690fe60f52e9d91596",
+   "post_digest": "5e5c1b9ce7c3ae4c03a44f7e0285e57a3da83ac42d5813690fe60f52e9d91596",
+   "matches_lt15c": true
+  },
+  "lt13_full": {
+   "equal_pre_post": true,
+   "pre_digest": "4bcfda0a78f613ed55e1d0e7899f32ab5065d7bc7b15fc67324268b33eb67821",
+   "post_digest": "4bcfda0a78f613ed55e1d0e7899f32ab5065d7bc7b15fc67324268b33eb67821",
+   "matches_lt15c": true
+  },
+  "uploads_full": {
+   "equal_pre_post": true,
+   "pre_digest": "2820d60275e697059dca102ca06d3d3c388fdd176a0ce7f2da809c0ce82ce6cd",
+   "post_digest": "2820d60275e697059dca102ca06d3d3c388fdd176a0ce7f2da809c0ce82ce6cd",
+   "matches_lt15c": true
+  },
+  "web_full": {
+   "equal_pre_post": true,
+   "pre_digest": "aebbd0c27b8518bdbe36a2b5fb7ddd0ebd4d1c5b9c2f42b7e1e8d4edee1006c5",
+   "post_digest": "aebbd0c27b8518bdbe36a2b5fb7ddd0ebd4d1c5b9c2f42b7e1e8d4edee1006c5",
+   "matches_lt15c": null
+  },
+  "platform_device_full": {
+   "equal_pre_post": true,
+   "pre_digest": "97c9c222c78ff5c04754159d9296f764f4b74e8815f3db6b56f34a816dcbe93a",
+   "post_digest": "97c9c222c78ff5c04754159d9296f764f4b74e8815f3db6b56f34a816dcbe93a",
+   "matches_lt15c": true
+  },
+  "platform_backend_full": {
+   "equal_pre_post": true,
+   "pre_digest": "2d41cabe5d05c126e3a30b2a908928aa62c41560f4ea0f2cdf989f3b0793bc43",
+   "post_digest": "2d41cabe5d05c126e3a30b2a908928aa62c41560f4ea0f2cdf989f3b0793bc43",
+   "matches_lt15c": null
+  },
+  "tests_full": {
+   "equal_pre_post": true,
+   "pre_digest": "11dbc2a2bf13ef4fad1e8f6a6c7aaa45904dc0982141113ff1a8516c954a6532",
+   "post_digest": "11dbc2a2bf13ef4fad1e8f6a6c7aaa45904dc0982141113ff1a8516c954a6532",
+   "matches_lt15c": null
+  },
+  "contracts_full": {
+   "equal_pre_post": true,
+   "pre_digest": "95cef8b4806a92d27d48cb46b24e2d6ac23768557698678ed219d549257d0a4b",
+   "post_digest": "95cef8b4806a92d27d48cb46b24e2d6ac23768557698678ed219d549257d0a4b",
+   "matches_lt15c": true
+  },
+  "packages_full": {
+   "equal_pre_post": true,
+   "pre_digest": "ed316446f3c112cd30cad143434eb6c83f3aa3f4098fd62826002f9474fbd21a",
+   "post_digest": "ed316446f3c112cd30cad143434eb6c83f3aa3f4098fd62826002f9474fbd21a",
+   "matches_lt15c": true
+  },
+  "experiments_full": {
+   "equal_pre_post": true,
+   "pre_digest": "f81b79a04d16110fc355359824a7d475190ebc8c1d5471327e208b4238c7ff70",
+   "post_digest": "f81b79a04d16110fc355359824a7d475190ebc8c1d5471327e208b4238c7ff70",
+   "matches_lt15c": true
+  },
+  "agentic_replayer_full": {
+   "equal_pre_post": true,
+   "pre_digest": "077b80b839c83ecfbab4147a0efb8f2c3b1c860ef1ff50ca41abaabcd5f93bdf",
+   "post_digest": "077b80b839c83ecfbab4147a0efb8f2c3b1c860ef1ff50ca41abaabcd5f93bdf",
+   "matches_lt15c": true
+  }
+ },
+ "integrity": {
+  "runs_added": [
+   "lt15_repeat_real_v3",
+   "lt15_repeat_real_v3__device"
+  ],
+  "runs_removed": [],
+  "existing_runs_key_equal": true,
+  "pre_staging": [],
+  "post_staging": [],
+  "lock_pre": {
+   "exists": false
+  },
+  "lock_post": {
+   "exists": true,
+   "bytes": 450,
+   "sha256": "d8acf78a815e03f37550a86387b953b674263b2a9f927dd44c4ec4fe706424f2",
+   "metadata": {
+    "acquired_at": "2026-12-18T03:57:38.706Z",
+    "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+    "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+    "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+    "pid": 70676,
+    "purpose": "writable",
+    "runs_root": "D:\\KEA\\LLM-TR\\runs",
+    "schema": "llm-tr-runs-root-lock-1",
+    "service": "llm-tr-backend",
+    "version": "0.4.0"
+   }
+  },
+  "new_v3": {
+   "root": {
+    "files": 97,
+    "bytes": 6669813,
+    "tree_digest": "d9054e84fb74b1a35e907d3eba21386bb007d9d6e193b8ff3e7c954651260fa3"
+   },
+   "child": {
+    "files": 89,
+    "bytes": 6414772,
+    "tree_digest": "7fa475515aee9dd993ce168b21ea6f85a807566f9084da3d8daec070dc6b84dc"
+   }
+  },
+  "code_hashes": {
+   "platform/backend/api.py": "f508d60e96da291b92df0b8d3fc2003f45e2b0e5795e59680800b122d1c2abfd",
+   "platform/backend/run_service.py": "ae9de2613ea8af935d7270f2c1a3a1fdece0fe30257559ee84512cacf4258854",
+   "platform/backend/runs_root_lock.py": "7e66796c50d9bc4dbc6b458dd6095a070e1224a2ed08fc36cf30115c920a5a81",
+   "platform/backend/README.md": "1fa3e3bb057dd2117b73bb6bc14ad41fdf98e82527d7d96d4c647cbbd6ae3fed",
+   "tests/test_platform_lt15c_lock_readonly.py": "41b59172eb93cbd8460d9d4b0a2f71c36ede28cad87bfac167dae3cb89da84dd",
+   "tests/test_web_lt14.py": "7615ed8609640112791d974484067337fe5d3b2bee601ac50b09586f7d7cdab8"
+  },
+  "replayer": {
+   "sha256": "eb226d009e52246fddbe06ea5362b9dca6b8d62e0362b912c0eac4321e7ae39b"
+  },
+  "package_zip": {
+   "bytes": 64999523,
+   "sha256": "cfde57d5823e9a9630f97e79b7c3e3307cbea93cef4b4920c8566acaf5d4baa8"
+  },
+  "errors": [],
+  "note": "platform/backend had 43 files and tests 33 files in both pre/post snapshots (unchanged); after the post snapshot only the 3 new LT-WO-15D docs/evidence/hashes were added. No code/test/README/LT-15C doc changes."
+ },
+ "final_state": {
+  "checked_at": "2026-12-18T12:05:31+08:00",
+  "ports": {
+   "8000": false,
+   "8001": false,
+   "5554": false
+  },
+  "adb": "List of devices attached",
+  "processes": [
+   {
+    "image": "python.exe",
+    "pid": "73060"
+   }
+  ],
+  "staging": [],
+  "pycache_backend": false,
+  "pycache_tests": false,
+  "lock_file": {
+   "path": ".runs.llm-tr-backend.lock",
+   "exists": true,
+   "bytes": 450,
+   "sha256": "d8acf78a815e03f37550a86387b953b674263b2a9f927dd44c4ec4fe706424f2",
+   "md5": "6d39802d2ee8cf0c70c1fbc0a1b22421",
+   "metadata": {
+    "acquired_at": "2026-12-18T03:57:38.706Z",
+    "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+    "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+    "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+    "pid": 70676,
+    "purpose": "writable",
+    "runs_root": "D:\\KEA\\LLM-TR\\runs",
+    "schema": "llm-tr-runs-root-lock-1",
+    "service": "llm-tr-backend",
+    "version": "0.4.0"
+   },
+   "os_lock_released": true,
+   "bytes_unchanged_by_probe": true
+  },
+  "runs_dir_count": 24,
+  "web_file_count": 18018,
+  "target_dirs_retained": {
+   "root": true,
+   "child": true
+  }
+ },
+ "deliverables": {
+  "evidence": {
+   "path": "platform/backend/LT-WO-15D_EVIDENCE.json",
+   "bytes": 86295,
+   "md5": "e0a93fae4a292c1a6fe82e6c08652827",
+   "sha256": "943607f8d8825def73f8b663259cba072edf6b6ea84b01cf83edbe8276b2428f"
+  },
+  "receipt": {
+   "path": "platform/backend/LT-WO-15D_RECEIPT.md",
+   "bytes": 25058,
+   "md5": "ff851d1866d4617600f194ed5db78a4d",
+   "sha256": "37978ed64a4df474f2c5c704084a3b56597e656ee026bbbca5f3f9329b87b32c"
+  }
+ },
+ "file_hashes_self": {
+  "path": "platform/backend/LT-WO-15D_FILE_HASHES.json",
+  "note": "self hash reported in delivery message"
+ },
+ "notes": [
+  "Raw replay-result-1.json has no top-level is_replay_result field (same as A); root is_replay_result=true appears in API detail and manifest.replay.verdict (kind=oracle_verdict, is_oracle_verdict=true); validator 7/7 PASS.",
+  "Counts: 6 events / 4 actions / 4 actual; skipped_events 2 (33/38 PBT_BOUNDARY_ONLY); unresolved 0; extra_violations [] (0); violation 1; evidence 43 (all under replay/, all exist/bytes/sha match).",
+  "Lock file .runs.llm-tr-backend.lock retained after service stop (allowed); OS lock released (non-destructive probe acquired=true, bytes unchanged); metadata still shows service PID 70676/acquired_at 03:57:38.706Z.",
+  "Cleanup initially saw one emulator.exe entry (PID 68020) while stopping; waited 35s; final list empty, clean=true, adb_serials=[], port_5554_in_use=false; launched emulator PID 70516.",
+  "No other backend/run writer observed; lock holder stayed 70676; 8001/5554 free throughout observed checks; DSH helper shells existed (one stale from prior day running only adb/AVD listing, no backend/python); read-only observers cannot be globally blocked by design but none was observed."
+ ]
+}

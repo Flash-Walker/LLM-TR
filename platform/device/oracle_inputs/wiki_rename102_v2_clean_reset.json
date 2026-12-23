@@ -1,0 +1,79 @@
+{
+  "schema": "llm-tr-oracle-input-1",
+  "contract_id": "wiki_rename102_v2_clean_reset",
+  "contract_version": "lt12b-1",
+  "binding_profile": "clean_reset_alpha_beta_gamma",
+  "derived_from_contract": "oracle_inputs/wiki_rename102_v2.json",
+  "trace_id": "wiki_rename102_v2",
+  "target_property": "__main__.Wikipedia_RenameListTest.test_rename_list",
+  "target_bug": "A renamed reading-list title containing '<' is displayed as a truncated prefix on the Saved page.",
+  "app_package": "org.wikipedia.alpha",
+  "expected_new_name": "f}&(<%xW",
+  "old_target_name": "beta",
+  "pbt_id": "pbt-03",
+  "target_action": {
+    "event_id": "wiki_rename102_v2-line-000037",
+    "step": 37,
+    "type": "Script",
+    "action": "click",
+    "point": [842.0, 1060.0],
+    "intended_target": {
+      "resource_id": "android:id/button1",
+      "text": "OK",
+      "role": "rename_dialog_confirm"
+    }
+  },
+  "observation": {
+    "event_id": "wiki_rename102_v2-line-000038",
+    "step": 38,
+    "boundary": "pbt_fail"
+  },
+  "target_row": {
+    "row_index": 1,
+    "expected_row_count": 3,
+    "old_title": "beta",
+    "recorded_old_title_bounds": [42, 1255, 125, 1312],
+    "recorded_old_container_bounds": [42, 1255, 804, 1312],
+    "long_press_point": [112.0, 1283.5],
+    "geometry_tolerance_px": 16
+  },
+  "context_rows": [
+    {"relative_position": "before", "title": "alpha"},
+    {"relative_position": "after", "title": "gamma"}
+  ],
+  "saved_page": {
+    "header_text": "Saved",
+    "nav_tab_resource_id": "org.wikipedia.alpha:id/nav_tab_reading_lists",
+    "item_title_resource_id": "org.wikipedia.alpha:id/item_title",
+    "row_container_resource_id": "org.wikipedia.alpha:id/item_title_container"
+  },
+  "rename_dialog": {
+    "name_input_resource_id": "org.wikipedia.alpha:id/text_input",
+    "description_input_resource_id": "org.wikipedia.alpha:id/secondary_text_input",
+    "confirm_button_resource_id": "android:id/button1",
+    "confirm_button_text": "OK",
+    "cancel_button_resource_id": "android:id/button2",
+    "marker_texts": ["Name of this list", "Description (optional)"]
+  },
+  "truncation": {
+    "rule": "strict_prefix_of_expected",
+    "min_observed_length": 1,
+    "forbid_observed_equals_old_name": true,
+    "forbid_observed_equals_expected": true
+  },
+  "binding_policy": {
+    "allow_row_reorder": false,
+    "allow_target_row_geometry_shift": false,
+    "require_dialog_closed_for_assertion": true,
+    "require_target_slot_at_recorded_row_index": true,
+    "require_surrounding_row_context": true,
+    "require_unique_prefix_candidate": true,
+    "require_confirm_click_hit_ok_when_dialog_visible": true
+  },
+  "source_reset_xml_reference": "runs/lt10_replay_v81_v1/reset/after.xml",
+  "notes": [
+    "Run-specific contract for a clean reset state (alpha/beta/gamma). Clean reset post-state XML rows are row0=alpha, row1=beta (bounds [42,1255][125,1312]), row2=gamma; the recorded line-34 long-press point (112,1283.5) lies in row1=beta. The recorded-pbt-03 gamma contract in wiki_rename102_v2.json is intentionally left unchanged for LT-12 archaeology.",
+    "Binding is validated against the actual reset-after XML before Replayer execution: row1 old title beta, context alpha/gamma, target row geometry, and long-press point in target row. Assertion still requires dialog closed, old beta absent, target row1 prefix f}&( or full f}&(<%xW, unique prefix, and recorded slot/geometry/context.",
+    "Only this contract is used to classify the LT-12B real replay post-state. The historical Replayer bug_reproduced/verdict_kind is never fed into oracle_status/target_reproduced."
+  ]
+}

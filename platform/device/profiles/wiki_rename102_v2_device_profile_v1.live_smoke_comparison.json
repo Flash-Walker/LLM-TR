@@ -1,0 +1,49 @@
+{
+  "schema": "llm-tr-device-profile-comparison-1",
+  "match": true,
+  "status": "MATCH",
+  "execution_status": null,
+  "oracle_status": "NOT_EVALUABLE",
+  "target_reproduced": null,
+  "diff_fields": [],
+  "diffs": [],
+  "diff_count": 0,
+  "checked_fields": [
+    "abi",
+    "android_release",
+    "avd_name",
+    "build_fingerprint",
+    "density",
+    "device_serial",
+    "device_type",
+    "emulator_flags",
+    "font_scale",
+    "height",
+    "image_id",
+    "locale",
+    "manufacturer",
+    "model",
+    "rotation",
+    "schema_version",
+    "sdk_int",
+    "snapshot_name",
+    "timezone",
+    "width"
+  ],
+  "checked_field_count": 20,
+  "ignored_fields": [
+    "captured_at",
+    "notes",
+    "profile_hash"
+  ],
+  "volatile_fields_ignored": [
+    "captured_at",
+    "notes"
+  ],
+  "stable_fields_hash_baseline": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+  "stable_fields_hash_live": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+  "profile_hash_baseline": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+  "profile_hash_live": "7d49a68a7ef31c181cb43684d5656b51fa042874cabc7ff829a3cc4ddc2901b5",
+  "baseline_source": "D:\\KEA\\LLM-TR\\platform\\device\\profiles\\wiki_rename102_v2_device_profile_v1.json",
+  "live_source": "D:\\KEA\\LLM-TR\\runs\\device_smoke_v1\\device_profile.json"
+}

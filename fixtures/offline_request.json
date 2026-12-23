@@ -1,0 +1,18 @@
+{
+  "schema_version": "ar-request-1",
+  "run_id": "p0-offline-example-r1",
+  "candidate_trace_path": "candidate.jsonl",
+  "candidate_trace_sha256": "27cf3a41a4f6004c5c3771564e2c28109e37d4cf1191bda25f082e80482d0d9a",
+  "source_lineage": {
+    "source_run": "audit-only-not-exposed-to-agent"
+  },
+  "app": {
+    "package": "synthetic.offline",
+    "version_code": "1"
+  },
+  "reset_policy": "synthetic-only",
+  "agent_policy": "disabled",
+  "oracle_policy": "offline-noop-v1",
+  "replayer_version": "p0-local-skeleton",
+  "device_profile": "synthetic-offline"
+}

@@ -1,0 +1,699 @@
+{
+  "schema": "llm-tr-lt21-evidence-1",
+  "task": "LT-21 real DeepSeek reducer candidate -> emulator-5556 tutorial-package replay -> independent Oracle",
+  "created_at": "2026-12-22T16:35:00+08:00",
+  "authorization": {
+    "real_model_calls": "approved by user, count unlimited",
+    "allowed_models_this_round": [
+      "DeepSeek"
+    ],
+    "qwen": "not used / deferred until DS path verified"
+  },
+  "backend_runtime": {
+    "pid": 120304,
+    "url": "http://127.0.0.1:8000",
+    "health_sanitized": {
+      "offline_only": false,
+      "reduction_adapter_configured": true,
+      "reduction_adapter": {
+        "name": "real-model-adapter",
+        "kind": "real-model",
+        "provider": "external-config",
+        "model": "deepseek-chat",
+        "mock": false
+      },
+      "reduction_adapter_is_mock": false,
+      "reduction_real_model_enabled": true,
+      "reduction_adapter_model": "deepseek-chat",
+      "allow_real_reduction": true,
+      "reduction_adapter_default": "deterministic offline mock reducer by default; explicit CLI opt-in --reduction-adapter real-model --allow-real-reduction with an external configuration",
+      "replay_adapter": {
+        "name": "local-device-replay-adapter",
+        "kind": "device-subprocess",
+        "is_mock": false,
+        "version": "8.1"
+      },
+      "launch_options": {
+        "replay_adapter": "local-device",
+        "allow_real_device": true,
+        "allow_oracle_verdict": true,
+        "reduction_adapter": "real-model",
+        "allow_real_reduction": true
+      },
+      "allow_real_device": null,
+      "oracle_verdict_enabled": true
+    },
+    "launch_command": "python -X utf8 -B platform\\backend\\api.py --port 8000 --replay-adapter local-device --allow-real-device --allow-oracle-verdict --reduction-adapter real-model --allow-real-reduction --reduction-config-source providers-file --reduction-provider <DS-entry-not-recorded>",
+    "default_unchanged": "code default remains mock reducer; unauthorized/mismatched flags fail-closed (tested offline)"
+  },
+  "tests": {
+    "suites": [
+      "tests.test_platform_api",
+      "tests.test_platform_lt16a_llm_adapter",
+      "tests.test_platform_reducer",
+      "tests.test_platform_lt11c",
+      "tests.test_platform_replay_jobs",
+      "tests.test_platform_lt15c_lock_readonly",
+      "tests.test_platform_lt21_real_reduction"
+    ],
+    "tests_run": 150,
+    "result": "OK",
+    "new_tests_in_lt21_file": 14
+  },
+  "code_files": {
+    "platform/backend/api.py": {
+      "bytes": 40197,
+      "sha256": "f41bc3e4ea9ee0d6d6487a0db70113e9586fd4a4db7943420de3574352932f05"
+    },
+    "platform/backend/run_service.py": {
+      "bytes": 147677,
+      "sha256": "f118452d07921fd1f15b567c1518e021c2fee267a69bfc8d6e07f36ecab330e1"
+    },
+    "platform/backend/README.md": {
+      "bytes": 178326,
+      "sha256": "60db4af4703a7340bb161f149fabe39392ab99bee3434d5c81b0ca85cf59f4ca"
+    },
+    "platform/backend/llm_model_adapter.py": {
+      "bytes": 31132,
+      "sha256": "a8724d2708be97cd684b056b040834c247c880e8e01ed294203c68c3164f05e0"
+    },
+    "platform/backend/reducer.py": {
+      "bytes": 68186,
+      "sha256": "a1881517151f1a400d85535d3e2d555752e2fbf3b4c5621fb1f00c9d303d5671"
+    },
+    "tests/test_platform_lt11c.py": {
+      "bytes": 63154,
+      "sha256": "787e0f5d6341e29fbcd68db1a6589a4ec6670138d7d6a97c0959b5ef1031d517"
+    },
+    "tests/test_platform_lt15c_lock_readonly.py": {
+      "bytes": 38293,
+      "sha256": "8a95bad86815a5a933a65904192b2eba36a745a0476150a95faf903264cc1db8"
+    },
+    "tests/test_platform_lt21_real_reduction.py": {
+      "bytes": 30590,
+      "sha256": "605a00632c95816fb3cf02202b3f3192a31bfa00a9c20aabf96c908841072d8f"
+    },
+    "platform/backend/LT-21_BACKUP_RECORD.json": {
+      "bytes": 10763,
+      "sha256": "eda3776cb51f60f749aa035a0df28ebe12d9ae0c758c0228562f23d0b041a378"
+    }
+  },
+  "backup_files": {
+    "platform\\backend\\README.md.bak_lt21_pre_20261222_readme": {
+      "bytes": 174553,
+      "sha256": "b808d9bfced64f7dc3dd46c7e7002a6953ad6a3ba19c769e16b123fad8c7592c"
+    },
+    "platform\\backend\\api.py.bak_lt21_pre_20261222_api": {
+      "bytes": 32402,
+      "sha256": "f508d60e96da291b92df0b8d3fc2003f45e2b0e5795e59680800b122d1c2abfd"
+    },
+    "platform\\backend\\run_service.py.bak_lt21_pre_20261222_run_service": {
+      "bytes": 144908,
+      "sha256": "97dc995e3f6678a2255d9bb0cae2e02de2fb91a9400e3b585a9eb3f6813d8251"
+    },
+    "platform\\backend\\run_service.py.bak_lt21b_pre_20261222_run_service": {
+      "bytes": 146458,
+      "sha256": "80356aa04a45aabc1f7dc9b5d067e2621dccad68a4cd4a761966e04b9e0f8aa5"
+    },
+    "platform\\backend\\run_service.py.bak_lt21c_pre_20261222_run_service": {
+      "bytes": 147170,
+      "sha256": "8a67444c28e18468c006ff08b2a4bf450808cf6fabac7e1434451000a1b66cca"
+    },
+    "tests\\test_platform_lt11c.py.bak_lt21_pre_20261222_lt11c_tests": {
+      "bytes": 62619,
+      "sha256": "ec0d0d0bfdc0805db79533020b33f635326c514d9fd1321cbe1b591c0951d8a0"
+    },
+    "tests\\test_platform_lt15c_lock_readonly.py.bak_lt21_pre_20261222_lt15c_tests": {
+      "bytes": 38103,
+      "sha256": "41b59172eb93cbd8460d9d4b0a2f71c36ede28cad87bfac167dae3cb89da84dd"
+    },
+    "tests\\test_platform_lt21_real_reduction.py.bak_lt21c_pre_20261222_lt21_tests": {
+      "bytes": 30131,
+      "sha256": "6de62043583ab8e8bcec5059a1fe25eb840a40bed8d2e4cba612774afa9de0e3"
+    }
+  },
+  "runs": [
+    {
+      "run_id": "lt21_real_ds_5556_smoke_v1",
+      "run_dir": "D:\\KEA\\LLM-TR\\runs\\lt21_real_ds_5556_smoke_v1",
+      "create_phase_call": {
+        "call_id": "llmcall-7231314d780d",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "status": "ok",
+        "model": "deepseek-chat",
+        "response_model": "deepseek-flash",
+        "usage": {
+          "available": true,
+          "completion_tokens": 134,
+          "prompt_tokens": 10118,
+          "total_tokens": 10252
+        },
+        "latency_ms": 1305,
+        "temperature": 0.0,
+        "max_tokens": 4096,
+        "prompt_sha256": "849af2873b54d9ac5abc899aaf3f72b72d77c34729d8ff67d23e975abec05dee",
+        "raw_output_sha256": "f3a530be2bd68f009a9743d4ab5404e064e9dbd4f0d65ab1551c109d84ee539e",
+        "raw_output_bytes": 456,
+        "candidate_sha256": "d222c21b2ea2e2bb5f80aa8064514ab4e6baefa5cdf2eabdf3f8a34a036cc79f",
+        "outcome": {
+          "error_codes": [],
+          "keep_count": 6,
+          "parse_ok": true,
+          "validation_status": "PASS",
+          "validation_valid": true
+        },
+        "redaction": {
+          "applied": false,
+          "count": 0
+        }
+      },
+      "final_manifest": {
+        "state": "VERDICT",
+        "status": "ok",
+        "mock": false,
+        "real_model_called": false,
+        "offline_only": false,
+        "device_started": true,
+        "replay_started": true,
+        "candidate_adapter": {
+          "kind": "real-model",
+          "mock": false,
+          "model": "deepseek-chat",
+          "name": "real-model-adapter",
+          "provider": "external-config"
+        },
+        "candidate_model": "deepseek-chat",
+        "candidate_mock": false,
+        "keep_event_ids": [
+          "wiki_rename_tutorial_r1_v1-line-000014",
+          "wiki_rename_tutorial_r1_v1-line-000015",
+          "wiki_rename_tutorial_r1_v1-line-000016",
+          "wiki_rename_tutorial_r1_v1-line-000017",
+          "wiki_rename_tutorial_r1_v1-line-000018",
+          "wiki_rename_tutorial_r1_v1-line-000019"
+        ],
+        "notes_in_manifest": [
+          "Offline graph build + offline mock reducer + deterministic keep-list validation only.",
+          "No real LLM/model call, no device, no replay and no Oracle verdict; candidate_keep.json is mock output.",
+          "Replay is not started by the offline pipeline; QUEUED / REPLAYING / VERDICT are only entered by accepted replay jobs."
+        ]
+      },
+      "reduction_validation": {
+        "valid": true,
+        "status": "PASS",
+        "checks": {
+          "parse": "PASS",
+          "context": "PASS",
+          "non_empty": "PASS",
+          "out_of_bounds": "PASS",
+          "duplicates": "PASS",
+          "order": "PASS",
+          "anchors": "PASS",
+          "action_guard": "PASS",
+          "pbt_boundary_guard": "PASS"
+        },
+        "errors": []
+      },
+      "replay": {
+        "replay_job_id": "replay-0468d997545d",
+        "execution_status": "COMPLETED",
+        "oracle_status": "TARGET_VIOLATION",
+        "target_reproduced": true,
+        "violation_details": [
+          {
+            "code": "TITLE_TRUNCATED_PREFIX",
+            "event_id": "wiki_rename_tutorial_r1_v1-line-000019",
+            "expected": ":xXL<2+-",
+            "observed": ":xXL",
+            "pbt_id": "pbt-02",
+            "step": 19
+          }
+        ],
+        "result_file": "D:\\KEA\\LLM-TR\\runs\\lt21_real_ds_5556_smoke_v1\\replay-result-1.json",
+        "result_sha256": "10b56afcaaa72b7e9c8cf4e849bd480c414fc2c09b3e84555c3589579cd8c011",
+        "candidate_trace_sha256_in_result": "93f177068690a86911018218991f0e985644ca3825fd93f1a12b0e7952ba4f00",
+        "candidate_jsonl_sha256": "93f177068690a86911018218991f0e985644ca3825fd93f1a12b0e7952ba4f00",
+        "candidate_jsonl_bytes": 1472,
+        "device_profile_hash": "4fdfdbd83dcfb8f78e6e8b2b75de8b96ee395f93e58178dac4257dc238b37eb0",
+        "replay_validation_checks": {
+          "schema": "PASS",
+          "identity": "PASS",
+          "execution_oracle_target": "PASS",
+          "evidence": "PASS",
+          "request_binding": "PASS",
+          "hashes": "PASS",
+          "counts": "PASS"
+        },
+        "oracle_result_file": "D:\\KEA\\LLM-TR\\runs\\lt21_real_ds_5556_smoke_v1__device\\oracle_result.json",
+        "oracle_result_sha256": "9fb6e89bdebcc051bff0cf74dc84850c1ef0715b52e349878c4f2c16c10f47b8",
+        "cleanup": {
+          "clean": true,
+          "ime_restored": true,
+          "adb_serials": [],
+          "target_port_in_use": false,
+          "port_5554_in_use": false
+        }
+      },
+      "key_file_sha256": {
+        "manifest.json": "187753a590b78701ab2cfa634e3c60ca39fbbcf32ebf6e3c2c516a592c109f0b",
+        "reducer_model_call.json": "977f7f5873647271a5af70813118784e5ece51f06bb6bd244624e60515dd1d28",
+        "reducer_raw_response.txt": "f3a530be2bd68f009a9743d4ab5404e064e9dbd4f0d65ab1551c109d84ee539e",
+        "candidate_keep.json": "d222c21b2ea2e2bb5f80aa8064514ab4e6baefa5cdf2eabdf3f8a34a036cc79f",
+        "validation.json": "498087072e90cbc8541f174bf87c27e92e707a5628773ca8c7029b1268db0386",
+        "replay-result-1.json": "10b56afcaaa72b7e9c8cf4e849bd480c414fc2c09b3e84555c3589579cd8c011",
+        "reducer_prompt.txt": "849af2873b54d9ac5abc899aaf3f72b72d77c34729d8ff67d23e975abec05dee"
+      },
+      "leak_scan_excluding_ime_dumpsys": {
+        "hits": [],
+        "clean": true
+      }
+    },
+    {
+      "run_id": "lt21_real_ds_5556_v2",
+      "run_dir": "D:\\KEA\\LLM-TR\\runs\\lt21_real_ds_5556_v2",
+      "create_phase_call": {
+        "call_id": "llmcall-9c44bf11fcf9",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "status": "ok",
+        "model": "deepseek-chat",
+        "response_model": "deepseek-flash",
+        "usage": {
+          "available": true,
+          "completion_tokens": 132,
+          "prompt_tokens": 10118,
+          "total_tokens": 10250
+        },
+        "latency_ms": 1190,
+        "temperature": 0.0,
+        "max_tokens": 4096,
+        "prompt_sha256": "849af2873b54d9ac5abc899aaf3f72b72d77c34729d8ff67d23e975abec05dee",
+        "raw_output_sha256": "16e5fdb659a7125da9dc47bfaf84535faa67414cb76e21f57e86d3ba94ea76d7",
+        "raw_output_bytes": 440,
+        "candidate_sha256": "1c7952e04cf5338d1b0160208020d3f268e67bc3ab9afdd71d0e570779b3bce9",
+        "outcome": {
+          "error_codes": [],
+          "keep_count": 6,
+          "parse_ok": true,
+          "validation_status": "PASS",
+          "validation_valid": true
+        },
+        "redaction": {
+          "applied": false,
+          "count": 0
+        }
+      },
+      "final_manifest": {
+        "state": "VERDICT",
+        "status": "ok",
+        "mock": false,
+        "real_model_called": false,
+        "offline_only": false,
+        "device_started": true,
+        "replay_started": true,
+        "candidate_adapter": {
+          "kind": "real-model",
+          "mock": false,
+          "model": "deepseek-chat",
+          "name": "real-model-adapter",
+          "provider": "external-config"
+        },
+        "candidate_model": "deepseek-chat",
+        "candidate_mock": false,
+        "keep_event_ids": [
+          "wiki_rename_tutorial_r1_v1-line-000014",
+          "wiki_rename_tutorial_r1_v1-line-000015",
+          "wiki_rename_tutorial_r1_v1-line-000016",
+          "wiki_rename_tutorial_r1_v1-line-000017",
+          "wiki_rename_tutorial_r1_v1-line-000018",
+          "wiki_rename_tutorial_r1_v1-line-000019"
+        ],
+        "notes_in_manifest": [
+          "Offline graph build + offline mock reducer + deterministic keep-list validation only.",
+          "No real LLM/model call, no device, no replay and no Oracle verdict; candidate_keep.json is mock output.",
+          "Replay is not started by the offline pipeline; QUEUED / REPLAYING / VERDICT are only entered by accepted replay jobs."
+        ]
+      },
+      "reduction_validation": {
+        "valid": true,
+        "status": "PASS",
+        "checks": {
+          "parse": "PASS",
+          "context": "PASS",
+          "non_empty": "PASS",
+          "out_of_bounds": "PASS",
+          "duplicates": "PASS",
+          "order": "PASS",
+          "anchors": "PASS",
+          "action_guard": "PASS",
+          "pbt_boundary_guard": "PASS"
+        },
+        "errors": []
+      },
+      "replay": {
+        "replay_job_id": "replay-6e3869b5e7fb",
+        "execution_status": "COMPLETED",
+        "oracle_status": "TARGET_VIOLATION",
+        "target_reproduced": true,
+        "violation_details": [
+          {
+            "code": "TITLE_TRUNCATED_PREFIX",
+            "event_id": "wiki_rename_tutorial_r1_v1-line-000019",
+            "expected": ":xXL<2+-",
+            "observed": ":xXL",
+            "pbt_id": "pbt-02",
+            "step": 19
+          }
+        ],
+        "result_file": "D:\\KEA\\LLM-TR\\runs\\lt21_real_ds_5556_v2\\replay-result-1.json",
+        "result_sha256": "2729fff03938e8dae02686762ee08a3e1d51468711ff54887472621958d0f5a6",
+        "candidate_trace_sha256_in_result": "93f177068690a86911018218991f0e985644ca3825fd93f1a12b0e7952ba4f00",
+        "candidate_jsonl_sha256": "93f177068690a86911018218991f0e985644ca3825fd93f1a12b0e7952ba4f00",
+        "candidate_jsonl_bytes": 1472,
+        "device_profile_hash": "4fdfdbd83dcfb8f78e6e8b2b75de8b96ee395f93e58178dac4257dc238b37eb0",
+        "replay_validation_checks": {
+          "schema": "PASS",
+          "identity": "PASS",
+          "execution_oracle_target": "PASS",
+          "evidence": "PASS",
+          "request_binding": "PASS",
+          "hashes": "PASS",
+          "counts": "PASS"
+        },
+        "oracle_result_file": "D:\\KEA\\LLM-TR\\runs\\lt21_real_ds_5556_v2__device\\oracle_result.json",
+        "oracle_result_sha256": "219b866f9100bfc368d53af8f283e78cde765facf6820db6ab37c23283b377fd",
+        "cleanup": {
+          "clean": true,
+          "ime_restored": true,
+          "adb_serials": [],
+          "target_port_in_use": false,
+          "port_5554_in_use": false
+        }
+      },
+      "key_file_sha256": {
+        "manifest.json": "2c0a341736ad90c4063b55938c70dd79645b251df41fd0c06aee999e14bd79a7",
+        "reducer_model_call.json": "daf61016e82e2558ecde9a07ae43c4bf26efd403328e6caffbe26ebc8f90b478",
+        "reducer_raw_response.txt": "16e5fdb659a7125da9dc47bfaf84535faa67414cb76e21f57e86d3ba94ea76d7",
+        "candidate_keep.json": "1c7952e04cf5338d1b0160208020d3f268e67bc3ab9afdd71d0e570779b3bce9",
+        "validation.json": "498087072e90cbc8541f174bf87c27e92e707a5628773ca8c7029b1268db0386",
+        "replay-result-1.json": "2729fff03938e8dae02686762ee08a3e1d51468711ff54887472621958d0f5a6",
+        "reducer_prompt.txt": "849af2873b54d9ac5abc899aaf3f72b72d77c34729d8ff67d23e975abec05dee"
+      },
+      "leak_scan_excluding_ime_dumpsys": {
+        "hits": [],
+        "clean": true
+      }
+    },
+    {
+      "run_id": "lt21_real_ds_5556_v3",
+      "run_dir": "D:\\KEA\\LLM-TR\\runs\\lt21_real_ds_5556_v3",
+      "create_phase_call": {
+        "call_id": "llmcall-80238035b30d",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "status": "ok",
+        "model": "deepseek-chat",
+        "response_model": "deepseek-flash",
+        "usage": {
+          "available": true,
+          "completion_tokens": 133,
+          "prompt_tokens": 10118,
+          "total_tokens": 10251
+        },
+        "latency_ms": 1356,
+        "temperature": 0.0,
+        "max_tokens": 4096,
+        "prompt_sha256": "849af2873b54d9ac5abc899aaf3f72b72d77c34729d8ff67d23e975abec05dee",
+        "raw_output_sha256": "8eb3266e2f0b6aef547495365fc721fbf3a05bce9fbb98d35ec179f07eb72b94",
+        "raw_output_bytes": 450,
+        "candidate_sha256": "4dcaa0b646644f9fd6608642d24a345221794307f9180ed2688ef0887de79d59",
+        "outcome": {
+          "error_codes": [],
+          "keep_count": 6,
+          "parse_ok": true,
+          "validation_status": "PASS",
+          "validation_valid": true
+        },
+        "redaction": {
+          "applied": false,
+          "count": 0
+        }
+      },
+      "final_manifest": {
+        "state": "VERDICT",
+        "status": "ok",
+        "mock": false,
+        "real_model_called": true,
+        "offline_only": false,
+        "device_started": true,
+        "replay_started": true,
+        "candidate_adapter": {
+          "kind": "real-model",
+          "mock": false,
+          "model": "deepseek-chat",
+          "name": "real-model-adapter",
+          "provider": "external-config"
+        },
+        "candidate_model": "deepseek-chat",
+        "candidate_mock": false,
+        "keep_event_ids": [
+          "wiki_rename_tutorial_r1_v1-line-000014",
+          "wiki_rename_tutorial_r1_v1-line-000015",
+          "wiki_rename_tutorial_r1_v1-line-000016",
+          "wiki_rename_tutorial_r1_v1-line-000017",
+          "wiki_rename_tutorial_r1_v1-line-000018",
+          "wiki_rename_tutorial_r1_v1-line-000019"
+        ],
+        "notes_in_manifest": [
+          "Offline graph build + offline mock reducer + deterministic keep-list validation only.",
+          "No real LLM/model call, no device, no replay and no Oracle verdict; candidate_keep.json is mock output.",
+          "Replay is not started by the offline pipeline; QUEUED / REPLAYING / VERDICT are only entered by accepted replay jobs."
+        ]
+      },
+      "reduction_validation": {
+        "valid": true,
+        "status": "PASS",
+        "checks": {
+          "parse": "PASS",
+          "context": "PASS",
+          "non_empty": "PASS",
+          "out_of_bounds": "PASS",
+          "duplicates": "PASS",
+          "order": "PASS",
+          "anchors": "PASS",
+          "action_guard": "PASS",
+          "pbt_boundary_guard": "PASS"
+        },
+        "errors": []
+      },
+      "replay": {
+        "replay_job_id": "replay-e7c68ab47b29",
+        "execution_status": "COMPLETED",
+        "oracle_status": "TARGET_VIOLATION",
+        "target_reproduced": true,
+        "violation_details": [
+          {
+            "code": "TITLE_TRUNCATED_PREFIX",
+            "event_id": "wiki_rename_tutorial_r1_v1-line-000019",
+            "expected": ":xXL<2+-",
+            "observed": ":xXL",
+            "pbt_id": "pbt-02",
+            "step": 19
+          }
+        ],
+        "result_file": "D:\\KEA\\LLM-TR\\runs\\lt21_real_ds_5556_v3\\replay-result-1.json",
+        "result_sha256": "6d428de08e0cea36cb28297d3276c7fa338ab7933f39bf7c5959b7b8e42cd72c",
+        "candidate_trace_sha256_in_result": "93f177068690a86911018218991f0e985644ca3825fd93f1a12b0e7952ba4f00",
+        "candidate_jsonl_sha256": "93f177068690a86911018218991f0e985644ca3825fd93f1a12b0e7952ba4f00",
+        "candidate_jsonl_bytes": 1472,
+        "device_profile_hash": "4fdfdbd83dcfb8f78e6e8b2b75de8b96ee395f93e58178dac4257dc238b37eb0",
+        "replay_validation_checks": {
+          "schema": "PASS",
+          "identity": "PASS",
+          "execution_oracle_target": "PASS",
+          "evidence": "PASS",
+          "request_binding": "PASS",
+          "hashes": "PASS",
+          "counts": "PASS"
+        },
+        "oracle_result_file": "D:\\KEA\\LLM-TR\\runs\\lt21_real_ds_5556_v3__device\\oracle_result.json",
+        "oracle_result_sha256": "127b9a5a96ed8ceede960735a02b37c8dcdd93dbb3ab5a9e307a84fdcd16af09",
+        "cleanup": {
+          "clean": true,
+          "ime_restored": true,
+          "adb_serials": [],
+          "target_port_in_use": false,
+          "port_5554_in_use": false
+        }
+      },
+      "key_file_sha256": {
+        "manifest.json": "52087be7f8bd1e1567dd5ff05270963179fd3d894ed0762736fc697124534c30",
+        "reducer_model_call.json": "f1362b4986e98015cb39ae07cee2e6eff7346722e0b13e827ad87117eb928552",
+        "reducer_raw_response.txt": "8eb3266e2f0b6aef547495365fc721fbf3a05bce9fbb98d35ec179f07eb72b94",
+        "candidate_keep.json": "4dcaa0b646644f9fd6608642d24a345221794307f9180ed2688ef0887de79d59",
+        "validation.json": "498087072e90cbc8541f174bf87c27e92e707a5628773ca8c7029b1268db0386",
+        "replay-result-1.json": "6d428de08e0cea36cb28297d3276c7fa338ab7933f39bf7c5959b7b8e42cd72c",
+        "reducer_prompt.txt": "849af2873b54d9ac5abc899aaf3f72b72d77c34729d8ff67d23e975abec05dee"
+      },
+      "leak_scan_excluding_ime_dumpsys": {
+        "hits": [],
+        "clean": true
+      }
+    },
+    {
+      "run_id": "lt21_real_ds_5556_v4",
+      "run_dir": "D:\\KEA\\LLM-TR\\runs\\lt21_real_ds_5556_v4",
+      "create_phase_call": {
+        "call_id": "llmcall-86713afa1ecd",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "status": "ok",
+        "model": "deepseek-chat",
+        "response_model": "deepseek-flash",
+        "usage": {
+          "available": true,
+          "completion_tokens": 134,
+          "prompt_tokens": 10118,
+          "total_tokens": 10252
+        },
+        "latency_ms": 1429,
+        "temperature": 0.0,
+        "max_tokens": 4096,
+        "prompt_sha256": "849af2873b54d9ac5abc899aaf3f72b72d77c34729d8ff67d23e975abec05dee",
+        "raw_output_sha256": "e4203b5140be663779cbf07d6713d2ff59382bdf7bbbcb97de069b292dc44499",
+        "raw_output_bytes": 455,
+        "candidate_sha256": "b8c9b41ff64975c9ab2c20fd7311ec90d9bf4a164f5b751ed00f88ae4c7902a8",
+        "outcome": {
+          "error_codes": [],
+          "keep_count": 6,
+          "parse_ok": true,
+          "validation_status": "PASS",
+          "validation_valid": true
+        },
+        "redaction": {
+          "applied": false,
+          "count": 0
+        }
+      },
+      "final_manifest": {
+        "state": "VERDICT",
+        "status": "ok",
+        "mock": false,
+        "real_model_called": true,
+        "offline_only": false,
+        "device_started": true,
+        "replay_started": true,
+        "candidate_adapter": {
+          "kind": "real-model",
+          "mock": false,
+          "model": "deepseek-chat",
+          "name": "real-model-adapter",
+          "provider": "external-config"
+        },
+        "candidate_model": "deepseek-chat",
+        "candidate_mock": false,
+        "keep_event_ids": [
+          "wiki_rename_tutorial_r1_v1-line-000014",
+          "wiki_rename_tutorial_r1_v1-line-000015",
+          "wiki_rename_tutorial_r1_v1-line-000016",
+          "wiki_rename_tutorial_r1_v1-line-000017",
+          "wiki_rename_tutorial_r1_v1-line-000018",
+          "wiki_rename_tutorial_r1_v1-line-000019"
+        ],
+        "notes_in_manifest": [
+          "Offline graph build + real-model reducer + deterministic keep-list validation only.",
+          "A real model reducer call was recorded (real_model_called=true; see reducer_model_call.json; candidate mock=false).",
+          "Replay is not started by the offline pipeline; QUEUED / REPLAYING / VERDICT are only entered by accepted replay jobs."
+        ]
+      },
+      "reduction_validation": {
+        "valid": true,
+        "status": "PASS",
+        "checks": {
+          "parse": "PASS",
+          "context": "PASS",
+          "non_empty": "PASS",
+          "out_of_bounds": "PASS",
+          "duplicates": "PASS",
+          "order": "PASS",
+          "anchors": "PASS",
+          "action_guard": "PASS",
+          "pbt_boundary_guard": "PASS"
+        },
+        "errors": []
+      },
+      "replay": {
+        "replay_job_id": "replay-56065c455b50",
+        "execution_status": "COMPLETED",
+        "oracle_status": "TARGET_VIOLATION",
+        "target_reproduced": true,
+        "violation_details": [
+          {
+            "code": "TITLE_TRUNCATED_PREFIX",
+            "event_id": "wiki_rename_tutorial_r1_v1-line-000019",
+            "expected": ":xXL<2+-",
+            "observed": ":xXL",
+            "pbt_id": "pbt-02",
+            "step": 19
+          }
+        ],
+        "result_file": "D:\\KEA\\LLM-TR\\runs\\lt21_real_ds_5556_v4\\replay-result-1.json",
+        "result_sha256": "4d59c8b7da31f6e35d815ad4be9861698462d9aaa8dd9e0d20142a313e1d9671",
+        "candidate_trace_sha256_in_result": "93f177068690a86911018218991f0e985644ca3825fd93f1a12b0e7952ba4f00",
+        "candidate_jsonl_sha256": "93f177068690a86911018218991f0e985644ca3825fd93f1a12b0e7952ba4f00",
+        "candidate_jsonl_bytes": 1472,
+        "device_profile_hash": "4fdfdbd83dcfb8f78e6e8b2b75de8b96ee395f93e58178dac4257dc238b37eb0",
+        "replay_validation_checks": {
+          "schema": "PASS",
+          "identity": "PASS",
+          "execution_oracle_target": "PASS",
+          "evidence": "PASS",
+          "request_binding": "PASS",
+          "hashes": "PASS",
+          "counts": "PASS"
+        },
+        "oracle_result_file": "D:\\KEA\\LLM-TR\\runs\\lt21_real_ds_5556_v4__device\\oracle_result.json",
+        "oracle_result_sha256": "2576331da64f1aa1a34738e9c75c3b5a83d91e4f4d06dd1a9b322e780e5b2a11",
+        "cleanup": {
+          "clean": true,
+          "ime_restored": true,
+          "adb_serials": [],
+          "target_port_in_use": false,
+          "port_5554_in_use": false
+        }
+      },
+      "key_file_sha256": {
+        "manifest.json": "51179e816a96ca5f4fd4a087b43d5f3d3f50e3d4392d2e82eceacc6a1926456f",
+        "reducer_model_call.json": "be1dffaec175a5219939ce10e347544798e27e145b6e9c6e714f20285901bf07",
+        "reducer_raw_response.txt": "e4203b5140be663779cbf07d6713d2ff59382bdf7bbbcb97de069b292dc44499",
+        "candidate_keep.json": "b8c9b41ff64975c9ab2c20fd7311ec90d9bf4a164f5b751ed00f88ae4c7902a8",
+        "validation.json": "498087072e90cbc8541f174bf87c27e92e707a5628773ca8c7029b1268db0386",
+        "replay-result-1.json": "4d59c8b7da31f6e35d815ad4be9861698462d9aaa8dd9e0d20142a313e1d9671",
+        "reducer_prompt.txt": "849af2873b54d9ac5abc899aaf3f72b72d77c34729d8ff67d23e975abec05dee"
+      },
+      "leak_scan_excluding_ime_dumpsys": {
+        "hits": [],
+        "clean": true
+      }
+    }
+  ],
+  "device_isolation": {
+    "emulator_5554": "reserved for K2R; not started/stopped/touched by LT-21",
+    "target_emulator": "emulator-5556 only",
+    "post_run_state": "no adb devices attached; ports 5554 and 5556 not listening; no emulator processes"
+  },
+  "leak_scan": {
+    "scope": "runs/lt21_real_ds_5556_* and backend stdout/stderr logs; excludes benign Android IME dumpsys files",
+    "provider_entry_label_absent": true,
+    "api_key_absent": true,
+    "base_url_absent": true,
+    "authorization_header_absent": true,
+    "note": "model name deepseek-chat / response_model deepseek-flash are recorded by design (allowed); provider entry label never written"
+  },
+  "known_history_disclosures": [
+    "runs lt21_real_ds_5556_smoke_v1 and lt21_real_ds_5556_v2: manifest.root real_model_called was overwritten to false by replay backfill (bug fixed in LT-21B). reducer_model_call.json, manifest.mock=false and candidate.adapter.mock=false prove the real DS call; evidence files left immutable.",
+    "run lt21_real_ds_5556_v3: produced after LT-21B (real_model_called=true truthful); manifest.notes field still contains the legacy mock-seeded text because the notes rewrite fix (LT-21C) landed after v3; GET /api/runs/{id} now computes truthful dynamic notes via _result_notes.",
+    "run lt21_real_ds_5556_v4: produced after LT-21B and LT-21C; fully consistent manifest, API detail notes, replay result and Oracle verdict."
+  ]
+}

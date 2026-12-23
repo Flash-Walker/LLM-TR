@@ -1,0 +1,9 @@
+[project]
+name = "agentic-replayer"
+version = "0.1.0"
+description = "Offline-first, evidence-auditable GUI trace replayer skeleton"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.unittest]
+testpaths = ["tests"]

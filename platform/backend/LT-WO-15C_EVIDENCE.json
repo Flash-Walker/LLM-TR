@@ -1,0 +1,947 @@
+{
+ "adb_before": "List of devices attached",
+ "artifacts": {
+  ".runs_active.llm-tr-backend.lock": {
+   "bytes": 546,
+   "sha256": "62c438365ba6fcf4d549d7c4746e64921b00e8247e483a040e77f28e6dcf051d"
+  },
+  ".runs_isolated.llm-tr-backend.lock": {
+   "bytes": 550,
+   "sha256": "e34d976afcd6a0ef18dcdab21d70e3427e9c2540cb360f0a38996b94b04b46cc"
+  },
+  "isolated_8152.log": {
+   "bytes": 732,
+   "sha256": "c7192bef6853929f8ef7a57207136d11119513d1e2c50b58198475a6d2aec877"
+  },
+  "observer_8151.log": {
+   "bytes": 1508,
+   "sha256": "89167c4405e2d05a1d300fd2d010830d90d8f099d5041a28fedfa6e032797b98"
+  },
+  "restart_writer_8153.log": {
+   "bytes": 541,
+   "sha256": "4b42835ed0c5f9eab4cf31e8f31ad27152b3cadb73700052c8af29c1b789825c"
+  },
+  "runs_active/lt15c-ev-queued/candidate_keep.json": {
+   "bytes": 1199,
+   "sha256": "e613d66bee7b8dd71e5e441b5511491871c240826b6bbd41291a60f7ab31281c"
+  },
+  "runs_active/lt15c-ev-queued/graph.json": {
+   "bytes": 56192,
+   "sha256": "4121c5f2518b34fab71a60761ecea0231f89a0c8e901ae7fd01c9ed3e520db3d"
+  },
+  "runs_active/lt15c-ev-queued/graph_build_report.json": {
+   "bytes": 115550,
+   "sha256": "0818256b00b6c3730b3f21acab0db1e1c32e7e21850a6ad50e59b57b9bfed2ff"
+  },
+  "runs_active/lt15c-ev-queued/manifest.json": {
+   "bytes": 13534,
+   "sha256": "423bc0636aadb877c7ea4e32f9776d0f5a10c603a2499453593df9b406ccdc52"
+  },
+  "runs_active/lt15c-ev-queued/reducer_prompt.txt": {
+   "bytes": 22683,
+   "sha256": "fb9718c6026a5f669741ed7d144caf9d1f9db2fbe97a67d635d3f4155497b69c"
+  },
+  "runs_active/lt15c-ev-queued/reducer_raw_response.txt": {
+   "bytes": 423,
+   "sha256": "1797a0011b905c1e60d43fba4691607f337b9c0d87a93ef62f0c8f96422e5f80"
+  },
+  "runs_active/lt15c-ev-queued/request.json": {
+   "bytes": 1432,
+   "sha256": "7107e12eeed29bbe5760329ae9502e3f796ba0c1002b0fa5848a70351ced8f2b"
+  },
+  "runs_active/lt15c-ev-queued/validation.json": {
+   "bytes": 4704,
+   "sha256": "74a65a26296c0b13ea08aabb7302a5910f8f856de483dcdc8eb7ae626fd52f4b"
+  },
+  "runs_active/lt15c-ev-replaying/candidate_keep.json": {
+   "bytes": 1199,
+   "sha256": "e613d66bee7b8dd71e5e441b5511491871c240826b6bbd41291a60f7ab31281c"
+  },
+  "runs_active/lt15c-ev-replaying/graph.json": {
+   "bytes": 56192,
+   "sha256": "4121c5f2518b34fab71a60761ecea0231f89a0c8e901ae7fd01c9ed3e520db3d"
+  },
+  "runs_active/lt15c-ev-replaying/graph_build_report.json": {
+   "bytes": 115553,
+   "sha256": "2c35884f4f2b74342fde9e07f9658e004879a5203f90e9d6047fc808104b66db"
+  },
+  "runs_active/lt15c-ev-replaying/manifest.json": {
+   "bytes": 13808,
+   "sha256": "b9c0c75eeb5d4269331d4db05638a112cc64b95c02c0cb442e4ffcc864f95cc4"
+  },
+  "runs_active/lt15c-ev-replaying/reducer_prompt.txt": {
+   "bytes": 22683,
+   "sha256": "fb9718c6026a5f669741ed7d144caf9d1f9db2fbe97a67d635d3f4155497b69c"
+  },
+  "runs_active/lt15c-ev-replaying/reducer_raw_response.txt": {
+   "bytes": 423,
+   "sha256": "1797a0011b905c1e60d43fba4691607f337b9c0d87a93ef62f0c8f96422e5f80"
+  },
+  "runs_active/lt15c-ev-replaying/request.json": {
+   "bytes": 1435,
+   "sha256": "0685380089b2ff6bb695a02d36a22dc84c41e4f79de99e052052e2fb190a065f"
+  },
+  "runs_active/lt15c-ev-replaying/validation.json": {
+   "bytes": 4704,
+   "sha256": "74a65a26296c0b13ea08aabb7302a5910f8f856de483dcdc8eb7ae626fd52f4b"
+  },
+  "runs_isolated/lt15c-ev-isolated-b/candidate_keep.json": {
+   "bytes": 1199,
+   "sha256": "e613d66bee7b8dd71e5e441b5511491871c240826b6bbd41291a60f7ab31281c"
+  },
+  "runs_isolated/lt15c-ev-isolated-b/graph.json": {
+   "bytes": 56192,
+   "sha256": "4121c5f2518b34fab71a60761ecea0231f89a0c8e901ae7fd01c9ed3e520db3d"
+  },
+  "runs_isolated/lt15c-ev-isolated-b/graph_build_report.json": {
+   "bytes": 115556,
+   "sha256": "bd912d9f39b3d72ae4e48597e1bf4b316629f8708ae7bcef315dfa517d9d0c5d"
+  },
+  "runs_isolated/lt15c-ev-isolated-b/manifest.json": {
+   "bytes": 11004,
+   "sha256": "d3724e1ab0400161214c5bffaac218761b79b129a6be6b3415ce89a2817673e2"
+  },
+  "runs_isolated/lt15c-ev-isolated-b/reducer_prompt.txt": {
+   "bytes": 22683,
+   "sha256": "fb9718c6026a5f669741ed7d144caf9d1f9db2fbe97a67d635d3f4155497b69c"
+  },
+  "runs_isolated/lt15c-ev-isolated-b/reducer_raw_response.txt": {
+   "bytes": 423,
+   "sha256": "1797a0011b905c1e60d43fba4691607f337b9c0d87a93ef62f0c8f96422e5f80"
+  },
+  "runs_isolated/lt15c-ev-isolated-b/request.json": {
+   "bytes": 1412,
+   "sha256": "fa4dfd7d100dac5c5754c280ccbdee9722b9a8b7f489fa6d48af71d24d96c9dc"
+  },
+  "runs_isolated/lt15c-ev-isolated-b/validation.json": {
+   "bytes": 4704,
+   "sha256": "74a65a26296c0b13ea08aabb7302a5910f8f856de483dcdc8eb7ae626fd52f4b"
+  },
+  "second_writer.log": {
+   "bytes": 1250,
+   "sha256": "ac858c87bb1e93a5257629cc9adf7cbb9d677270a8b20293000040c6207696c1"
+  },
+  "writer1_8150.log": {
+   "bytes": 736,
+   "sha256": "7f2f1c7c958b4231365bd0bad65dd2d675c4bffbd6ad61e615d272b8021ee840"
+  }
+ },
+ "cleanup": {
+  "completed_at": "2026-12-18T11:17:10+08:00",
+  "signals": {
+   "adb_after": "List of devices attached",
+   "all_evidence_ports_free": true,
+   "emulator_qemu_processes": 0,
+   "lock_file_retained_after_clean_shutdown": true,
+   "ports_after": {
+    "8150": false,
+    "8151": false,
+    "8152": false,
+    "8153": false
+   },
+   "staging_under_runs_a": []
+  },
+  "stop_isolated": {
+   "killed": false,
+   "label": "isolated",
+   "pid": 71180,
+   "returncode": 1
+  },
+  "stop_observer": {
+   "killed": false,
+   "label": "observer",
+   "pid": 69444,
+   "returncode": 1
+  },
+  "stop_restart": {
+   "killed": false,
+   "label": "restart_writer",
+   "pid": 74192,
+   "returncode": 1
+  },
+  "stop_writer1": {
+   "killed": true,
+   "label": "writer1",
+   "pid": 70564,
+   "returncode": 1
+  }
+ },
+ "commands": [
+  {
+   "argv": [
+    "C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python39\\python.exe",
+    "-B",
+    "D:\\KEA\\LLM-TR\\platform\\backend\\api.py",
+    "--port",
+    "8150",
+    "--runs-root",
+    "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active"
+   ],
+   "label": "writer1",
+   "port": 8150,
+   "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active"
+  },
+  {
+   "argv": [
+    "C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python39\\python.exe",
+    "-B",
+    "D:\\KEA\\LLM-TR\\platform\\backend\\api.py",
+    "--port",
+    "8151",
+    "--runs-root",
+    "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active"
+   ],
+   "label": "second_writer",
+   "port": 8151,
+   "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active"
+  },
+  {
+   "argv": [
+    "C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python39\\python.exe",
+    "-B",
+    "D:\\KEA\\LLM-TR\\platform\\backend\\api.py",
+    "--port",
+    "8151",
+    "--runs-root",
+    "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+    "--read-only"
+   ],
+   "label": "observer",
+   "port": 8151,
+   "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active"
+  },
+  {
+   "argv": [
+    "C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python39\\python.exe",
+    "-B",
+    "D:\\KEA\\LLM-TR\\platform\\backend\\api.py",
+    "--port",
+    "8152",
+    "--runs-root",
+    "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_isolated"
+   ],
+   "label": "isolated",
+   "port": 8152,
+   "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_isolated"
+  },
+  {
+   "argv": [
+    "C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python39\\python.exe",
+    "-B",
+    "D:\\KEA\\LLM-TR\\platform\\backend\\api.py",
+    "--port",
+    "8153",
+    "--runs-root",
+    "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active"
+   ],
+   "label": "restart_writer",
+   "port": 8153,
+   "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active"
+  }
+ ],
+ "completed_at": "2026-12-18T11:17:10+08:00",
+ "evidence_dir": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence",
+ "isolated": {
+  "a_run_ids": [
+   "lt15c-ev-replaying",
+   "lt15c-ev-queued"
+  ],
+  "a_tree_unchanged": true,
+  "b_run_ids": [
+   "lt15c-ev-isolated-b"
+  ],
+  "create_b_status": 201,
+  "health": {
+   "auto_recover_replay": true,
+   "launch_options": {
+    "allow_oracle_verdict": false,
+    "allow_real_device": false,
+    "replay_adapter": "none"
+   },
+   "read_only": false,
+   "replay_adapter_configured": false,
+   "replay_staging_cleanup": {
+    "at": "2026-12-18T03:17:02.420Z",
+    "cleaned": [],
+    "cleaned_count": 0,
+    "error_count": 0,
+    "errors": [],
+    "pattern": ".replay_staging_<run_id>_<12 lowercase hex>.tmp",
+    "refused": [],
+    "refused_count": 0,
+    "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_isolated",
+    "scanned_matching": 0,
+    "schema": "llm-tr-replay-staging-cleanup-1"
+   },
+   "replay_supported": true,
+   "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_isolated",
+   "runs_root_lock": {
+    "acquired_at": "2026-12-18T03:17:02.418Z",
+    "held": true,
+    "holder": {
+     "acquired_at": "2026-12-18T03:17:02.418Z",
+     "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+     "lock_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\.runs_isolated.llm-tr-backend.lock",
+     "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+     "pid": 71180,
+     "purpose": "writable",
+     "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_isolated",
+     "schema": "llm-tr-runs-root-lock-1",
+     "service": "llm-tr-backend",
+     "version": "0.4.0"
+    },
+    "lock_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\.runs_isolated.llm-tr-backend.lock",
+    "mechanism": "msvcrt.locking(LK_NBLCK,1)",
+    "mode": "exclusive-writer",
+    "pid": 71180,
+    "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_isolated",
+    "schema": "llm-tr-runs-root-lock-info-1",
+    "stale_lock_policy": "OS lock auto-released on process exit/crash; leftover lock file/PID metadata never blocks a restart"
+   },
+   "status": "ok",
+   "time": "2026-12-18T03:17:03.052Z"
+  },
+  "initial_run_ids": [],
+  "lock_paths_differ": true
+ },
+ "observer": {
+  "get_active_run": {
+   "state": "REPLAYING",
+   "status": 200,
+   "status_field": "replay_running"
+  },
+  "get_artifact": {
+   "status": 200
+  },
+  "get_result": {
+   "status": 200
+  },
+  "get_runs": {
+   "run_ids": [
+    "lt15c-ev-replaying",
+    "lt15c-ev-queued"
+   ],
+   "states": [
+    "REPLAYING",
+    "QUEUED"
+   ],
+   "status": 200
+  },
+  "head_health": {
+   "status": 200
+  },
+  "health": {
+   "auto_recover_replay": false,
+   "launch_options": {
+    "allow_oracle_verdict": false,
+    "allow_real_device": false,
+    "replay_adapter": "none"
+   },
+   "read_only": true,
+   "replay_adapter_configured": false,
+   "replay_staging_cleanup": {
+    "at": "2026-12-18T03:16:58.941Z",
+    "cleaned": [],
+    "cleaned_count": 0,
+    "error_count": 0,
+    "errors": [],
+    "pattern": ".replay_staging_<run_id>_<12 lowercase hex>.tmp",
+    "refused": [],
+    "refused_count": 0,
+    "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+    "scanned_matching": 0,
+    "schema": "llm-tr-replay-staging-cleanup-1",
+    "skipped": true,
+    "skipped_reason": "read_only"
+   },
+   "replay_supported": false,
+   "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+   "runs_root_lock": {
+    "held": false,
+    "lock_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\.runs_active.llm-tr-backend.lock",
+    "mechanism": "none (read-only observers do not acquire the writer lock)",
+    "mode": "read-only-observer",
+    "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+    "schema": "llm-tr-runs-root-lock-info-1",
+    "stale_lock_policy": "not applicable: read-only observer never creates or owns the lock file"
+   },
+   "status": "ok",
+   "time": "2026-12-18T03:16:59.566Z"
+  },
+  "side_effects": {
+   "lock_holder_unchanged": true,
+   "locked_run_still_replaying": true,
+   "queued_manifest_unchanged": true,
+   "replaying_manifest_unchanged": true,
+   "runs_tree_unchanged": true,
+   "should_not_exist_run_absent": true,
+   "staging_q_exists": true,
+   "staging_r_exists": true
+  },
+  "writes": {
+   "DELETE /api/runs/lt15c-ev-replaying": {
+    "allow": "GET, HEAD",
+    "code": "READ_ONLY",
+    "status": 403
+   },
+   "OPTIONS /api/runs": {
+    "allow": "GET, HEAD",
+    "code": "READ_ONLY",
+    "status": 403
+   },
+   "PATCH /api/runs/lt15c-ev-replaying": {
+    "allow": "GET, HEAD",
+    "code": "READ_ONLY",
+    "status": 403
+   },
+   "POST /api/packages": {
+    "allow": "GET, HEAD",
+    "code": "READ_ONLY",
+    "status": 403
+   },
+   "POST /api/runs": {
+    "allow": "GET, HEAD",
+    "code": "READ_ONLY",
+    "status": 403
+   },
+   "POST /api/runs/lt15c-ev-replaying/replay": {
+    "allow": "GET, HEAD",
+    "code": "READ_ONLY",
+    "status": 403
+   },
+   "PUT /api/runs/lt15c-ev-replaying": {
+    "allow": "GET, HEAD",
+    "code": "READ_ONLY",
+    "status": 403
+   }
+  }
+ },
+ "ports": {},
+ "ports_before": {
+  "8150": false,
+  "8151": false,
+  "8152": false,
+  "8153": false
+ },
+ "restart": {
+  "health": {
+   "auto_recover_replay": true,
+   "launch_options": {
+    "allow_oracle_verdict": false,
+    "allow_real_device": false,
+    "replay_adapter": "none"
+   },
+   "read_only": false,
+   "replay_adapter_configured": false,
+   "replay_staging_cleanup": {
+    "at": "2026-12-18T03:17:06.181Z",
+    "cleaned": [
+     ".replay_staging_lt15c-ev-queued_aaaaaaaaaaaa.tmp",
+     ".replay_staging_lt15c-ev-replaying_bbbbbbbbbbbb.tmp"
+    ],
+    "cleaned_count": 2,
+    "error_count": 0,
+    "errors": [],
+    "pattern": ".replay_staging_<run_id>_<12 lowercase hex>.tmp",
+    "refused": [],
+    "refused_count": 0,
+    "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+    "scanned_matching": 2,
+    "schema": "llm-tr-replay-staging-cleanup-1"
+   },
+   "replay_supported": true,
+   "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+   "runs_root_lock": {
+    "acquired_at": "2026-12-18T03:17:06.179Z",
+    "held": true,
+    "holder": {
+     "acquired_at": "2026-12-18T03:17:06.179Z",
+     "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+     "lock_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\.runs_active.llm-tr-backend.lock",
+     "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+     "pid": 74192,
+     "purpose": "writable",
+     "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+     "schema": "llm-tr-runs-root-lock-1",
+     "service": "llm-tr-backend",
+     "version": "0.4.0"
+    },
+    "lock_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\.runs_active.llm-tr-backend.lock",
+    "mechanism": "msvcrt.locking(LK_NBLCK,1)",
+    "mode": "exclusive-writer",
+    "pid": 74192,
+    "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+    "schema": "llm-tr-runs-root-lock-info-1",
+    "stale_lock_policy": "OS lock auto-released on process exit/crash; leftover lock file/PID metadata never blocks a restart"
+   },
+   "status": "ok",
+   "time": "2026-12-18T03:17:06.829Z"
+  },
+  "lock_holder_pid_after_restart": 74192,
+  "recovered": {
+   "lt15c-ev-queued": {
+    "execution_status": null,
+    "is_replay_result": false,
+    "manifest_sha256": "423bc0636aadb877c7ea4e32f9776d0f5a10c603a2499453593df9b406ccdc52",
+    "oracle_status": "NOT_EVALUABLE",
+    "recovered_from": "QUEUED",
+    "replay_interrupted_error": true,
+    "replay_result_file_exists": false,
+    "replay_status": "INTERRUPTED",
+    "state": "VERDICT",
+    "status": "replay_interrupted",
+    "target_reproduced": null
+   },
+   "lt15c-ev-replaying": {
+    "execution_status": "INFRA_ERROR",
+    "is_replay_result": false,
+    "manifest_sha256": "b9c0c75eeb5d4269331d4db05638a112cc64b95c02c0cb442e4ffcc864f95cc4",
+    "oracle_status": "NOT_EVALUABLE",
+    "recovered_from": "REPLAYING",
+    "replay_interrupted_error": true,
+    "replay_result_file_exists": false,
+    "replay_status": "INTERRUPTED",
+    "state": "VERDICT",
+    "status": "replay_interrupted",
+    "target_reproduced": null
+   }
+  },
+  "restart_pid": 74192,
+  "staging_cleanup_result": {
+   "at": "2026-12-18T03:17:06.181Z",
+   "cleaned": [
+    ".replay_staging_lt15c-ev-queued_aaaaaaaaaaaa.tmp",
+    ".replay_staging_lt15c-ev-replaying_bbbbbbbbbbbb.tmp"
+   ],
+   "cleaned_count": 2,
+   "error_count": 0,
+   "errors": [],
+   "pattern": ".replay_staging_<run_id>_<12 lowercase hex>.tmp",
+   "refused": [],
+   "refused_count": 0,
+   "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+   "scanned_matching": 2,
+   "schema": "llm-tr-replay-staging-cleanup-1"
+  },
+  "staging_q_exists_after_restart": false,
+  "staging_r_exists_after_restart": false,
+  "stale_pid_did_not_block": true
+ },
+ "schema": "llm-tr-lt15c-evidence-1",
+ "started_at": "2026-12-18T11:16:48+08:00",
+ "steps": [
+  {
+   "at": "2026-12-18T11:16:52+08:00",
+   "repo_lock_existed_before": false,
+   "repo_lock_exists_after": false,
+   "repo_runs_dir_count": 22,
+   "repo_runs_dirs_same": true,
+   "returncode": 0,
+   "stderr": "",
+   "stdout": "_LazyDefaultApp",
+   "step": "import_api_no_default_lock"
+  },
+  {
+   "at": "2026-12-18T11:16:54+08:00",
+   "health": {
+    "auto_recover_replay": true,
+    "launch_options": {
+     "allow_oracle_verdict": false,
+     "allow_real_device": false,
+     "replay_adapter": "none"
+    },
+    "read_only": false,
+    "replay_adapter_configured": false,
+    "replay_staging_cleanup": {
+     "at": "2026-12-18T03:16:53.873Z",
+     "cleaned": [],
+     "cleaned_count": 0,
+     "error_count": 0,
+     "errors": [],
+     "pattern": ".replay_staging_<run_id>_<12 lowercase hex>.tmp",
+     "refused": [],
+     "refused_count": 0,
+     "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+     "scanned_matching": 0,
+     "schema": "llm-tr-replay-staging-cleanup-1"
+    },
+    "replay_supported": true,
+    "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+    "runs_root_lock": {
+     "acquired_at": "2026-12-18T03:16:53.871Z",
+     "held": true,
+     "holder": {
+      "acquired_at": "2026-12-18T03:16:53.871Z",
+      "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+      "lock_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\.runs_active.llm-tr-backend.lock",
+      "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+      "pid": 70564,
+      "purpose": "writable",
+      "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+      "schema": "llm-tr-runs-root-lock-1",
+      "service": "llm-tr-backend",
+      "version": "0.4.0"
+     },
+     "lock_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\.runs_active.llm-tr-backend.lock",
+     "mechanism": "msvcrt.locking(LK_NBLCK,1)",
+     "mode": "exclusive-writer",
+     "pid": 70564,
+     "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+     "schema": "llm-tr-runs-root-lock-info-1",
+     "stale_lock_policy": "OS lock auto-released on process exit/crash; leftover lock file/PID metadata never blocks a restart"
+    },
+    "status": "ok",
+    "time": "2026-12-18T03:16:54.447Z"
+   },
+   "pid": 70564,
+   "step": "writer1_started"
+  },
+  {
+   "at": "2026-12-18T11:16:55+08:00",
+   "lock_holder_pid": 70564,
+   "lock_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\.runs_active.llm-tr-backend.lock",
+   "runs": [
+    "lt15c-ev-queued",
+    "lt15c-ev-replaying"
+   ],
+   "runs_tree_digest": "c2edc7f0f9b27a3c6f8720f623ee8f9b85bf8dd48396be643ba0f15bcb096fdd",
+   "staging": [
+    ".replay_staging_lt15c-ev-queued_aaaaaaaaaaaa.tmp",
+    ".replay_staging_lt15c-ev-replaying_bbbbbbbbbbbb.tmp"
+   ],
+   "states": [
+    "QUEUED",
+    "REPLAYING"
+   ],
+   "step": "active_runs_and_staging_seeded"
+  },
+  {
+   "at": "2026-12-18T11:16:57+08:00",
+   "parsed": {
+    "code": "RUNS_ROOT_LOCKED",
+    "details": {
+     "hint": "another writable backend already owns this runs_root; use --read-only for an observer, or --runs-root to point at an isolated copy; never start two writers on the same runs_root",
+     "holder": {
+      "acquired_at": "2026-12-18T03:16:53.871Z",
+      "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+      "lock_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\.runs_active.llm-tr-backend.lock",
+      "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+      "pid": 70564,
+      "purpose": "writable",
+      "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+      "schema": "llm-tr-runs-root-lock-1",
+      "service": "llm-tr-backend",
+      "version": "0.4.0"
+     },
+     "lock_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\.runs_active.llm-tr-backend.lock",
+     "mode": "writable",
+     "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active"
+    },
+    "message": "runs_root C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active is locked by another live writable backend (holder pid=70564); refusing to start (fail-closed: no staging cleanup, no replay recovery, no run files modified)",
+    "status": "error"
+   },
+   "port_second_listening": false,
+   "queued_manifest_unchanged": true,
+   "replay_interrupted_present": false,
+   "replaying_manifest_unchanged": true,
+   "returncode": 3,
+   "runs_tree_unchanged": true,
+   "staging_q_exists": true,
+   "staging_r_exists": true,
+   "stderr": "\"message\": \"runs_root C:\\\\Users\\\\Lenovo\\\\AppData\\\\Local\\\\Temp\\\\lt15c\\\\evidence\\\\runs_active is locked by another live writable backend (holder pid=70564); refusing to start (fail-closed: no staging cleanup, no replay recovery, no run files modified)\", \"details\": {\"runs_root\": \"C:\\\\Users\\\\Lenovo\\\\AppData\\\\Local\\\\Temp\\\\lt15c\\\\evidence\\\\runs_active\", \"lock_path\": \"C:\\\\Users\\\\Lenovo\\\\AppData\\\\Local\\\\Temp\\\\lt15c\\\\evidence\\\\.runs_active.llm-tr-backend.lock\", \"holder\": {\"acquired_at\": \"2026-12-18T03:16:53.871Z\", \"lock_mechanism\": \"msvcrt.locking(LK_NBLCK,1)\", \"lock_path\": \"C:\\\\Users\\\\Lenovo\\\\AppData\\\\Local\\\\Temp\\\\lt15c\\\\evidence\\\\.runs_active.llm-tr-backend.lock\", \"note\": \"OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart\", \"pid\": 70564, \"purpose\": \"writable\", \"runs_root\": \"C:\\\\Users\\\\Lenovo\\\\AppData\\\\Local\\\\Temp\\\\lt15c\\\\evidence\\\\runs_active\", \"schema\": \"llm-tr-runs-root-lock-1\", \"service\": \"llm-tr-backend\", \"version\": \"0.4.0\"}, \"mode\": \"writable\", \"hint\": \"another writable backend already owns this runs_root; use --read-only for an observer, or --runs-root to point at an isolated copy; never start two writers on the same runs_root\"}}",
+   "step": "second_writer_rejected"
+  },
+  {
+   "at": "2026-12-18T11:16:59+08:00",
+   "health": {
+    "auto_recover_replay": false,
+    "launch_options": {
+     "allow_oracle_verdict": false,
+     "allow_real_device": false,
+     "replay_adapter": "none"
+    },
+    "read_only": true,
+    "replay_adapter_configured": false,
+    "replay_staging_cleanup": {
+     "at": "2026-12-18T03:16:58.941Z",
+     "cleaned": [],
+     "cleaned_count": 0,
+     "error_count": 0,
+     "errors": [],
+     "pattern": ".replay_staging_<run_id>_<12 lowercase hex>.tmp",
+     "refused": [],
+     "refused_count": 0,
+     "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+     "scanned_matching": 0,
+     "schema": "llm-tr-replay-staging-cleanup-1",
+     "skipped": true,
+     "skipped_reason": "read_only"
+    },
+    "replay_supported": false,
+    "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+    "runs_root_lock": {
+     "held": false,
+     "lock_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\.runs_active.llm-tr-backend.lock",
+     "mechanism": "none (read-only observers do not acquire the writer lock)",
+     "mode": "read-only-observer",
+     "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+     "schema": "llm-tr-runs-root-lock-info-1",
+     "stale_lock_policy": "not applicable: read-only observer never creates or owns the lock file"
+    },
+    "status": "ok",
+    "time": "2026-12-18T03:16:59.566Z"
+   },
+   "manifest_unchanged": true,
+   "pid": 69444,
+   "staging_r_exists": true,
+   "step": "observer_started"
+  },
+  {
+   "at": "2026-12-18T11:17:00+08:00",
+   "get_active_run": {
+    "state": "REPLAYING",
+    "status": 200,
+    "status_field": "replay_running"
+   },
+   "observer_lock": {
+    "held": false,
+    "lock_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\.runs_active.llm-tr-backend.lock",
+    "mechanism": "none (read-only observers do not acquire the writer lock)",
+    "mode": "read-only-observer",
+    "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+    "schema": "llm-tr-runs-root-lock-info-1",
+    "stale_lock_policy": "not applicable: read-only observer never creates or owns the lock file"
+   },
+   "side_effects": {
+    "lock_holder_unchanged": true,
+    "locked_run_still_replaying": true,
+    "queued_manifest_unchanged": true,
+    "replaying_manifest_unchanged": true,
+    "runs_tree_unchanged": true,
+    "should_not_exist_run_absent": true,
+    "staging_q_exists": true,
+    "staging_r_exists": true
+   },
+   "step": "observer_verified",
+   "writes": {
+    "DELETE /api/runs/lt15c-ev-replaying": {
+     "allow": "GET, HEAD",
+     "code": "READ_ONLY",
+     "status": 403
+    },
+    "OPTIONS /api/runs": {
+     "allow": "GET, HEAD",
+     "code": "READ_ONLY",
+     "status": 403
+    },
+    "PATCH /api/runs/lt15c-ev-replaying": {
+     "allow": "GET, HEAD",
+     "code": "READ_ONLY",
+     "status": 403
+    },
+    "POST /api/packages": {
+     "allow": "GET, HEAD",
+     "code": "READ_ONLY",
+     "status": 403
+    },
+    "POST /api/runs": {
+     "allow": "GET, HEAD",
+     "code": "READ_ONLY",
+     "status": 403
+    },
+    "POST /api/runs/lt15c-ev-replaying/replay": {
+     "allow": "GET, HEAD",
+     "code": "READ_ONLY",
+     "status": 403
+    },
+    "PUT /api/runs/lt15c-ev-replaying": {
+     "allow": "GET, HEAD",
+     "code": "READ_ONLY",
+     "status": 403
+    }
+   }
+  },
+  {
+   "at": "2026-12-18T11:17:00+08:00",
+   "killed": false,
+   "label": "observer",
+   "pid": 69444,
+   "port_listening": false,
+   "returncode": 1,
+   "step": "observer_stopped"
+  },
+  {
+   "a_run_ids": [
+    "lt15c-ev-replaying",
+    "lt15c-ev-queued"
+   ],
+   "a_tree_unchanged": true,
+   "at": "2026-12-18T11:17:04+08:00",
+   "b_run_ids": [
+    "lt15c-ev-isolated-b"
+   ],
+   "create_b_status": 201,
+   "health": {
+    "auto_recover_replay": true,
+    "launch_options": {
+     "allow_oracle_verdict": false,
+     "allow_real_device": false,
+     "replay_adapter": "none"
+    },
+    "read_only": false,
+    "replay_adapter_configured": false,
+    "replay_staging_cleanup": {
+     "at": "2026-12-18T03:17:02.420Z",
+     "cleaned": [],
+     "cleaned_count": 0,
+     "error_count": 0,
+     "errors": [],
+     "pattern": ".replay_staging_<run_id>_<12 lowercase hex>.tmp",
+     "refused": [],
+     "refused_count": 0,
+     "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_isolated",
+     "scanned_matching": 0,
+     "schema": "llm-tr-replay-staging-cleanup-1"
+    },
+    "replay_supported": true,
+    "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_isolated",
+    "runs_root_lock": {
+     "acquired_at": "2026-12-18T03:17:02.418Z",
+     "held": true,
+     "holder": {
+      "acquired_at": "2026-12-18T03:17:02.418Z",
+      "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+      "lock_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\.runs_isolated.llm-tr-backend.lock",
+      "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+      "pid": 71180,
+      "purpose": "writable",
+      "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_isolated",
+      "schema": "llm-tr-runs-root-lock-1",
+      "service": "llm-tr-backend",
+      "version": "0.4.0"
+     },
+     "lock_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\.runs_isolated.llm-tr-backend.lock",
+     "mechanism": "msvcrt.locking(LK_NBLCK,1)",
+     "mode": "exclusive-writer",
+     "pid": 71180,
+     "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_isolated",
+     "schema": "llm-tr-runs-root-lock-info-1",
+     "stale_lock_policy": "OS lock auto-released on process exit/crash; leftover lock file/PID metadata never blocks a restart"
+    },
+    "status": "ok",
+    "time": "2026-12-18T03:17:03.052Z"
+   },
+   "initial_run_ids": [],
+   "lock_paths_differ": true,
+   "step": "isolated_root_verified"
+  },
+  {
+   "at": "2026-12-18T11:17:04+08:00",
+   "killed": false,
+   "label": "isolated",
+   "pid": 71180,
+   "port_listening": false,
+   "returncode": 1,
+   "step": "isolated_stopped"
+  },
+  {
+   "at": "2026-12-18T11:17:04+08:00",
+   "killed": true,
+   "label": "writer1",
+   "lock_file_still_exists": true,
+   "pid": 70564,
+   "port_listening": false,
+   "returncode": 1,
+   "step": "writer1_killed"
+  },
+  {
+   "at": "2026-12-18T11:17:04+08:00",
+   "lock_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\.runs_active.llm-tr-backend.lock",
+   "stale_pid": 999999,
+   "step": "stale_lock_written"
+  },
+  {
+   "at": "2026-12-18T11:17:07+08:00",
+   "lock_holder_pid_after_restart": 74192,
+   "recovered": {
+    "lt15c-ev-queued": {
+     "execution_status": null,
+     "is_replay_result": false,
+     "manifest_sha256": "423bc0636aadb877c7ea4e32f9776d0f5a10c603a2499453593df9b406ccdc52",
+     "oracle_status": "NOT_EVALUABLE",
+     "recovered_from": "QUEUED",
+     "replay_interrupted_error": true,
+     "replay_result_file_exists": false,
+     "replay_status": "INTERRUPTED",
+     "state": "VERDICT",
+     "status": "replay_interrupted",
+     "target_reproduced": null
+    },
+    "lt15c-ev-replaying": {
+     "execution_status": "INFRA_ERROR",
+     "is_replay_result": false,
+     "manifest_sha256": "b9c0c75eeb5d4269331d4db05638a112cc64b95c02c0cb442e4ffcc864f95cc4",
+     "oracle_status": "NOT_EVALUABLE",
+     "recovered_from": "REPLAYING",
+     "replay_interrupted_error": true,
+     "replay_result_file_exists": false,
+     "replay_status": "INTERRUPTED",
+     "state": "VERDICT",
+     "status": "replay_interrupted",
+     "target_reproduced": null
+    }
+   },
+   "restart_pid": 74192,
+   "staging_cleanup_result": {
+    "at": "2026-12-18T03:17:06.181Z",
+    "cleaned": [
+     ".replay_staging_lt15c-ev-queued_aaaaaaaaaaaa.tmp",
+     ".replay_staging_lt15c-ev-replaying_bbbbbbbbbbbb.tmp"
+    ],
+    "cleaned_count": 2,
+    "error_count": 0,
+    "errors": [],
+    "pattern": ".replay_staging_<run_id>_<12 lowercase hex>.tmp",
+    "refused": [],
+    "refused_count": 0,
+    "runs_root": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active",
+    "scanned_matching": 2,
+    "schema": "llm-tr-replay-staging-cleanup-1"
+   },
+   "staging_q_exists_after_restart": false,
+   "staging_r_exists_after_restart": false,
+   "stale_pid_did_not_block": true,
+   "step": "restart_recovery_verified"
+  },
+  {
+   "adb_after": "List of devices attached",
+   "all_evidence_ports_free": true,
+   "at": "2026-12-18T11:17:10+08:00",
+   "emulator_qemu_processes": 0,
+   "lock_file_retained_after_clean_shutdown": true,
+   "ports_after": {
+    "8150": false,
+    "8151": false,
+    "8152": false,
+    "8153": false
+   },
+   "staging_under_runs_a": [],
+   "step": "cleanup_verified",
+   "stop_restart": {
+    "killed": false,
+    "label": "restart_writer",
+    "pid": 74192,
+    "returncode": 1
+   }
+  }
+ ],
+ "raw_logs": {
+  "isolated_8152.log": "LLM-TR local backend starting on http://127.0.0.1:8152 (loopback only; read_only=False; runs_root=C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_isolated; replay_adapter=none; allow_real_device=False; allow_oracle_verdict=False; mock/stub never accept Oracle verdicts)\nINFO:     Started server process [71180]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://127.0.0.1:8152 (Press CTRL+C to quit)\nINFO:     127.0.0.1:63647 - \"GET /api/health HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:63648 - \"GET /api/runs HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:63649 - \"POST /api/runs HTTP/1.1\" 201 Created\nINFO:     127.0.0.1:63650 - \"GET /api/runs HTTP/1.1\" 200 OK\n",
+  "observer_8151.log": "LLM-TR local backend starting on http://127.0.0.1:8151 (loopback only; read_only=True; runs_root=C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active; replay_adapter=none; allow_real_device=False; allow_oracle_verdict=False; mock/stub never accept Oracle verdicts)\nINFO:     Started server process [69444]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://127.0.0.1:8151 (Press CTRL+C to quit)\nINFO:     127.0.0.1:63622 - \"GET /api/health HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:63628 - \"HEAD /api/health HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:63630 - \"GET /api/runs HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:63631 - \"GET /api/runs/lt15c-ev-replaying HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:63632 - \"GET /api/runs/lt15c-ev-replaying/result HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:63633 - \"GET /api/runs/lt15c-ev-replaying/artifacts/graph.json HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:63634 - \"POST /api/runs HTTP/1.1\" 403 Forbidden\nINFO:     127.0.0.1:63635 - \"POST /api/runs/lt15c-ev-replaying/replay HTTP/1.1\" 403 Forbidden\nINFO:     127.0.0.1:63636 - \"POST /api/packages HTTP/1.1\" 403 Forbidden\nINFO:     127.0.0.1:63637 - \"PUT /api/runs/lt15c-ev-replaying HTTP/1.1\" 403 Forbidden\nINFO:     127.0.0.1:63638 - \"PATCH /api/runs/lt15c-ev-replaying HTTP/1.1\" 403 Forbidden\nINFO:     127.0.0.1:63639 - \"DELETE /api/runs/lt15c-ev-replaying HTTP/1.1\" 403 Forbidden\nINFO:     127.0.0.1:63640 - \"OPTIONS /api/runs HTTP/1.1\" 403 Forbidden\n",
+  "restart_writer_8153.log": "LLM-TR local backend starting on http://127.0.0.1:8153 (loopback only; read_only=False; runs_root=C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active; replay_adapter=none; allow_real_device=False; allow_oracle_verdict=False; mock/stub never accept Oracle verdicts)\nINFO:     Started server process [74192]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://127.0.0.1:8153 (Press CTRL+C to quit)\nINFO:     127.0.0.1:63665 - \"GET /api/health HTTP/1.1\" 200 OK\n",
+  "second_writer.log": "{\"status\": \"error\", \"code\": \"RUNS_ROOT_LOCKED\", \"message\": \"runs_root C:\\\\Users\\\\Lenovo\\\\AppData\\\\Local\\\\Temp\\\\lt15c\\\\evidence\\\\runs_active is locked by another live writable backend (holder pid=70564); refusing to start (fail-closed: no staging cleanup, no replay recovery, no run files modified)\", \"details\": {\"runs_root\": \"C:\\\\Users\\\\Lenovo\\\\AppData\\\\Local\\\\Temp\\\\lt15c\\\\evidence\\\\runs_active\", \"lock_path\": \"C:\\\\Users\\\\Lenovo\\\\AppData\\\\Local\\\\Temp\\\\lt15c\\\\evidence\\\\.runs_active.llm-tr-backend.lock\", \"holder\": {\"acquired_at\": \"2026-12-18T03:16:53.871Z\", \"lock_mechanism\": \"msvcrt.locking(LK_NBLCK,1)\", \"lock_path\": \"C:\\\\Users\\\\Lenovo\\\\AppData\\\\Local\\\\Temp\\\\lt15c\\\\evidence\\\\.runs_active.llm-tr-backend.lock\", \"note\": \"OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart\", \"pid\": 70564, \"purpose\": \"writable\", \"runs_root\": \"C:\\\\Users\\\\Lenovo\\\\AppData\\\\Local\\\\Temp\\\\lt15c\\\\evidence\\\\runs_active\", \"schema\": \"llm-tr-runs-root-lock-1\", \"service\": \"llm-tr-backend\", \"version\": \"0.4.0\"}, \"mode\": \"writable\", \"hint\": \"another writable backend already owns this runs_root; use --read-only for an observer, or --runs-root to point at an isolated copy; never start two writers on the same runs_root\"}}\n",
+  "writer1_8150.log": "LLM-TR local backend starting on http://127.0.0.1:8150 (loopback only; read_only=False; runs_root=C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lt15c\\evidence\\runs_active; replay_adapter=none; allow_real_device=False; allow_oracle_verdict=False; mock/stub never accept Oracle verdicts)\nINFO:     Started server process [70564]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://127.0.0.1:8150 (Press CTRL+C to quit)\nINFO:     127.0.0.1:63609 - \"GET /api/health HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:63610 - \"POST /api/runs HTTP/1.1\" 201 Created\nINFO:     127.0.0.1:63612 - \"POST /api/runs HTTP/1.1\" 201 Created\nINFO:     127.0.0.1:63651 - \"GET /api/runs HTTP/1.1\" 200 OK\n"
+ },
+ "durable_copy_generated_at": "2026-12-18T11:17:21+08:00",
+ "note": "LT-WO-15C real-process evidence. All services used --runs-root under a temp evidence directory; no AVD/device/Replayer/real LLM/replay adapter was launched; repository runs/ was never used as an active runs_root. The lock file is a hidden sibling of runs_root and is retained after exit; the OS lock is authoritative."
+}

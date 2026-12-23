@@ -1,0 +1,21 @@
+LLM-TR D10 最终测试记录 v1
+生成时间: 2026-12-18T16:48:44+08:00
+项目目录: D:\KEA\LLM-TR
+测试范围: 后端/图/Reducer/API/回放任务/本地回放适配器/真机回放/lock/LLM 离线适配器 共 10 个测试模块
+Python: 3.9.13 (C:\Users\Lenovo\AppData\Local\Programs\Python\Python39\python.exe)
+工作目录: D:\KEA\LLM-TR
+执行命令:
+  python.exe -B -m unittest tests.test_p0 tests.test_kea2_adapter tests.test_platform_graph tests.test_platform_reducer tests.test_platform_api tests.test_platform_replay_jobs tests.test_platform_local_replay_adapter tests.test_platform_lt11c tests.test_platform_lt15c_lock_readonly tests.test_platform_lt16a_llm_adapter
+退出码: 0
+wall 耗时: 116.059 s
+unittest 报告: Ran 201 tests in 112.862s / OK
+
+说明:
+- 本次收尾仅执行上述本地自动化测试；未启动 AVD、未启动 Replayer、未调用真实模型。
+- 原始输出如下（保留原样）。Web/Node 既有回归记录见 web/docs/verify/lt17c_test_results.json（web_py39 43 OK、web_conda 43 OK、node_replay 9 pass / 0 fail；LT-17C 未改代码，本次未重复运行）。
+
+--- 原始输出 ---.........................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 201 tests in 112.862s
+
+OK

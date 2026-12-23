@@ -1,0 +1,76 @@
+{
+  "schema": "llm-tr-oracle-input-1",
+  "contract_id": "wiki_rename102_v2",
+  "contract_version": "lt12-1",
+  "trace_id": "wiki_rename102_v2",
+  "target_property": "__main__.Wikipedia_RenameListTest.test_rename_list",
+  "target_bug": "A renamed reading-list title containing '<' is displayed as a truncated prefix on the Saved page.",
+  "app_package": "org.wikipedia.alpha",
+  "expected_new_name": "f}&(<%xW",
+  "old_target_name": "gamma",
+  "pbt_id": "pbt-03",
+  "target_action": {
+    "event_id": "wiki_rename102_v2-line-000037",
+    "step": 37,
+    "type": "Script",
+    "action": "click",
+    "point": [842.0, 1060.0],
+    "intended_target": {
+      "resource_id": "android:id/button1",
+      "text": "OK",
+      "role": "rename_dialog_confirm"
+    }
+  },
+  "observation": {
+    "event_id": "wiki_rename102_v2-line-000038",
+    "step": 38,
+    "boundary": "pbt_fail"
+  },
+  "target_row": {
+    "row_index": 1,
+    "expected_row_count": 3,
+    "old_title": "gamma",
+    "recorded_old_title_bounds": [42, 1255, 182, 1312],
+    "recorded_old_container_bounds": [42, 1255, 804, 1312],
+    "long_press_point": [112.0, 1283.5],
+    "geometry_tolerance_px": 16
+  },
+  "context_rows": [
+    {"relative_position": "before", "title": ":xXL"},
+    {"relative_position": "after", "title": "s];Tv)|["}
+  ],
+  "saved_page": {
+    "header_text": "Saved",
+    "nav_tab_resource_id": "org.wikipedia.alpha:id/nav_tab_reading_lists",
+    "item_title_resource_id": "org.wikipedia.alpha:id/item_title",
+    "row_container_resource_id": "org.wikipedia.alpha:id/item_title_container"
+  },
+  "rename_dialog": {
+    "name_input_resource_id": "org.wikipedia.alpha:id/text_input",
+    "description_input_resource_id": "org.wikipedia.alpha:id/secondary_text_input",
+    "confirm_button_resource_id": "android:id/button1",
+    "confirm_button_text": "OK",
+    "cancel_button_resource_id": "android:id/button2",
+    "marker_texts": ["Name of this list", "Description (optional)"]
+  },
+  "truncation": {
+    "rule": "strict_prefix_of_expected",
+    "min_observed_length": 1,
+    "forbid_observed_equals_old_name": true,
+    "forbid_observed_equals_expected": true
+  },
+  "binding_policy": {
+    "allow_row_reorder": false,
+    "allow_target_row_geometry_shift": false,
+    "require_dialog_closed_for_assertion": true,
+    "require_target_slot_at_recorded_row_index": true,
+    "require_surrounding_row_context": true,
+    "require_unique_prefix_candidate": true,
+    "require_confirm_click_hit_ok_when_dialog_visible": true
+  },
+  "notes": [
+    "Inputs are frozen from the recorded wiki_rename102_v2 trace: 18-150152542-00021.xml is the pre-pbt-03 Saved page with row 2 = 'gamma'; 18-150218899-00022.xml is the recorded post-pbt-03 fail boundary with row 2 = 'f}&('; the setText payload on line 36 is the expected new name 'f}&(<%xW'.",
+    "The Oracle reads only post-action XML/screenshots plus this contract. It must not import or consult the historical violation_checks.py, Replayer_Mode1 verdicts, bug_reproduced, verdict_kind, or property scripts.",
+    "The row-order and dialog-position perturbations are fail-closed: if the recorded target row slot/context or the recorded OK click target cannot be re-established, the Oracle must return PRECONDITION_MISSING (never TARGET_VIOLATION)."
+  ]
+}

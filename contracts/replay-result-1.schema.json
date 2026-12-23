@@ -1,0 +1,645 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llm-tr:contract:replay-result-1",
+  "title": "LLM-TR replay result (replay-result-1)",
+  "description": "Frozen contract for replay-result-1 (the result.json of a replay run). It keeps the P0 ar-result-1 field vocabulary (execution_status, oracle_status, target_reproduced, violation_details, extra_violations, unresolved_events, skipped_events, ...) and adds required evidence paths, versions and hashes. target_reproduced is true only for oracle_status=TARGET_VIOLATION, false only for NOT_REPRODUCED, and null for PRECONDITION_MISSING or NOT_EVALUABLE. A non-COMPLETED execution_status always yields oracle_status=NOT_EVALUABLE and target_reproduced=null. All evidence paths are relative to evidence.run_dir and must stay inside the run directory. P0 legacy runs/*/result.json use schema_version=ar-result-1 and are not retroactively conformant to this contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "execution_status",
+    "oracle_status",
+    "target_reproduced",
+    "violation_details",
+    "extra_violations",
+    "unresolved_events",
+    "skipped_events",
+    "evidence",
+    "versions",
+    "hashes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "replay-result-1",
+      "description": "Contract and wire schema version. P0 legacy results use 'ar-result-1'."
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+      "description": "Run identifier; matches the P0 evidence-ledger safe run-id pattern."
+    },
+    "execution_status": {
+      "type": "string",
+      "enum": ["COMPLETED", "INVALID_TRACE", "PRECONDITION_MISSING", "EXECUTION_UNRESOLVED", "INFRA_ERROR", "DEVICE_MISMATCH"],
+      "description": "Execution outcome. COMPLETED means every non-boundary input action executed in order with no unresolved action and no unauthorized extra action. INVALID_TRACE: trace failed compile/validation before execution. PRECONDITION_MISSING: execution stopped because a required precondition object was absent. EXECUTION_UNRESOLVED: locator/action could not be resolved. INFRA_ERROR: device/adb/adapter/audit infrastructure failure. DEVICE_MISMATCH: frozen device profile did not match before replay (fail-closed)."
+    },
+    "oracle_status": {
+      "type": "string",
+      "enum": ["TARGET_VIOLATION", "NOT_REPRODUCED", "PRECONDITION_MISSING", "NOT_EVALUABLE"],
+      "description": "Independent Oracle verdict. TARGET_VIOLATION: target violation reproduced with concrete evidence. NOT_REPRODUCED: target violation did not reproduce. PRECONDITION_MISSING: the target precondition (for example the target reading list) was absent when the Oracle evaluated. NOT_EVALUABLE: no Oracle verdict is available (offline dry-run, non-COMPLETED execution, or missing evidence)."
+    },
+    "target_reproduced": {
+      "type": ["boolean", "null"],
+      "description": "Tri-state target conclusion. Must be true iff oracle_status=TARGET_VIOLATION, false iff oracle_status=NOT_REPRODUCED, and null otherwise. It must never be used as the sole verdict: execution_status, oracle_status and evidence are authoritative."
+    },
+    "violation_details": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/violation"
+      },
+      "description": "Concrete details of the target violation. Required non-empty for oracle_status=TARGET_VIOLATION; must be empty for NOT_REPRODUCED and NOT_EVALUABLE; for PRECONDITION_MISSING it may carry the observed/expected evidence for the missing precondition."
+    },
+    "extra_violations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/violation"
+      },
+      "description": "Additional violations observed outside the target assertion (for example an unexpected UI error). May be empty; never a substitute for violation_details."
+    },
+    "unresolved_events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/eventOutcome"
+      },
+      "description": "Events whose locator or action could not be resolved. Must be empty when execution_status=COMPLETED."
+    },
+    "skipped_events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/skippedEvent"
+      },
+      "description": "Events not executed as actions, with an explicit reason (for example PBT_BOUNDARY_ONLY or STOPPED_AFTER_<STATUS>) and, when applicable, the event after which execution stopped. No silent skip: every non-executed event appears here or in unresolved_events."
+    },
+    "evidence": {
+      "$ref": "#/$defs/evidence"
+    },
+    "versions": {
+      "$ref": "#/$defs/versions"
+    },
+    "hashes": {
+      "$ref": "#/$defs/hashes"
+    },
+    "precondition_missing_events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/eventOutcome"
+      },
+      "description": "Events that stopped execution with PRECONDITION_MISSING, including the missing object details (P0 vocabulary, optional for compatibility)."
+    },
+    "agent_interventions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/agentIntervention"
+      },
+      "description": "Optional audit trail of bounded locator-agent interventions (P0 vocabulary). Empty when no Agent was used."
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/errorEntry"
+      },
+      "description": "Optional machine-readable error entries for INVALID_TRACE / INFRA_ERROR / audit failures."
+    },
+    "input_event_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Optional count of trace events considered (P0 vocabulary)."
+    },
+    "input_action_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Optional count of input action events (P0 vocabulary)."
+    },
+    "actual_action_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Optional count of actually applied actions (P0 vocabulary)."
+    },
+    "unauthorized_extra_actions": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Optional count of actions applied without a matching input event; must be 0 for a valid COMPLETED run (P0 vocabulary)."
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Lowercase SHA-256 hex digest."
+    },
+    "eventId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Trace event_id."
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*[\\r\\n])(?!.*\\.\\.)(?!.*:)(?!.*\\\\).+$",
+      "description": "Path relative to evidence.run_dir, using forward slashes, with no leading slash, no '..' segment, no drive/colon, no backslash, and no CR/LF. Example: 'xml/event-000002-post.xml'."
+    },
+    "nullableRelativePath": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/relativePath"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "violation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observed", "expected", "step", "context", "evidence_path"],
+      "description": "One concrete violation record. A generic violation without observed/expected/step/context/evidence_path is not accepted.",
+      "properties": {
+        "observed": {
+          "description": "What was actually observed (for example the displayed item_title string, or an object with the observed XML value). Any JSON value is allowed; null means explicitly not observed."
+        },
+        "expected": {
+          "description": "What the contract/assertion expected (for example the exact full reading-list title). Any JSON value is allowed."
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1-based source step/line (source_line_1based) at which the violation was observed or anchored."
+        },
+        "context": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable context, for example 'post-replay Saved page, pbt-03, target list present'."
+        },
+        "evidence_path": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Path to the evidence file (XML/screenshot/log) proving the observation, relative to evidence.run_dir."
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional machine-readable violation code, for example 'TITLE_TRUNCATED' or 'TARGET_LIST_MISSING'."
+        },
+        "event_id": {
+          "$ref": "#/$defs/eventId",
+          "description": "Optional event_id anchoring the observation (for example the third-round rename or fail boundary event)."
+        },
+        "pbt_id": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "description": "Optional PBT round id, for example 'pbt-03'."
+        }
+      }
+    },
+    "eventOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "reason"],
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/eventId"
+        },
+        "reason": {
+          "description": "Why the event is unresolved or precondition-missing. Either a non-empty string or an object with detail fields (P0 emits objects such as {code, message} or {code, location}).",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object"
+            }
+          ]
+        }
+      }
+    },
+    "skippedEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "reason"],
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/eventId"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Machine-readable skip reason, for example 'PBT_BOUNDARY_ONLY' or 'STOPPED_AFTER_EXECUTION_UNRESOLVED'."
+        },
+        "after_event_id": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "description": "When skipped because execution stopped, the event_id after which it stopped; null otherwise."
+        }
+      }
+    },
+    "agentIntervention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "used"],
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/eventId"
+        },
+        "used": {
+          "type": "boolean",
+          "description": "Whether a locator-agent intervention was actually invoked for this event."
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of agent attempts (bounded; at most 1 in P0)."
+        },
+        "input": {
+          "type": "object",
+          "description": "Detached agent input context (candidates only; must not contain oracle/answer leakage)."
+        },
+        "raw_output": {
+          "description": "Raw agent output, preserved verbatim for audit."
+        },
+        "decision": {
+          "description": "Validated agent decision, if any."
+        },
+        "error": {
+          "description": "Agent error detail, if any."
+        },
+        "evidence_path": {
+          "$ref": "#/$defs/nullableRelativePath",
+          "description": "Path to the recorded agent exchange JSON, relative to evidence.run_dir."
+        }
+      }
+    },
+    "errorEntry": {
+      "type": "object",
+      "additionalProperties": true,
+      "anyOf": [
+        {
+          "required": ["code"]
+        },
+        {
+          "required": ["event_id", "reason"]
+        }
+      ],
+      "description": "Machine-readable error entry. Two shapes are accepted: (a) {code, message?} for trace/adapter/audit errors (P0 uses this for INVALID_TRACE and ACTION_AUDIT_VIOLATION), or (b) the P0 executor shape {event_id, reason} where reason is a non-empty string or an object with detail fields (for example {code: 'AGENT_LOCATOR_ERROR', message: ...}). D6-D7 may normalize P0 entries to shape (a), but both validate; extra fields such as unauthorized_actions are preserved.",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Machine-readable error code, for example 'UNSUPPORTED_ACTION' or 'ACTION_AUDIT_VIOLATION'."
+        },
+        "message": {
+          "type": "string",
+          "description": "Human-readable error message."
+        },
+        "event_id": {
+          "$ref": "#/$defs/eventId",
+          "description": "Event associated with the error (P0 executor shape)."
+        },
+        "reason": {
+          "description": "Error detail for the event (P0 executor shape): a non-empty string or an object such as {code, message}.",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object"
+            }
+          ]
+        }
+      }
+    },
+    "evidenceFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Evidence file path relative to evidence.run_dir."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "SHA-256 of the evidence file bytes."
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional evidence kind, for example 'xml', 'screenshot', 'replay_log', 'oracle_result'."
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Optional file size in bytes."
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_dir", "manifest", "events", "oracle_result", "replay_log"],
+      "description": "Evidence locations for the run. run_dir is the run directory (absolute or relative to the workspace root); every other path is relative to run_dir.",
+      "properties": {
+        "run_dir": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Run directory path, for example 'runs/<run_id>' or an absolute path."
+        },
+        "manifest": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Run manifest path, for example 'manifest.json'."
+        },
+        "events": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Per-event execution ledger path, for example 'events.jsonl'."
+        },
+        "oracle_result": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Raw Oracle result path, for example 'oracle/result.json'."
+        },
+        "replay_log": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Replay/replayer stdout log path, for example 'stdout.log'."
+        },
+        "candidate_trace": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Optional candidate trace path, for example 'candidate.jsonl'."
+        },
+        "request": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Optional request path, for example 'request.json'."
+        },
+        "device_profile": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Optional frozen device profile path, for example 'device_profile.json'."
+        },
+        "reset_xml": {
+          "$ref": "#/$defs/nullableRelativePath",
+          "description": "Optional reset-state XML path, for example 'reset/initial.xml'; null if no reset evidence exists."
+        },
+        "xml_dir": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Optional directory of per-event XML evidence, for example 'xml'."
+        },
+        "screenshots_dir": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Optional directory of screenshot evidence, for example 'screenshots'."
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceFile"
+          },
+          "description": "Optional list of key evidence files with SHA-256 hashes (for example the Oracle observation XML, violation screenshots and replay log)."
+        }
+      }
+    },
+    "versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["replayer_version", "oracle_version"],
+      "description": "Versions of the components that produced this result. All values are non-empty strings; agent_model and agent_prompt_version may be null when no Agent was used.",
+      "properties": {
+        "replayer_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "oracle_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "platform_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "oracle_policy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reset_policy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agent_policy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agent_model": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "agent_prompt_version": {
+          "type": ["string", "null"],
+          "minLength": 1
+        }
+      }
+    },
+    "hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_trace_sha256", "device_profile_hash"],
+      "description": "Hashes tying this result to the exact inputs. candidate_trace_sha256 is the SHA-256 of the candidate trace bytes actually replayed. device_profile_hash must equal the device-profile-1 profile_hash of the frozen profile used for the run. The optional hashes are recorded when available so the result can be traced back to the source trace, normalized trace and run inputs.",
+      "properties": {
+        "candidate_trace_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "device_profile_hash": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_trace_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "Optional SHA-256 of the source steps.log."
+        },
+        "normalized_trace_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "Optional SHA-256 of the full normalized trace (normalized.jsonl)."
+        },
+        "request_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "Optional SHA-256 of request.json bytes."
+        },
+        "manifest_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "Optional SHA-256 of manifest.json bytes."
+        },
+        "app_apk_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "Optional SHA-256 of the APK installed for replay."
+        },
+        "reset_preset_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "Optional SHA-256 of the packaged preset database used by the reset adapter (for example restart/preset_3lists.db)."
+        },
+        "vc_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "Optional SHA-256 of the VC/Oracle rule file(s) used for evaluation."
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "execution_status": {
+            "not": {
+              "const": "COMPLETED"
+            }
+          }
+        },
+        "required": ["execution_status"]
+      },
+      "then": {
+        "properties": {
+          "oracle_status": {
+            "const": "NOT_EVALUABLE"
+          },
+          "target_reproduced": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_status": {
+            "const": "COMPLETED"
+          }
+        },
+        "required": ["execution_status"]
+      },
+      "then": {
+        "properties": {
+          "unresolved_events": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "oracle_status": {
+            "const": "TARGET_VIOLATION"
+          }
+        },
+        "required": ["oracle_status"]
+      },
+      "then": {
+        "properties": {
+          "execution_status": {
+            "const": "COMPLETED"
+          },
+          "target_reproduced": {
+            "const": true
+          },
+          "violation_details": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "oracle_status": {
+            "const": "NOT_REPRODUCED"
+          }
+        },
+        "required": ["oracle_status"]
+      },
+      "then": {
+        "properties": {
+          "execution_status": {
+            "const": "COMPLETED"
+          },
+          "target_reproduced": {
+            "const": false
+          },
+          "violation_details": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "oracle_status": {
+            "const": "PRECONDITION_MISSING"
+          }
+        },
+        "required": ["oracle_status"]
+      },
+      "then": {
+        "properties": {
+          "execution_status": {
+            "const": "COMPLETED"
+          },
+          "target_reproduced": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "oracle_status": {
+            "const": "NOT_EVALUABLE"
+          }
+        },
+        "required": ["oracle_status"]
+      },
+      "then": {
+        "properties": {
+          "target_reproduced": {
+            "type": "null"
+          },
+          "violation_details": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "target_reproduced": {
+            "const": true
+          }
+        },
+        "required": ["target_reproduced"]
+      },
+      "then": {
+        "properties": {
+          "oracle_status": {
+            "const": "TARGET_VIOLATION"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "target_reproduced": {
+            "const": false
+          }
+        },
+        "required": ["target_reproduced"]
+      },
+      "then": {
+        "properties": {
+          "oracle_status": {
+            "const": "NOT_REPRODUCED"
+          }
+        }
+      }
+    }
+  ]
+}

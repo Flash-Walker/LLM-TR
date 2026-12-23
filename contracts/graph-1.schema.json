@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llm-tr:contract:graph-1",
+  "title": "LLM-TR trace state graph (graph-1)",
+  "description": "Frozen contract for graph.json produced by the offline graph builder. Nodes are accessibility states identified by a signature over the set of non-empty resource-id values in an XML frame. Edges are explicit transitions observed for event-level action events. event_state maps every trace event to at most one state and an explicit coverage class. coverage partitions all trace events into event_level_events (event-level XML available), boundary_only_events (only enclosing PBT start/end context; no event-level XML) and missing_events (no usable XML and no boundary context). Boundary-only and missing events MUST NOT be silently assigned to the previous frame or to any state: they carry state_id=null and are reported in coverage. For wiki_rename102_v2 the 70 events partition as 56 event-level (50 Monkey + 6 ScriptInfo boundary captures), 14 boundary-only (Script actions) and 0 missing; among the 64 GUI action events that is 50 event-level, 14 boundary-only, 0 missing, and 0 Script actions with event-level XML.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "trace_id",
+    "source_trace_sha256",
+    "nodes",
+    "edges",
+    "self_loops",
+    "event_state",
+    "coverage"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "graph-1",
+      "description": "Contract and wire schema version."
+    },
+    "trace_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Trace identifier, for example wiki_rename102_v2."
+    },
+    "source_trace_sha256": {
+      "$ref": "#/$defs/sha256",
+      "description": "SHA-256 of the source trace bytes (the source steps.log) that the graph is derived from; for wiki_rename102_v2 this is 7bc19cafc4656f84b32206fe6c2c93640b18a6fe5a96aa2384428984e3476e2a."
+    },
+    "normalized_trace_sha256": {
+      "$ref": "#/$defs/sha256",
+      "description": "Optional SHA-256 of the normalized trace (normalized.jsonl) that the graph builder consumed; recommended for reproducibility."
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Optional ISO-8601 timestamp of graph generation."
+    },
+    "generator": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional generator name and version."
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      },
+      "description": "Explicit state nodes ordered by state_id (S01, S02, ...). Includes every state observed in an event-level XML capture (pre or post), so a state observed only as a pre-capture still appears."
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edge"
+      },
+      "description": "Explicit observed transitions, aggregated by (from, to) and ordered by from then to. Self-loops (from == to) are included here and mirrored in self_loops. Boundary-only and missing events must not create edges."
+    },
+    "self_loops": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/selfLoop"
+      },
+      "description": "Explicit self-loop view: one entry for every edge with from == to, mirroring its state_id, count and events. May be empty."
+    },
+    "event_state": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/eventState"
+      },
+      "description": "Exactly one entry per trace event, ordered by source_line_1based ascending (trace order)."
+    },
+    "coverage": {
+      "$ref": "#/$defs/coverage"
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Lowercase SHA-256 hex digest."
+    },
+    "eventId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Trace event_id (same value as trace-event-1.event_id)."
+    },
+    "stateId": {
+      "type": "string",
+      "pattern": "^S[0-9]{2,}$",
+      "description": "State identifier S01, S02, ... (two or more digits)."
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{10}$",
+      "description": "State signature: first 10 lowercase hex characters of MD5 over the UTF-8 bytes of the sorted, unique, non-empty 'resource-id' attribute values collected from all XML elements of the frame, joined by a single LF and with no trailing newline. Empty resource-id values are excluded; the empty set hashes as MD5('') -> d41d8cd98f. The exact canonicalization is frozen here so independently built graphs are comparable."
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state_id", "signature", "resource_id_count", "first_event", "visit_count"],
+      "properties": {
+        "state_id": {
+          "$ref": "#/$defs/stateId",
+          "description": "Stable state id assigned S01, S02, ... in order of first observation while scanning events by ascending source_line_1based and, within an event, pre-capture before post-capture."
+        },
+        "signature": {
+          "$ref": "#/$defs/signature"
+        },
+        "resource_id_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of unique non-empty resource-id values in the state's resource-id set (the input to signature). May be 0."
+        },
+        "first_event": {
+          "$ref": "#/$defs/eventId",
+          "description": "event_id of the earliest event whose pre- or post-capture observation maps to this state (the observation that first assigned the state)."
+        },
+        "visit_count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of distinct trace events that observe this state in an event-level capture: count event_state entries where state_id, pre_state_id or post_state_id equals this state, deduplicated by event_id. An event whose pre and post captures both map to this state counts once. Boundary-only and missing events never count."
+        },
+        "resource_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "description": "Optional audit copy of the sorted unique resource-id set used for signature; when present, len(resource_ids) must equal resource_id_count and the sorted list must reproduce signature."
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "count", "events"],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/stateId",
+          "description": "State observed as pre_state_id of the witnessing event-level action events."
+        },
+        "to": {
+          "$ref": "#/$defs/stateId",
+          "description": "State observed as post_state_id of the witnessing event-level action events."
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of transition occurrences; must equal len(events)."
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/eventId"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Witnessing event_ids in ascending source_line_1based order; each event witnesses at most one transition and appears in exactly one edge."
+        }
+      }
+    },
+    "selfLoop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state_id", "count", "events"],
+      "properties": {
+        "state_id": {
+          "$ref": "#/$defs/stateId",
+          "description": "The state that transitions to itself (edge.from == edge.to)."
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Must equal the corresponding edge.count and len(events)."
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/eventId"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Mirrors the corresponding edge.events in the same order."
+        }
+      }
+    },
+    "coverageClass": {
+      "type": "string",
+      "enum": ["event_level", "boundary_only", "missing"],
+      "description": "event_level: the event has event-level XML capture(s) and is mapped to a state. boundary_only: no event-level XML exists; only the enclosing PBT start/end XML context is available (state_id is null). missing: no usable XML and no boundary context (state_id is null)."
+    },
+    "eventState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "state_id", "coverage"],
+      "description": "Per-event mapping and evidence class. state_id is the primary state attributed to the event: post-action state for event-level action events, start-boundary state for pbt_start markers, end-boundary state for pbt_pass/pbt_fail markers, and null for boundary_only/missing events. pre_state_id and post_state_id expose the two capture observations used by nodes and edges.",
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/eventId",
+          "description": "Unique trace event_id; each trace event has exactly one entry."
+        },
+        "state_id": {
+          "type": ["string", "null"],
+          "pattern": "^S[0-9]{2,}$",
+          "description": "Primary state id for event_level events; must be null for boundary_only and missing events."
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverageClass"
+        },
+        "event_type": {
+          "type": "string",
+          "enum": ["Monkey", "Script", "ScriptInfo"],
+          "description": "Optional Kea2 source event type. Useful for reporting that only Monkey events have event-level XML in the wiki sample; not derivable from trace-event-1 alone."
+        },
+        "source_line_1based": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Optional 1-based source line of the event, for trace-order auditing."
+        },
+        "pre_state_id": {
+          "type": ["string", "null"],
+          "pattern": "^S[0-9]{2,}$",
+          "description": "State observed in the event's pre-capture XML, or null when no pre-capture is mapped (Script actions, pbt_pass/pbt_fail, missing). For a Monkey action this is the edge.from."
+        },
+        "post_state_id": {
+          "type": ["string", "null"],
+          "pattern": "^S[0-9]{2,}$",
+          "description": "State observed in the event's post-capture XML, or null when no post-capture is mapped (Script actions, pbt_start, missing). For an event-level action event this equals state_id and edge.to."
+        },
+        "pbt_id": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "description": "Optional PBT round id carried by the event (null for Monkey events)."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "coverage": {
+                "const": "event_level"
+              }
+            },
+            "required": ["coverage"]
+          },
+          "then": {
+            "properties": {
+              "state_id": {
+                "type": "string",
+                "pattern": "^S[0-9]{2,}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "coverage": {
+                "enum": ["boundary_only", "missing"]
+              }
+            },
+            "required": ["coverage"]
+          },
+          "then": {
+            "properties": {
+              "state_id": {
+                "type": "null"
+              },
+              "pre_state_id": {
+                "type": "null"
+              },
+              "post_state_id": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "coverageCount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "event_level", "boundary_only", "missing"],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event_level": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "boundary_only": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_level_events", "boundary_only_events", "missing_events"],
+      "description": "Honest coverage partition of all trace events. The three arrays are disjoint and their union is the set of event_state.event_id values; each list is ordered by source_line_1based ascending. event_level_events contains every event with event-level XML (Monkey actions and ScriptInfo PBT boundary markers in the wiki sample); boundary_only_events contains events with only PBT start/end context (Script actions); missing_events contains events with no usable mapping. For wiki_rename102_v2: event_level_events has 56 ids (50 Monkey + 6 ScriptInfo), boundary_only_events has 14 ids (Script actions, 0 with event-level XML), missing_events is empty; for the 64 GUI action events this is 50 event-level / 14 boundary-only / 0 missing.",
+      "properties": {
+        "event_level_events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/eventId"
+          },
+          "uniqueItems": true,
+          "description": "Event ids with event-level XML capture(s). Ordered by source_line_1based ascending."
+        },
+        "boundary_only_events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/eventId"
+          },
+          "uniqueItems": true,
+          "description": "Event ids with only enclosing PBT start/end boundary context and no event-level XML. Ordered by source_line_1based ascending."
+        },
+        "missing_events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/eventId"
+          },
+          "uniqueItems": true,
+          "description": "Event ids with no usable XML mapping and no boundary context. Ordered by source_line_1based ascending. Must not be hidden or back-filled from the previous frame."
+        },
+        "by_event_type": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["Monkey", "Script", "ScriptInfo"],
+          "description": "Optional breakdown by Kea2 source event type. When present: for each type, event_level + boundary_only + missing must equal total; the sum of totals must equal len(event_state); and the sum of event_level/boundary_only/missing must equal len(event_level_events)/len(boundary_only_events)/len(missing_events).",
+          "properties": {
+            "Monkey": {
+              "$ref": "#/$defs/coverageCount"
+            },
+            "Script": {
+              "$ref": "#/$defs/coverageCount"
+            },
+            "ScriptInfo": {
+              "$ref": "#/$defs/coverageCount"
+            }
+          }
+        }
+      }
+    }
+  }
+}

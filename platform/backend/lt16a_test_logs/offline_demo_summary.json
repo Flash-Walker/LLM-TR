@@ -1,0 +1,204 @@
+{
+ "schema": "llm-tr-lt16a-offline-demo-1",
+ "created_at": "2026-12-18T13:09:51+0800",
+ "temp_dir_outside_repo": true,
+ "real_providers_json_read": false,
+ "external_network_used": false,
+ "scenarios": {
+  "default_mock": {
+   "exit_code": 0,
+   "adapter_module_loaded": false,
+   "mock": true,
+   "valid": true,
+   "artifacts": [
+    "candidate_keep.json",
+    "reducer_prompt.txt",
+    "reducer_raw_response.txt",
+    "validation.json"
+   ],
+   "call_artifact_absent": true
+  },
+  "unauthorized_real_model": {
+   "exit_code": 2,
+   "error_code": "ADAPTER_NOT_AUTHORIZED",
+   "adapter_module_loaded": false,
+   "config_read": false,
+   "network_requests": 0,
+   "output_dir_created": false
+  },
+  "real_success": {
+   "exit_code": 0,
+   "transport": "urllib-http",
+   "config_source": "providers-file",
+   "artifacts": [
+    "candidate_keep.json",
+    "reducer_model_call.json",
+    "reducer_prompt.txt",
+    "reducer_raw_response.txt",
+    "validation.json"
+   ],
+   "server_requests": 1,
+   "call_status": "ok",
+   "http_status": 200,
+   "model": "demo-fake-model-lt16a",
+   "usage": {
+    "available": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 123,
+    "total_tokens": 168
+   },
+   "latency_ms": 13,
+   "finish_reason": "stop",
+   "outcome": {
+    "error_codes": [],
+    "keep_count": 6,
+    "parse_ok": true,
+    "validation_status": "PASS",
+    "validation_valid": true
+   },
+   "candidate_mock": false,
+   "validation_valid": true,
+   "validation_errors": [],
+   "raw_response_bytes": 251,
+   "redaction": {
+    "applied": false,
+    "count": 0
+   },
+   "secret_metadata_scan_clean": true
+  },
+  "invalid_candidate_out_of_order": {
+   "exit_code": 1,
+   "transport": "urllib-http",
+   "config_source": "providers-file",
+   "artifacts": [
+    "candidate_keep.json",
+    "reducer_model_call.json",
+    "reducer_prompt.txt",
+    "reducer_raw_response.txt",
+    "validation.json"
+   ],
+   "server_requests": 1,
+   "call_status": "ok",
+   "http_status": 200,
+   "model": "demo-fake-model-lt16a",
+   "usage": {
+    "available": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 123,
+    "total_tokens": 168
+   },
+   "latency_ms": 14,
+   "finish_reason": "stop",
+   "outcome": {
+    "error_codes": [
+     "KEEP_OUT_OF_ORDER"
+    ],
+    "keep_count": 3,
+    "parse_ok": true,
+    "validation_status": "FAIL",
+    "validation_valid": false
+   },
+   "candidate_mock": false,
+   "validation_valid": false,
+   "validation_errors": [
+    "KEEP_OUT_OF_ORDER"
+   ],
+   "raw_response_bytes": 152,
+   "redaction": {
+    "applied": false,
+    "count": 0
+   },
+   "secret_metadata_scan_clean": true
+  },
+  "parse_failure": {
+   "exit_code": 1,
+   "transport": "urllib-http",
+   "config_source": "providers-file",
+   "artifacts": [
+    "candidate_keep.json",
+    "reducer_model_call.json",
+    "reducer_prompt.txt",
+    "reducer_raw_response.txt",
+    "validation.json"
+   ],
+   "server_requests": 1,
+   "call_status": "ok",
+   "http_status": 200,
+   "model": "demo-fake-model-lt16a",
+   "usage": {
+    "available": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 123,
+    "total_tokens": 168
+   },
+   "latency_ms": 13,
+   "finish_reason": "stop",
+   "outcome": {
+    "error_codes": [
+     "MODEL_OUTPUT_NOT_JSON"
+    ],
+    "keep_count": null,
+    "parse_ok": false,
+    "validation_status": "FAIL",
+    "validation_valid": false
+   },
+   "candidate_mock": false,
+   "validation_valid": false,
+   "validation_errors": [
+    "MODEL_OUTPUT_NOT_JSON"
+   ],
+   "raw_response_bytes": 15,
+   "redaction": {
+    "applied": false,
+    "count": 0
+   },
+   "secret_metadata_scan_clean": true
+  },
+  "http_500_redacted": {
+   "exit_code": 1,
+   "transport": "urllib-http",
+   "config_source": "providers-file",
+   "artifacts": [
+    "candidate_keep.json",
+    "reducer_model_call.json",
+    "reducer_prompt.txt",
+    "reducer_raw_response.txt",
+    "validation.json"
+   ],
+   "server_requests": 1,
+   "call_status": "error",
+   "http_status": 500,
+   "model": "demo-fake-model-lt16a",
+   "usage": {
+    "available": false,
+    "completion_tokens": null,
+    "prompt_tokens": null,
+    "total_tokens": null
+   },
+   "latency_ms": 13,
+   "finish_reason": null,
+   "outcome": {
+    "error_codes": [
+     "MODEL_CALL_FAILED"
+    ],
+    "keep_count": null,
+    "parse_ok": false,
+    "validation_status": "FAIL",
+    "validation_valid": false
+   },
+   "candidate_mock": false,
+   "validation_valid": false,
+   "validation_errors": [
+    "MODEL_CALL_FAILED"
+   ],
+   "raw_response_bytes": 0,
+   "redaction": {
+    "applied": false,
+    "count": 0
+   },
+   "secret_metadata_scan_clean": true
+  }
+ },
+ "loopback_only": true,
+ "demo_passed": true
+}

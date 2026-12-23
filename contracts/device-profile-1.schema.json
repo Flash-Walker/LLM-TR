@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llm-tr:contract:device-profile-1",
+  "title": "LLM-TR frozen device profile (device-profile-1)",
+  "description": "Frozen contract for a machine-checkable device_profile.json used to force same-device replay. The historical wiki_rename102_v2 package does not yet contain a frozen profile: its manifest.recorded_environment only records device_serial=emulator-5554, device_note='Pixel_9, no-window (historical report)', screen_size_in_trace=1080x2424 and app_signature_hash_in_reduction_log=1dcabb6a593f00b7 (all historical). This contract lists the fields that must be captured from the actual AVD/device before any new replay. profile_hash is derived from the canonical form of this object, so identity is verifiable without trusting the file name.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "device_type",
+    "avd_name",
+    "image_id",
+    "manufacturer",
+    "model",
+    "build_fingerprint",
+    "android_release",
+    "sdk_int",
+    "abi",
+    "width",
+    "height",
+    "density",
+    "locale",
+    "font_scale",
+    "profile_hash"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "device-profile-1",
+      "description": "Contract and wire schema version."
+    },
+    "device_type": {
+      "type": "string",
+      "enum": ["avd", "physical", "other"],
+      "description": "Device kind. 'avd' means a local Android Virtual Device (emulator); 'physical' means a real device; 'other' covers cloud or unknown targets. For the wiki target the expected value is 'avd'."
+    },
+    "avd_name": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "AVD name (for example 'Pixel_9'). Required non-null when device_type is 'avd'; may be null for non-AVD devices."
+    },
+    "image_id": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "System/build image identifier, for example 'system-images;android-36;google_apis;x86_64' for an AVD or the factory/build image id for a physical device. Required non-null when device_type is 'avd'; for non-AVD devices at least one of avd_name/image_id must be non-null."
+    },
+    "manufacturer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Device manufacturer as reported by the device (for example 'Google')."
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Device model as reported by the device (for example 'sdk_gphone64_x86_64' or 'Pixel 9')."
+    },
+    "build_fingerprint": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Full build fingerprint (ro.build.fingerprint) as reported by the device."
+    },
+    "android_release": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Android release version string (ro.build.version.release), for example '15'."
+    },
+    "sdk_int": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Android SDK level integer (ro.build.version.sdk), for example 35."
+    },
+    "abi": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Primary ABI (for example 'x86_64' or 'arm64-v8a')."
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Screen width in physical pixels (for example from wm size; wiki trace records 1080x2424)."
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Screen height in physical pixels (for example from wm size; wiki trace records 1080x2424)."
+    },
+    "density": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Screen density in dpi (for example from wm density, such as 420)."
+    },
+    "locale": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Locale as configured on the device, for example 'en-US'."
+    },
+    "font_scale": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "System font scale (settings get system font_scale), for example 1.0."
+    },
+    "snapshot_name": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Optional AVD snapshot name used to start the device (for example 'default_boot' or a saved snapshot). Null or absent when no snapshot is used."
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional device timezone setting during capture (for example 'UTC', 'Asia/Shanghai' or '+08:00'). Relevant because historical event timestamps use UTC while XML capture names use UTC+8."
+    },
+    "rotation": {
+      "type": "integer",
+      "enum": [0, 1, 2, 3],
+      "description": "Optional display rotation during capture (0 = natural, 1 = 90, 2 = 180, 3 = 270 degrees). The historical wiki XML frames record rotation 0."
+    },
+    "emulator_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "Optional AVD/emulator launch flags relevant to replay parity (for example ['-no-window']). Advisory for audit; not part of the physical device identity."
+    },
+    "device_serial": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional adb serial observed during capture (for example 'emulator-5554'). Advisory for audit; not part of device identity."
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Optional ISO-8601 timestamp when these device values were captured."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional free-form notes; not part of device identity."
+    },
+    "profile_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Lowercase SHA-256 of the canonical profile. Canonical form: take this JSON object with the 'profile_hash' member removed (all other present members, including optional ones and explicit nulls, kept exactly as-is), encode it as UTF-8 JSON with keys sorted lexicographically, no whitespace (separators ',' and ':') and non-ASCII characters preserved (Python: json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')), then compute SHA-256. The hash must be recomputed whenever any profile field changes. profile_hash is excluded from the hashed payload."
+    }
+  },
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "properties": {
+            "avd_name": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": ["avd_name"]
+        },
+        {
+          "properties": {
+            "image_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": ["image_id"]
+        }
+      ]
+    },
+    {
+      "if": {
+        "properties": {
+          "device_type": {
+            "const": "avd"
+          }
+        },
+        "required": ["device_type"]
+      },
+      "then": {
+        "properties": {
+          "avd_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "image_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

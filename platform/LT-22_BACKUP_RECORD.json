@@ -1,0 +1,343 @@
+{
+  "schema": "llm-tr-lt22-backup-record-1",
+  "task": "LT-22",
+  "generated_at": "2026-12-22T17:12:41+08:00",
+  "note": "Pre-edit backups use .bak_lt22_pre_20261222_*; pre-LT22 dist backed up as full directory web/dist.bak_lt22_pre_20261222_dist (15 files, fingerprint 8d946646...). Historical LT-21/17B/15E/14 artifacts and runs are untouched. All LT-22 files are listed in web/docs/verify/lt22_file_hashes.json.",
+  "entries": [
+    {
+      "file": "platform/backend/run_service.py",
+      "backup": "platform/backend/run_service.py.bak_lt22_pre_20261222_run_service",
+      "pre_bytes": 147677,
+      "pre_md5": "719922ae65d637044c0f97744d0a5170",
+      "pre_sha256": "f118452d07921fd1f15b567c1518e021c2fee267a69bfc8d6e07f36ecab330e1",
+      "post_bytes": 152961,
+      "post_md5": "931f75f9b2eaed5b281f2250e70dd0f1",
+      "post_sha256": "7a7b1f8a7ce98bd7ad0cc25d2742c2712a345c4f1f2184c96ecb106ad3da4854",
+      "changed": true,
+      "reason": "LT-22 per-run reducer selection: CreateRunInput.reduction_adapter, reduction_view_from_manifest, fail-closed validation, manifest['reduction'], describe fields"
+    },
+    {
+      "file": "platform/backend/api.py",
+      "backup": "platform/backend/api.py.bak_lt22_pre_20261222_api",
+      "pre_bytes": 40197,
+      "pre_md5": "8879e88ef93fada2ad571c69f7b96505",
+      "pre_sha256": "f41bc3e4ea9ee0d6d6487a0db70113e9586fd4a4db7943420de3574352932f05",
+      "post_bytes": 41171,
+      "post_md5": "bcf17519c373b36d811eb07ab95130bb",
+      "post_sha256": "937ad77cc2f7aa4c2e1cb7f9df8e2ba2ae4f8aebea2e3c3f1cc876b8d8a5b712",
+      "changed": true,
+      "reason": "LT-22 CreateRunRequest.reduction_adapter Literal, handler passthrough, API docs"
+    },
+    {
+      "file": "platform/backend/README.md",
+      "backup": "platform/backend/README.md.bak_lt22_pre_20261222_backend_readme",
+      "pre_bytes": 178326,
+      "pre_md5": "4af0a5d3265c3d25164d3d897f86eecb",
+      "pre_sha256": "60db4af4703a7340bb161f149fabe39392ab99bee3434d5c81b0ca85cf59f4ca",
+      "post_bytes": 180455,
+      "post_md5": "f1c377b5fc759a303f134f2b8635256a",
+      "post_sha256": "4c324eff2d03bbedf9be57d61d8c0631be503f5e0fc7adb7ef70c542c49d20ca",
+      "changed": true,
+      "reason": "LT-22 §13.10 documentation for per-run reducer selection and fail-closed policy"
+    },
+    {
+      "file": "tests/test_platform_lt16a_llm_adapter.py",
+      "backup": "tests/test_platform_lt16a_llm_adapter.py.bak_lt22_pre_20261222_lt16a_tests",
+      "pre_bytes": 60897,
+      "pre_md5": "7b30fc576cd3f1c86543bf9b543c89f0",
+      "pre_sha256": "edfc3d17ee8bd9148b3aafe0740ea4a2800df85ea5d9b99a56e4c04ac1bef99f",
+      "post_bytes": 61032,
+      "post_md5": "5c33d7a46fb6222a4453538941dbc18f",
+      "post_sha256": "ea4bd47209c20e606b71ea25908eaa796cf25b4350a31bea1bf1be7d9015ef96",
+      "changed": true,
+      "reason": "LT-22 tests: explicit reduction_adapter='real-model' for real-adapter create_run; fail-closed error code REAL_REDUCTION_NOT_AUTHORIZED"
+    },
+    {
+      "file": "tests/test_platform_lt21_real_reduction.py",
+      "backup": "tests/test_platform_lt21_real_reduction.py.bak_lt22_pre_20261222_lt21_tests",
+      "pre_bytes": 30590,
+      "pre_md5": "585e4b6781288c925878448190822065",
+      "pre_sha256": "605a00632c95816fb3cf02202b3f3192a31bfa00a9c20aabf96c908841072d8f",
+      "post_bytes": 30718,
+      "post_md5": "92b7f0f6e34f049e9377cf7b04bf181f",
+      "post_sha256": "d1babc633cf373a68a7e38f4be6df727d8a1dd43021f2cd767665ff4d1fcf354",
+      "changed": true,
+      "reason": "LT-22 tests: explicit reduction_adapter='real-model' for real adaptation path"
+    },
+    {
+      "file": "web/src/pages/index/index.vue",
+      "backup": "web/src/pages/index/index.vue.bak_lt22_pre_20261222_index_vue",
+      "pre_bytes": 51835,
+      "pre_md5": "9bb048ca32fc0bfdeb7e39a2f8769964",
+      "pre_sha256": "2a2b24e3ad20e64ed45c6e66bc3f3267303348d90227c691c13d2bd3d312da76",
+      "post_bytes": 54635,
+      "post_md5": "606095c05ff676a0c5f44e33bf11eb67",
+      "post_sha256": "39db5c29807ac448808eb449d451ef33383d525cfe29532901ca4e416bf524e9",
+      "changed": true,
+      "reason": "LT-22 upload page: reducer mode selector (default mock, explicit real-model when available; explicit payload), health reducer line, created-run reducer pill/fact"
+    },
+    {
+      "file": "web/src/pages/runs/detail.vue",
+      "backup": "web/src/pages/runs/detail.vue.bak_lt22_pre_20261222_detail_vue",
+      "pre_bytes": 109543,
+      "pre_md5": "e9b43e956cf1cd00bfcef140d7394300",
+      "pre_sha256": "022813585f09c1e62cf97c22dbf4b5f901163b7b93719039c8f4f2c6a3c5c806",
+      "post_bytes": 111889,
+      "post_md5": "393c5b7c3faf7608066a76d5d9fadcc2",
+      "post_sha256": "37527baabdf0c5b0d7b691b1ff9802e4acf0cf30444aca86c87141a3a2074c65",
+      "changed": true,
+      "reason": "LT-22 run detail page: reducer pill, reducer.mode/requested/selection/model flags, 05 health reducer facts, candidate source note and dynamic MOCK/REAL-MODEL pill"
+    },
+    {
+      "file": "web/README.md",
+      "backup": "web/README.md.bak_lt22_pre_20261222_web_readme",
+      "pre_bytes": 32107,
+      "pre_md5": "a29aa99007a638181e1525fd771808f7",
+      "pre_sha256": "f5348eeb35946a404292ea2994890f96bdf1b7b40d2ffba6c2b4e32863e6fbc0",
+      "post_bytes": 32107,
+      "post_md5": "a29aa99007a638181e1525fd771808f7",
+      "post_sha256": "f5348eeb35946a404292ea2994890f96bdf1b7b40d2ffba6c2b4e32863e6fbc0",
+      "changed": false,
+      "reason": "LT-22 backup only; file unchanged"
+    },
+    {
+      "file": "tests/test_web_lt14.py",
+      "backup": "tests/test_web_lt14.py.bak_lt22_pre_20261222_test_web_lt14",
+      "pre_bytes": 32379,
+      "pre_md5": "718ce5b57dcced6fd7355aa486bb768b",
+      "pre_sha256": "56f6bcca68e5cd393da0333b8c107483fbb1403330f1c3136a800474417a3b32",
+      "post_bytes": 33623,
+      "post_md5": "8c160584e3aa8689613ea321d912504d",
+      "post_sha256": "e4d2b064f6eacdc9adb40cc827a6b0f7b70897a3d7a097133964d4e98a7d3a2f",
+      "changed": true,
+      "reason": "LT-22 revision-4 Web hash guard: current baseline lt22_file_hashes.json; historical manifests immutable; api.py re-baselined to LT-22 hash"
+    },
+    {
+      "file": "tests/test_web_lt15e.py",
+      "backup": "tests/test_web_lt15e.py.bak_lt22_pre_20261222_test_web_lt15e",
+      "pre_bytes": 19908,
+      "pre_md5": "6bf3162e46ad59ef446e1c45088bfa75",
+      "pre_sha256": "d796bcae0e4053f31bf1dcc4175258952acb05afb2736a9742eaef1440305852",
+      "post_bytes": 20126,
+      "post_md5": "71ad4392b793be2c26853f6431265469",
+      "post_sha256": "0faa783cbf702a624f229da10fb8d2eba206baee1702593525cc830bdb5c2dd9",
+      "changed": true,
+      "reason": "LT-22 revision-4 Web hash guard alignment: current baseline lt22_file_hashes.json; historical lt17b manifest preserved"
+    },
+    {
+      "file": "tests/test_web_lt17b.py",
+      "backup": "tests/test_web_lt17b.py.bak_lt22_pre_20261222_test_web_lt17b",
+      "pre_bytes": 19085,
+      "pre_md5": "ce318b056fdce6a38f76877d7325456d",
+      "pre_sha256": "a7e89ac6385d74fc539101d78d3a1bd35b1551950b3f5ca7855286e10bda72e7",
+      "post_bytes": 23073,
+      "post_md5": "41b979c7fdc0ac3ef4ee0ad46c9d3e3f",
+      "post_sha256": "00aee3d446873575341d473345f56315906729f4d00f3591ae6475c8d210a648",
+      "changed": true,
+      "reason": "LT-22 revision-4 guard: LT-17B historical scope retained (LT17B backup vs LT-22 pre backup) and current baseline lt22_file_hashes.json / 16-file dist"
+    }
+  ],
+  "dist_backup": {
+    "backup_dir": "web/dist.bak_lt22_pre_20261222_dist",
+    "file_count": 15,
+    "bytes": 387341,
+    "fingerprint_sha256": "8d946646d945f839dd3febd9dfc6bbf8737896b6d84c449d2e55dc635d1b12e0",
+    "fingerprint_rule": "sha256 over sorted lines path<TAB>sha256<TAB>bytes + LF",
+    "files": [
+      {
+        "path": "assets/detail-BshoTfcF.css",
+        "bytes": 26819,
+        "md5": "bfc9cbb221e683c38d6bff142d8e82c5",
+        "sha256": "a1ff29e191697f646c29569f15d4f2c4174b0df5206e4498da4a534358e64cf5"
+      },
+      {
+        "path": "assets/format-Cwft5FgO.css",
+        "bytes": 2962,
+        "md5": "7b70d80cd94d23173b04513c41c69f6d",
+        "sha256": "14a65fc8ee6aba79482d841efabc38e619301962240d66b75ca5f4fbc40a826c"
+      },
+      {
+        "path": "assets/format.CfWBB5Io.js",
+        "bytes": 8448,
+        "md5": "fedac64cbf340b62b0ada989354f2875",
+        "sha256": "3e1c1bdbd589d4bfcf157217f57974cfdf84b79cdb8e33fafc14bb188f415b98"
+      },
+      {
+        "path": "assets/index-B9UsAIX4.css",
+        "bytes": 14910,
+        "md5": "9465630ccdea53413d065a098a242573",
+        "sha256": "045f1adf9115f000b2aea457b742da49fef64fb572b24caa3e4ebd0827cc2235"
+      },
+      {
+        "path": "assets/index-DoA8drdR.css",
+        "bytes": 10894,
+        "md5": "4c2cfd41951fdde70f643dbc7d3763d9",
+        "sha256": "53db9b759e40b22dcc930646b8c40944abd2564a3ebc91a8c88cd01069b8b56d"
+      },
+      {
+        "path": "assets/index-F6wkKjH4.js",
+        "bytes": 177867,
+        "md5": "25449afa6b8033faf38a416b5fe454f5",
+        "sha256": "9313d9e580f067fbb826a9a65ed3352b0b54e00f432fa6b4448e01d92c15e51d"
+      },
+      {
+        "path": "assets/pages-index-index.CDbqji2V.js",
+        "bytes": 28702,
+        "md5": "b662fa14ab487aee502d49ef4a259f33",
+        "sha256": "edf6274aa182444f35eaea063a61b735aa8fe252b7cf875e021b301db4937e5c"
+      },
+      {
+        "path": "assets/pages-runs-detail.CH53w4Hh.js",
+        "bytes": 68580,
+        "md5": "e46bffc954ed9cc2ca1069824ca39656",
+        "sha256": "1eff5f70697a25350479dab89caf3c918b46d2ddde93427aa522422638501674"
+      },
+      {
+        "path": "assets/pages-runs-runs.D4uowZvh.js",
+        "bytes": 10891,
+        "md5": "14e44d9485530c21e4f825dd02941330",
+        "sha256": "c60d0fe94922faf23a96cd463fcce12a3f8bfae3d4df789a79bee3bfaa4c9106"
+      },
+      {
+        "path": "assets/replay-AHVrISyg.css",
+        "bytes": 2171,
+        "md5": "9e7e0393eaa63f68697e707cf74e2088",
+        "sha256": "fb956b9a89431b1947a2f72b5bcbf6eade025ec6aac51dfd01f5c7c86ad3aa99"
+      },
+      {
+        "path": "assets/replay.t6L_tPnP.js",
+        "bytes": 19751,
+        "md5": "76d1efd0a22ef93d9bb24c469b55d101",
+        "sha256": "93e80370b6f0d9bf0bf3dd3418b998c9f96a6298ad8d87c0a6535bf7c3252d8a"
+      },
+      {
+        "path": "assets/runs-BqDfW_7V.css",
+        "bytes": 5442,
+        "md5": "b8fcdbc1ba1983cd3f70d6901ecd6eb3",
+        "sha256": "517d5a0c02fb91efaa0a14e1628809e3bb905c6b05191fcddaee94f645fd1afa"
+      },
+      {
+        "path": "assets/uni.3b2e2681.css",
+        "bytes": 8569,
+        "md5": "eb14bac661a47552b4b2e51e608a41bd",
+        "sha256": "3b2e26810f0ed48ee57d34ad4239f3ef7b08072adabbed020e03cfa70d605dbd"
+      },
+      {
+        "path": "index.html",
+        "bytes": 988,
+        "md5": "274b95727f815ee8fd3a9a773869c9ed",
+        "sha256": "642fafd013e5d91f166fd430c02f37e6f3b08b93f5e7b875d3bb9b95b35831b3"
+      },
+      {
+        "path": "static/favicon.svg",
+        "bytes": 347,
+        "md5": "abd566b382b4c277cf9aece05bebf02b",
+        "sha256": "53e381140200bdfafc792cdc0cd25e45317da7bc4cd84c60586c45ba61d65d75"
+      }
+    ]
+  },
+  "dist_after": {
+    "dir": "web/dist",
+    "file_count": 16,
+    "bytes": 393201,
+    "fingerprint_sha256": "ea95785275e27d813ce98596d32bd385acef628a0aaddfb902cfe65b4de062b3",
+    "entries": [
+      {
+        "path": "assets/detail-BaGZcfJ_.css",
+        "bytes": 26819,
+        "md5": "ff5d70bfdd636b9990e6d96a41ed7f43",
+        "sha256": "d149347f3910f65b1f07156ffa7923b0b49d8661cb535153bfe5089d869faeda"
+      },
+      {
+        "path": "assets/format-Cwft5FgO.css",
+        "bytes": 2962,
+        "md5": "7b70d80cd94d23173b04513c41c69f6d",
+        "sha256": "14a65fc8ee6aba79482d841efabc38e619301962240d66b75ca5f4fbc40a826c"
+      },
+      {
+        "path": "assets/format.DQWUrf7X.js",
+        "bytes": 8443,
+        "md5": "457f4b6fd837940271d5ed81b4d5c7cc",
+        "sha256": "89338f04ac84fb4f720afd354390f009213b33cb272106756e01c1ee81dd6ade"
+      },
+      {
+        "path": "assets/index-BeVdGUty.css",
+        "bytes": 15065,
+        "md5": "bb46a337b3d96cbd0e364e8a4f6ffde4",
+        "sha256": "9bddb457026e415c01dd85f6821fa73b66325fbdc1703c2171b7136fec30e4e1"
+      },
+      {
+        "path": "assets/index-DoA8drdR.css",
+        "bytes": 10894,
+        "md5": "4c2cfd41951fdde70f643dbc7d3763d9",
+        "sha256": "53db9b759e40b22dcc930646b8c40944abd2564a3ebc91a8c88cd01069b8b56d"
+      },
+      {
+        "path": "assets/index-a1WKovW0.js",
+        "bytes": 177909,
+        "md5": "82ba9e1e28141cbfe166880da4c826c2",
+        "sha256": "ae765884d286c84ecf9db7363c6b320f66c99a229045827844c6ce5a8d7fb7ad"
+      },
+      {
+        "path": "assets/pages-index-index.BlsFT_X4.js",
+        "bytes": 30724,
+        "md5": "c4c02a239aeac65b036bc49c1f752600",
+        "sha256": "a0781460e0dbef3788af5fdf94d9282372d9d754ae7c26cb6ddae6a170c7cf1c"
+      },
+      {
+        "path": "assets/pages-runs-detail.CFKxpWFG.js",
+        "bytes": 70979,
+        "md5": "4fa12900e6654e9fb9f2ea11581ecadc",
+        "sha256": "ab8edd1c2c27fa27eda5438190e4dda4ea5a701a14a24c6a421720c461cbaf85"
+      },
+      {
+        "path": "assets/pages-runs-runs.SJeW7M1D.js",
+        "bytes": 10881,
+        "md5": "3ff1efc0b3d12658921bbe7e3fd3f8e9",
+        "sha256": "fd76ba5d612197776b9b4e71496fa7172983ea6371de0fd1b79084ff1961477e"
+      },
+      {
+        "path": "assets/reducer.ZsgFkD5g.js",
+        "bytes": 1257,
+        "md5": "efda9caa74914be55d6b50dfd8a0eadc",
+        "sha256": "91d75e2cfafd9afd19ee7aa13b295e2ff59b338701fc3637f341220f5b0cf30a"
+      },
+      {
+        "path": "assets/replay-AHVrISyg.css",
+        "bytes": 2171,
+        "md5": "9e7e0393eaa63f68697e707cf74e2088",
+        "sha256": "fb956b9a89431b1947a2f72b5bcbf6eade025ec6aac51dfd01f5c7c86ad3aa99"
+      },
+      {
+        "path": "assets/replay.C7YKMIWy.js",
+        "bytes": 19751,
+        "md5": "510e699e7283ff03c217bfdb5a22b62c",
+        "sha256": "6a74c651466893ff7130eaf0293b1223235505da76fd6f89c97d5657f2dfc1f2"
+      },
+      {
+        "path": "assets/runs-BqDfW_7V.css",
+        "bytes": 5442,
+        "md5": "b8fcdbc1ba1983cd3f70d6901ecd6eb3",
+        "sha256": "517d5a0c02fb91efaa0a14e1628809e3bb905c6b05191fcddaee94f645fd1afa"
+      },
+      {
+        "path": "assets/uni.3b2e2681.css",
+        "bytes": 8569,
+        "md5": "eb14bac661a47552b4b2e51e608a41bd",
+        "sha256": "3b2e26810f0ed48ee57d34ad4239f3ef7b08072adabbed020e03cfa70d605dbd"
+      },
+      {
+        "path": "index.html",
+        "bytes": 988,
+        "md5": "eaad6f7318817c94df048736233f195d",
+        "sha256": "95b57cd4c97013f7e6d15f4ba0692a1839d499df29138fffcad29ed9778654b4"
+      },
+      {
+        "path": "static/favicon.svg",
+        "bytes": 347,
+        "md5": "abd566b382b4c277cf9aece05bebf02b",
+        "sha256": "53e381140200bdfafc792cdc0cd25e45317da7bc4cd84c60586c45ba61d65d75"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "ar-synthetic-ui-1",
+  "initial_activity": "MainActivity",
+  "objects_present": [],
+  "nodes": [
+    {
+      "candidate_id": "node-create",
+      "resource_id": "synthetic:id/create",
+      "content_desc": "Create list",
+      "text": "Create",
+      "class_name": "android.widget.Button",
+      "bounds": "[0,0][100,100]",
+      "clickable": true,
+      "editable": false,
+      "visible": true,
+      "enabled": true,
+      "effects": {
+        "add_objects": ["demo-list"],
+        "set_activity": "ListActivity"
+      }
+    },
+    {
+      "candidate_id": "node-title",
+      "resource_id": "synthetic:id/title",
+      "content_desc": "List title",
+      "text": "Old title",
+      "class_name": "android.widget.EditText",
+      "bounds": "[0,100][100,200]",
+      "clickable": false,
+      "editable": true,
+      "visible": true,
+      "enabled": true,
+      "effects": {}
+    }
+  ],
+  "preconditions": {
+    "event-rename": {
+      "objects_present": ["demo-list"]
+    }
+  }
+}

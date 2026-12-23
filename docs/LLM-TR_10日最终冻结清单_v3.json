@@ -1,0 +1,926 @@
+{
+  "schema": "llm-tr-d10-final-freeze-3",
+  "generated_at": "2026-12-22T17:20:31+08:00",
+  "project_root": "D:\\KEA\\LLM-TR",
+  "supersedes": "docs/LLM-TR_10日最终冻结清单_v2.json",
+  "purpose": "LLM-TR 最终冻结清单 v3（LT-21 / LT-22 增补）：如实登记 LT-21 4 次真实 DeepSeek 运行与 5556/Oracle 证据、两处已修缺陷、v1/v2 历史产物边界，以及 LT-22 按 run 选择 reducer（默认 mock / fail-closed / 无静默回退 / provider 脱敏）、Web UI 展示、重建 16 文件 web/dist、回执与备份哈希；旧 v1/v2 清单与报告保持字节不变。",
+  "self_hash_policy": "本清单不把自身写入 artifacts，以避免自哈希循环；清单文件本身的哈希由交付消息与外部校验另行计算。",
+  "historical_preserved": {
+    "v1_report": {
+      "path": "docs/LLM-TR_10日成果报告_v1.md",
+      "bytes": 12257,
+      "sha256": "7da8c841fff4cba49775d5176294ac540da2ee21e02bb81269c01000d42437ff"
+    },
+    "v2_report": {
+      "path": "docs/LLM-TR_10日成果报告_v2.md",
+      "bytes": 13486,
+      "sha256": "35dbcd4225d4647d2277b23973a65bd6698f2ccf18a4b4c139ec3979ae1ac155"
+    },
+    "v1_freeze": {
+      "path": "docs/LLM-TR_10日最终冻结清单_v1.json",
+      "bytes": 29565,
+      "sha256": "2e2b871785e3e795134f936a204f01ca216e204f5f2ffd44f041960705480163"
+    },
+    "v2_freeze": {
+      "path": "docs/LLM-TR_10日最终冻结清单_v2.json",
+      "bytes": 45942,
+      "sha256": "88d3f46266ea888305bbde186041131d1a29564f8bfee60f0692a1a6e23a571d"
+    },
+    "historical_web_manifests_immutable": {
+      "web/docs/verify/lt14_file_hashes.json": "ab683656e52af97a931b43b4bdbc9f50bcbe064fd4f7012cf0e7d42ff5574bfa",
+      "web/docs/verify/lt17_file_hashes.json": "60296d698867c98beafb397ea286367cde2eac02ff911ddcc38d31e92e9290e4",
+      "web/docs/verify/lt15e_file_hashes.json": "3d8b8aa70bb012973294d4119532d1e0c58ded7278adbc48a5c8ee58feb7233b",
+      "web/docs/verify/lt17b_file_hashes.json": "ea845a80e9791430920b732eb28de2af522841bd38f94fc2a65ff10a55857635"
+    }
+  },
+  "lt21": {
+    "authorization": {
+      "real_model_calls": "approved by user; only DeepSeek allowed; Qwen not used / deferred"
+    },
+    "model": "deepseek-chat",
+    "response_model": "deepseek-flash",
+    "defects_fixed": [
+      "LT-21B: replay backfill overwrote root manifest real_model_called; fixed to OR-merge in completed/invalid/adapter-error paths (never resets true to false)",
+      "LT-21C: GET /api/runs/{id} notes still returned old mock text; fixed to generate dynamically from flags and rewrite manifest.notes on real-model run creation"
+    ],
+    "historical_boundary": "v1/v2 runs were produced before LT-21B fix and are preserved byte-identically; their root manifest real_model_called was overwritten by replay backfill, so real calls are evidenced by reducer_model_call.json + manifest.mock=false; v3/v4 are post-fix and v4 is the final acceptance evidence; LT-22 did not rewrite any LT-21 run.",
+    "runs": [
+      {
+        "run_id": "lt21_real_ds_5556_smoke_v1",
+        "directory": "runs/lt21_real_ds_5556_smoke_v1",
+        "files": 98,
+        "key_hashes": {
+          "runs/lt21_real_ds_5556_smoke_v1/manifest.json": {
+            "bytes": 57114,
+            "sha256": "187753a590b78701ab2cfa634e3c60ca39fbbcf32ebf6e3c2c516a592c109f0b"
+          },
+          "runs/lt21_real_ds_5556_smoke_v1/reducer_model_call.json": {
+            "bytes": 2155,
+            "sha256": "977f7f5873647271a5af70813118784e5ece51f06bb6bd244624e60515dd1d28"
+          },
+          "runs/lt21_real_ds_5556_smoke_v1/replay-result-1.json": {
+            "bytes": 12333,
+            "sha256": "10b56afcaaa72b7e9c8cf4e849bd480c414fc2c09b3e84555c3589579cd8c011"
+          },
+          "runs/lt21_real_ds_5556_smoke_v1/replay/oracle_result.json": {
+            "bytes": 11406,
+            "sha256": "9fb6e89bdebcc051bff0cf74dc84850c1ef0715b52e349878c4f2c16c10f47b8"
+          },
+          "runs/lt21_real_ds_5556_smoke_v1/replay/candidate.jsonl": {
+            "bytes": 1472,
+            "sha256": "93f177068690a86911018218991f0e985644ca3825fd93f1a12b0e7952ba4f00"
+          }
+        }
+      },
+      {
+        "run_id": "lt21_real_ds_5556_v2",
+        "directory": "runs/lt21_real_ds_5556_v2",
+        "files": 98,
+        "key_hashes": {
+          "runs/lt21_real_ds_5556_v2/manifest.json": {
+            "bytes": 56486,
+            "sha256": "2c0a341736ad90c4063b55938c70dd79645b251df41fd0c06aee999e14bd79a7"
+          },
+          "runs/lt21_real_ds_5556_v2/reducer_model_call.json": {
+            "bytes": 2155,
+            "sha256": "daf61016e82e2558ecde9a07ae43c4bf26efd403328e6caffbe26ebc8f90b478"
+          },
+          "runs/lt21_real_ds_5556_v2/replay-result-1.json": {
+            "bytes": 12321,
+            "sha256": "2729fff03938e8dae02686762ee08a3e1d51468711ff54887472621958d0f5a6"
+          },
+          "runs/lt21_real_ds_5556_v2/replay/oracle_result.json": {
+            "bytes": 11394,
+            "sha256": "219b866f9100bfc368d53af8f283e78cde765facf6820db6ab37c23283b377fd"
+          },
+          "runs/lt21_real_ds_5556_v2/replay/candidate.jsonl": {
+            "bytes": 1472,
+            "sha256": "93f177068690a86911018218991f0e985644ca3825fd93f1a12b0e7952ba4f00"
+          }
+        }
+      },
+      {
+        "run_id": "lt21_real_ds_5556_v3",
+        "directory": "runs/lt21_real_ds_5556_v3",
+        "files": 98,
+        "key_hashes": {
+          "runs/lt21_real_ds_5556_v3/manifest.json": {
+            "bytes": 56495,
+            "sha256": "52087be7f8bd1e1567dd5ff05270963179fd3d894ed0762736fc697124534c30"
+          },
+          "runs/lt21_real_ds_5556_v3/reducer_model_call.json": {
+            "bytes": 2155,
+            "sha256": "f1362b4986e98015cb39ae07cee2e6eff7346722e0b13e827ad87117eb928552"
+          },
+          "runs/lt21_real_ds_5556_v3/replay-result-1.json": {
+            "bytes": 12321,
+            "sha256": "6d428de08e0cea36cb28297d3276c7fa338ab7933f39bf7c5959b7b8e42cd72c"
+          },
+          "runs/lt21_real_ds_5556_v3/replay/oracle_result.json": {
+            "bytes": 11393,
+            "sha256": "127b9a5a96ed8ceede960735a02b37c8dcdd93dbb3ab5a9e307a84fdcd16af09"
+          },
+          "runs/lt21_real_ds_5556_v3/replay/candidate.jsonl": {
+            "bytes": 1472,
+            "sha256": "93f177068690a86911018218991f0e985644ca3825fd93f1a12b0e7952ba4f00"
+          }
+        }
+      },
+      {
+        "run_id": "lt21_real_ds_5556_v4",
+        "directory": "runs/lt21_real_ds_5556_v4",
+        "files": 98,
+        "key_hashes": {
+          "runs/lt21_real_ds_5556_v4/manifest.json": {
+            "bytes": 56510,
+            "sha256": "51179e816a96ca5f4fd4a087b43d5f3d3f50e3d4392d2e82eceacc6a1926456f"
+          },
+          "runs/lt21_real_ds_5556_v4/reducer_model_call.json": {
+            "bytes": 2155,
+            "sha256": "be1dffaec175a5219939ce10e347544798e27e145b6e9c6e714f20285901bf07"
+          },
+          "runs/lt21_real_ds_5556_v4/replay-result-1.json": {
+            "bytes": 12321,
+            "sha256": "4d59c8b7da31f6e35d815ad4be9861698462d9aaa8dd9e0d20142a313e1d9671"
+          },
+          "runs/lt21_real_ds_5556_v4/replay/oracle_result.json": {
+            "bytes": 11394,
+            "sha256": "2576331da64f1aa1a34738e9c75c3b5a83d91e4f4d06dd1a9b322e780e5b2a11"
+          },
+          "runs/lt21_real_ds_5556_v4/replay/candidate.jsonl": {
+            "bytes": 1472,
+            "sha256": "93f177068690a86911018218991f0e985644ca3825fd93f1a12b0e7952ba4f00"
+          }
+        }
+      }
+    ],
+    "device_isolation": "emulator-5556 only; tutorial package wiki_rename_tutorial_r1_v1 / pkg_12f64c62f6454fc5; emulator-5554 untouched; clean=true / ime_restored=true / no residual adb / port 5554 free",
+    "oracle": {
+      "execution_status": "COMPLETED",
+      "oracle_status": "TARGET_VIOLATION",
+      "target_reproduced": true,
+      "violation_code": "TITLE_TRUNCATED_PREFIX",
+      "event_id": "wiki_rename_tutorial_r1_v1-line-000019",
+      "expected": ":xXL<2+-",
+      "observed": ":xXL",
+      "replay_checks": "7/7 PASS"
+    },
+    "candidate_jsonl_sha256_all_runs": "93f177068690a86911018218991f0e985644ca3825fd93f1a12b0e7952ba4f00",
+    "device_profile_hash": "4fdfdbd83dcfb8f78e6e8b2b75de8b96ee395f93e58178dac4257dc238b37eb0",
+    "evidence_paths": [
+      "platform/LT-21_REAL_DS_5556_RECEIPT.md",
+      "platform/LT-21_REAL_DS_5556_EVIDENCE.json",
+      "platform/backend/LT-21_BACKUP_RECORD.json"
+    ]
+  },
+  "lt22": {
+    "policy": {
+      "default": "mock unchanged",
+      "real_model": "explicit opt-in only (--reduction-adapter real-model --allow-real-reduction + external config)",
+      "fail_closed": "requesting real-model without backend opt-in returns 400 REAL_REDUCTION_NOT_AUTHORIZED before run directory creation; no run dir/artifacts",
+      "no_silent_fallback": "selected real-model run fails on real-call error (e.g. HTTP 500), never silently falls back to mock; mock runs never use real adapter",
+      "invalid_value": "API 422 / service 400 INVALID_REDUCTION_ADAPTER",
+      "provider_redaction": "health shows provider=external-config + model name only; provider entry name / credentials / base_url / Authorization never enter frontend, request.json, manifest, runs, artifacts or receipts"
+    },
+    "health_fields_added": [
+      "reduction_mode_default",
+      "reduction_real_model_available",
+      "reduction_modes_available",
+      "reduction_per_run_selectable",
+      "reduction_selection_policy"
+    ],
+    "run_view_field": "reduction={requested,effective,selection,default/mock,model,label} (legacy manifests derive selection='legacy')",
+    "ui": {
+      "upload_page": [
+        "health reducer line",
+        "per-runReducer mode selector (default mock; real-model disabled unless available)",
+        "always sends explicit reduction_adapter",
+        "created-run reducer pill/fact"
+      ],
+      "run_detail_page": [
+        "REDUCER pill",
+        "reducer.mode/requested/selection/model flags",
+        "05 health reducer facts",
+        "candidate source note + dynamic MOCK/REAL-MODEL pill"
+      ]
+    },
+    "read_only_ui_acceptance": {
+      "reuses": "runs/lt21_real_ds_5556_v4",
+      "new_runs_created": 0,
+      "device_used": false,
+      "health_ok": true,
+      "v4_reduction_label": "real-model · deepseek-chat",
+      "v4_selection": "legacy",
+      "provider_leak_found": false,
+      "evidence": [
+        "web/docs/verify/lt22_ui_acceptance.json",
+        "web/docs/verify/lt22_readonly_api_evidence.json",
+        "web/docs/verify/lt22_upload_desktop.png",
+        "web/docs/verify/lt22_run_v4_desktop.png"
+      ]
+    },
+    "prior_change_baseline_note": "platform/device/device_replay.py, platform/device/clean_reset_binding.py, platform/backend/local_replay_adapter.py were changed earlier by authorized LT-20/LT-20C 5556 adaptation; LT-22 revision-4 current baseline uses current hashes while historical LT-15E manifest keeps old hashes."
+  },
+  "final_dist": {
+    "schema": "llm-tr-lt22-build-record-1",
+    "task": "LT-22",
+    "captured_at": "2026-12-22T17:20:31+08:00",
+    "file_count": 16,
+    "bytes": 393201,
+    "fingerprint_sha256": "ea95785275e27d813ce98596d32bd385acef628a0aaddfb902cfe65b4de062b3",
+    "fingerprint_rule": "sha256 over sorted lines path<TAB>sha256<TAB>bytes + LF",
+    "manifest_path": "web/docs/verify/lt22_file_hashes.json",
+    "build_record_path": "web/docs/verify/lt22_build_record.json",
+    "verified_from_disk": true,
+    "previous_dist_v2": {
+      "file_count": 15,
+      "bytes": 387341,
+      "fingerprint_sha256": "8d946646d945f839dd3febd9dfc6bbf8737896b6d84c449d2e55dc635d1b12e0",
+      "backup_dir": "web/dist.bak_lt22_pre_20261222_dist"
+    }
+  },
+  "tests": {
+    "backend": {
+      "modules": 10,
+      "tests_run": 201,
+      "result": "OK",
+      "includes": [
+        "prior 7-suite 150 OK",
+        "tests.test_platform_lt22_per_run_selection 9 OK"
+      ]
+    },
+    "frontend_node": {
+      "files": [
+        "web/tests/reducer.test.mjs",
+        "web/tests/replay.test.mjs"
+      ],
+      "tests": 16,
+      "pass": 16,
+      "fail": 0
+    },
+    "web_python": {
+      "modules": 6,
+      "tests_run": 43,
+      "result": "OK",
+      "hash_baseline": "web/docs/verify/lt22_file_hashes.json",
+      "hash_baseline_revision": 4,
+      "hash_baseline_entries": 367,
+      "mismatches": 0
+    },
+    "record": "web/docs/verify/lt22_regression.json"
+  },
+  "run_directory_count": 46,
+  "known_boundaries": [
+    "Only DeepSeek used this round; Qwen not integrated / not used (deferred until DS path verified)",
+    "LT-22 did not create new real runs; only reused LT-21 v4 evidence for read-only UI acceptance",
+    "LT-21 v1/v2 preserved immutable; root manifest real_model_called overwritten pre-fix; real calls proven by reducer_model_call.json + manifest.mock=false",
+    "LT-21B / LT-21C fixed; v3/v4 post-fix; v4 final evidence",
+    "Historical LT-14/LT-17/LT-15E/LT-17B manifests immutable; old 15-file web/dist preserved in web/dist.bak_lt22_pre_20261222_dist",
+    "LT-20/LT-20C 5556 adaptation had changed device_replay.py, clean_reset_binding.py, local_replay_adapter.py before LT-22; revision-4 baseline aligns current hashes, historical hashes remain in old manifests",
+    "provider entry name / credentials / base_url / Authorization not written to frontend, runs, request/manifest, receipts",
+    "runs directory count 46 on disk (includes __device dirs and LT-20/LT-21 additions); historical runs not rewritten"
+  ],
+  "external_baseline": [
+    {
+      "path": "D:\\KEA\\v1.0.3\\Kea2\\Reducer_kea\\version_8.1\\Replayer_Mode1.py",
+      "role": "frozen Replayer v8.1 baseline (outside project root)",
+      "bytes": 163533,
+      "sha256": "eb226d009e52246fddbe06ea5362b9dca6b8d62e0362b912c0eac4321e7ae39b"
+    }
+  ],
+  "excluded_from_evidence": [
+    {
+      "path": ".runs.llm-tr-backend.lock",
+      "bytes": 451,
+      "sha256": "123eb720527976cf7177d41f216fbb91d627b2efca3200e7a434625aba0b9e4f",
+      "reason": "运行锁文本，OS 锁已释放（后端已停止）；不作为 run 证据"
+    }
+  ],
+  "artifact_count": 104,
+  "artifacts": [
+    {
+      "path": "docs/LLM-TR_10日成果报告_v1.md",
+      "category": "historical_preserved",
+      "bytes": 12257,
+      "sha256": "7da8c841fff4cba49775d5176294ac540da2ee21e02bb81269c01000d42437ff"
+    },
+    {
+      "path": "docs/LLM-TR_10日成果报告_v2.md",
+      "category": "historical_preserved",
+      "bytes": 13486,
+      "sha256": "35dbcd4225d4647d2277b23973a65bd6698f2ccf18a4b4c139ec3979ae1ac155"
+    },
+    {
+      "path": "docs/LLM-TR_10日成果报告_v3.md",
+      "category": "final_document",
+      "bytes": 15839,
+      "sha256": "ed8d31da6cf53395bd52f6bfa72cef21937cfebf432a369718a66ab25a89a6d2"
+    },
+    {
+      "path": "docs/LLM-TR_10日最终冻结清单_v1.json",
+      "category": "historical_preserved",
+      "bytes": 29565,
+      "sha256": "2e2b871785e3e795134f936a204f01ca216e204f5f2ffd44f041960705480163"
+    },
+    {
+      "path": "docs/LLM-TR_10日最终冻结清单_v2.json",
+      "category": "historical_preserved",
+      "bytes": 45942,
+      "sha256": "88d3f46266ea888305bbde186041131d1a29564f8bfee60f0692a1a6e23a571d"
+    },
+    {
+      "path": "platform/LT-21_REAL_DS_5556_EVIDENCE.json",
+      "category": "lt21_documentation_evidence",
+      "bytes": 28552,
+      "sha256": "f4b25dbc7a4842dfc66d0ec66e310667dd195aaa8b6c12df801327e391e44626"
+    },
+    {
+      "path": "platform/LT-21_REAL_DS_5556_RECEIPT.md",
+      "category": "lt21_documentation_evidence",
+      "bytes": 11384,
+      "sha256": "d7b20c1e9c80bd8e2439cc0d1fbec7f7d1af5460905a569042e8d9df0347e77a"
+    },
+    {
+      "path": "platform/LT-22_BACKUP_RECORD.json",
+      "category": "lt22_documentation_evidence_or_history",
+      "bytes": 15189,
+      "sha256": "edad34514135c1b0221635cb5cc0d7381054b33b885057663bb4c7a76f1f2124"
+    },
+    {
+      "path": "platform/LT-22_WEB_UI_REDUCTION_RECEIPT.md",
+      "category": "lt22_documentation_evidence_or_history",
+      "bytes": 16762,
+      "sha256": "01baa6fb6f004cad28bcb8ab1d263ee39a531f4362b9f7cf411b044fa630f5ff"
+    },
+    {
+      "path": "platform/backend/LT-21_BACKUP_RECORD.json",
+      "category": "lt21_documentation_evidence",
+      "bytes": 10763,
+      "sha256": "eda3776cb51f60f749aa035a0df28ebe12d9ae0c758c0228562f23d0b041a378"
+    },
+    {
+      "path": "platform/backend/README.md",
+      "category": "lt22_documentation",
+      "bytes": 180455,
+      "sha256": "4c324eff2d03bbedf9be57d61d8c0631be503f5e0fc7adb7ef70c542c49d20ca"
+    },
+    {
+      "path": "platform/backend/README.md.bak_lt22_pre_20261222_backend_readme",
+      "category": "lt22_backup",
+      "bytes": 178326,
+      "sha256": "60db4af4703a7340bb161f149fabe39392ab99bee3434d5c81b0ca85cf59f4ca"
+    },
+    {
+      "path": "platform/backend/api.py",
+      "category": "lt22_backend_code",
+      "bytes": 41171,
+      "sha256": "937ad77cc2f7aa4c2e1cb7f9df8e2ba2ae4f8aebea2e3c3f1cc876b8d8a5b712"
+    },
+    {
+      "path": "platform/backend/api.py.bak_lt22_pre_20261222_api",
+      "category": "lt22_backup",
+      "bytes": 40197,
+      "sha256": "f41bc3e4ea9ee0d6d6487a0db70113e9586fd4a4db7943420de3574352932f05"
+    },
+    {
+      "path": "platform/backend/llm_model_adapter.py",
+      "category": "lt21_backend_code",
+      "bytes": 31132,
+      "sha256": "a8724d2708be97cd684b056b040834c247c880e8e01ed294203c68c3164f05e0"
+    },
+    {
+      "path": "platform/backend/local_replay_adapter.py",
+      "category": "lt22_rebaselined_prior_change_context",
+      "bytes": 56575,
+      "sha256": "b9de09e487c6b07a8e16482c10cea876a5f30a38ce32dbbed778a06812c59546"
+    },
+    {
+      "path": "platform/backend/reducer.py",
+      "category": "lt21_backend_code",
+      "bytes": 68186,
+      "sha256": "a1881517151f1a400d85535d3e2d555752e2fbf3b4c5621fb1f00c9d303d5671"
+    },
+    {
+      "path": "platform/backend/run_service.py",
+      "category": "lt22_backend_code",
+      "bytes": 152961,
+      "sha256": "7a7b1f8a7ce98bd7ad0cc25d2742c2712a345c4f1f2184c96ecb106ad3da4854"
+    },
+    {
+      "path": "platform/backend/run_service.py.bak_lt22_pre_20261222_run_service",
+      "category": "lt22_backup",
+      "bytes": 147677,
+      "sha256": "f118452d07921fd1f15b567c1518e021c2fee267a69bfc8d6e07f36ecab330e1"
+    },
+    {
+      "path": "platform/device/LT-20_5556_ADAPTATION_RECEIPT.md",
+      "category": "lt22_rebaselined_prior_change_context",
+      "bytes": 4864,
+      "sha256": "b32b7765b2e71bc3c58ee85603dbae545226ae8ca382036f102fa09a393d1dba"
+    },
+    {
+      "path": "platform/device/clean_reset_binding.py",
+      "category": "lt22_rebaselined_prior_change_context",
+      "bytes": 12739,
+      "sha256": "35920908d71cad69746fe4f97cb4763f61fe4959544e0560685afd35b29d328c"
+    },
+    {
+      "path": "platform/device/device_replay.py",
+      "category": "lt22_rebaselined_prior_change_context",
+      "bytes": 119811,
+      "sha256": "4e62eba9ef174f0e25d6066439e2cf94e9c0f054ccd5ba05ebcee1c6a84779ca"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_smoke_v1/manifest.json",
+      "category": "lt21_run_evidence",
+      "bytes": 57114,
+      "sha256": "187753a590b78701ab2cfa634e3c60ca39fbbcf32ebf6e3c2c516a592c109f0b"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_smoke_v1/reducer_model_call.json",
+      "category": "lt21_run_evidence",
+      "bytes": 2155,
+      "sha256": "977f7f5873647271a5af70813118784e5ece51f06bb6bd244624e60515dd1d28"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_smoke_v1/replay-result-1.json",
+      "category": "lt21_run_evidence",
+      "bytes": 12333,
+      "sha256": "10b56afcaaa72b7e9c8cf4e849bd480c414fc2c09b3e84555c3589579cd8c011"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_smoke_v1/replay/candidate.jsonl",
+      "category": "lt21_run_evidence",
+      "bytes": 1472,
+      "sha256": "93f177068690a86911018218991f0e985644ca3825fd93f1a12b0e7952ba4f00"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_smoke_v1/replay/oracle_result.json",
+      "category": "lt21_run_evidence",
+      "bytes": 11406,
+      "sha256": "9fb6e89bdebcc051bff0cf74dc84850c1ef0715b52e349878c4f2c16c10f47b8"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_v2/manifest.json",
+      "category": "lt21_run_evidence",
+      "bytes": 56486,
+      "sha256": "2c0a341736ad90c4063b55938c70dd79645b251df41fd0c06aee999e14bd79a7"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_v2/reducer_model_call.json",
+      "category": "lt21_run_evidence",
+      "bytes": 2155,
+      "sha256": "daf61016e82e2558ecde9a07ae43c4bf26efd403328e6caffbe26ebc8f90b478"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_v2/replay-result-1.json",
+      "category": "lt21_run_evidence",
+      "bytes": 12321,
+      "sha256": "2729fff03938e8dae02686762ee08a3e1d51468711ff54887472621958d0f5a6"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_v2/replay/candidate.jsonl",
+      "category": "lt21_run_evidence",
+      "bytes": 1472,
+      "sha256": "93f177068690a86911018218991f0e985644ca3825fd93f1a12b0e7952ba4f00"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_v2/replay/oracle_result.json",
+      "category": "lt21_run_evidence",
+      "bytes": 11394,
+      "sha256": "219b866f9100bfc368d53af8f283e78cde765facf6820db6ab37c23283b377fd"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_v3/manifest.json",
+      "category": "lt21_run_evidence",
+      "bytes": 56495,
+      "sha256": "52087be7f8bd1e1567dd5ff05270963179fd3d894ed0762736fc697124534c30"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_v3/reducer_model_call.json",
+      "category": "lt21_run_evidence",
+      "bytes": 2155,
+      "sha256": "f1362b4986e98015cb39ae07cee2e6eff7346722e0b13e827ad87117eb928552"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_v3/replay-result-1.json",
+      "category": "lt21_run_evidence",
+      "bytes": 12321,
+      "sha256": "6d428de08e0cea36cb28297d3276c7fa338ab7933f39bf7c5959b7b8e42cd72c"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_v3/replay/candidate.jsonl",
+      "category": "lt21_run_evidence",
+      "bytes": 1472,
+      "sha256": "93f177068690a86911018218991f0e985644ca3825fd93f1a12b0e7952ba4f00"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_v3/replay/oracle_result.json",
+      "category": "lt21_run_evidence",
+      "bytes": 11393,
+      "sha256": "127b9a5a96ed8ceede960735a02b37c8dcdd93dbb3ab5a9e307a84fdcd16af09"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_v4/manifest.json",
+      "category": "lt21_run_evidence",
+      "bytes": 56510,
+      "sha256": "51179e816a96ca5f4fd4a087b43d5f3d3f50e3d4392d2e82eceacc6a1926456f"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_v4/reducer_model_call.json",
+      "category": "lt21_run_evidence",
+      "bytes": 2155,
+      "sha256": "be1dffaec175a5219939ce10e347544798e27e145b6e9c6e714f20285901bf07"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_v4/replay-result-1.json",
+      "category": "lt21_run_evidence",
+      "bytes": 12321,
+      "sha256": "4d59c8b7da31f6e35d815ad4be9861698462d9aaa8dd9e0d20142a313e1d9671"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_v4/replay/candidate.jsonl",
+      "category": "lt21_run_evidence",
+      "bytes": 1472,
+      "sha256": "93f177068690a86911018218991f0e985644ca3825fd93f1a12b0e7952ba4f00"
+    },
+    {
+      "path": "runs/lt21_real_ds_5556_v4/replay/oracle_result.json",
+      "category": "lt21_run_evidence",
+      "bytes": 11394,
+      "sha256": "2576331da64f1aa1a34738e9c75c3b5a83d91e4f4d06dd1a9b322e780e5b2a11"
+    },
+    {
+      "path": "tests/test_platform_lt16a_llm_adapter.py",
+      "category": "lt22_tests",
+      "bytes": 61032,
+      "sha256": "ea4bd47209c20e606b71ea25908eaa796cf25b4350a31bea1bf1be7d9015ef96"
+    },
+    {
+      "path": "tests/test_platform_lt16a_llm_adapter.py.bak_lt22_pre_20261222_lt16a_tests",
+      "category": "lt22_backup",
+      "bytes": 60897,
+      "sha256": "edfc3d17ee8bd9148b3aafe0740ea4a2800df85ea5d9b99a56e4c04ac1bef99f"
+    },
+    {
+      "path": "tests/test_platform_lt21_real_reduction.py",
+      "category": "lt22_tests",
+      "bytes": 30718,
+      "sha256": "d1babc633cf373a68a7e38f4be6df727d8a1dd43021f2cd767665ff4d1fcf354"
+    },
+    {
+      "path": "tests/test_platform_lt21_real_reduction.py.bak_lt22_pre_20261222_lt21_tests",
+      "category": "lt22_backup",
+      "bytes": 30590,
+      "sha256": "605a00632c95816fb3cf02202b3f3192a31bfa00a9c20aabf96c908841072d8f"
+    },
+    {
+      "path": "tests/test_platform_lt22_per_run_selection.py",
+      "category": "lt22_tests",
+      "bytes": 16992,
+      "sha256": "73f97a585b3690eef9aaa528b75782550cb9c3e1985c58b6145298bc6f85496d"
+    },
+    {
+      "path": "tests/test_web_lt14.py",
+      "category": "lt22_web_guard_tests",
+      "bytes": 34034,
+      "sha256": "4217b951e3393849e2130c57ee0e64b7b1ec62a0eefa25565fbf8cb2e46e1167"
+    },
+    {
+      "path": "tests/test_web_lt14.py.bak_lt22_pre_20261222_test_web_lt14",
+      "category": "lt22_backup",
+      "bytes": 32379,
+      "sha256": "56f6bcca68e5cd393da0333b8c107483fbb1403330f1c3136a800474417a3b32"
+    },
+    {
+      "path": "tests/test_web_lt15e.py",
+      "category": "lt22_web_guard_tests",
+      "bytes": 20440,
+      "sha256": "9ac104f99cd84d020deaf31b4e9b49595be401cb82e54e5071b52ca477dabdfe"
+    },
+    {
+      "path": "tests/test_web_lt15e.py.bak_lt22_pre_20261222_test_web_lt15e",
+      "category": "lt22_backup",
+      "bytes": 19908,
+      "sha256": "d796bcae0e4053f31bf1dcc4175258952acb05afb2736a9742eaef1440305852"
+    },
+    {
+      "path": "tests/test_web_lt17b.py",
+      "category": "lt22_web_guard_tests",
+      "bytes": 23073,
+      "sha256": "00aee3d446873575341d473345f56315906729f4d00f3591ae6475c8d210a648"
+    },
+    {
+      "path": "tests/test_web_lt17b.py.bak_lt22_pre_20261222_test_web_lt17b",
+      "category": "lt22_backup",
+      "bytes": 19085,
+      "sha256": "a7e89ac6385d74fc539101d78d3a1bd35b1551950b3f5ca7855286e10bda72e7"
+    },
+    {
+      "path": "web/README.md",
+      "category": "documentation",
+      "bytes": 32107,
+      "sha256": "f5348eeb35946a404292ea2994890f96bdf1b7b40d2ffba6c2b4e32863e6fbc0"
+    },
+    {
+      "path": "web/README.md.bak_lt22_pre_20261222_web_readme",
+      "category": "lt22_backup",
+      "bytes": 32107,
+      "sha256": "f5348eeb35946a404292ea2994890f96bdf1b7b40d2ffba6c2b4e32863e6fbc0"
+    },
+    {
+      "path": "web/dist.bak_lt22_pre_20261222_dist/assets/detail-BshoTfcF.css",
+      "category": "lt22_web_dist_backup",
+      "bytes": 26819,
+      "sha256": "a1ff29e191697f646c29569f15d4f2c4174b0df5206e4498da4a534358e64cf5"
+    },
+    {
+      "path": "web/dist.bak_lt22_pre_20261222_dist/assets/format-Cwft5FgO.css",
+      "category": "lt22_web_dist_backup",
+      "bytes": 2962,
+      "sha256": "14a65fc8ee6aba79482d841efabc38e619301962240d66b75ca5f4fbc40a826c"
+    },
+    {
+      "path": "web/dist.bak_lt22_pre_20261222_dist/assets/format.CfWBB5Io.js",
+      "category": "lt22_web_dist_backup",
+      "bytes": 8448,
+      "sha256": "3e1c1bdbd589d4bfcf157217f57974cfdf84b79cdb8e33fafc14bb188f415b98"
+    },
+    {
+      "path": "web/dist.bak_lt22_pre_20261222_dist/assets/index-B9UsAIX4.css",
+      "category": "lt22_web_dist_backup",
+      "bytes": 14910,
+      "sha256": "045f1adf9115f000b2aea457b742da49fef64fb572b24caa3e4ebd0827cc2235"
+    },
+    {
+      "path": "web/dist.bak_lt22_pre_20261222_dist/assets/index-DoA8drdR.css",
+      "category": "lt22_web_dist_backup",
+      "bytes": 10894,
+      "sha256": "53db9b759e40b22dcc930646b8c40944abd2564a3ebc91a8c88cd01069b8b56d"
+    },
+    {
+      "path": "web/dist.bak_lt22_pre_20261222_dist/assets/index-F6wkKjH4.js",
+      "category": "lt22_web_dist_backup",
+      "bytes": 177867,
+      "sha256": "9313d9e580f067fbb826a9a65ed3352b0b54e00f432fa6b4448e01d92c15e51d"
+    },
+    {
+      "path": "web/dist.bak_lt22_pre_20261222_dist/assets/pages-index-index.CDbqji2V.js",
+      "category": "lt22_web_dist_backup",
+      "bytes": 28702,
+      "sha256": "edf6274aa182444f35eaea063a61b735aa8fe252b7cf875e021b301db4937e5c"
+    },
+    {
+      "path": "web/dist.bak_lt22_pre_20261222_dist/assets/pages-runs-detail.CH53w4Hh.js",
+      "category": "lt22_web_dist_backup",
+      "bytes": 68580,
+      "sha256": "1eff5f70697a25350479dab89caf3c918b46d2ddde93427aa522422638501674"
+    },
+    {
+      "path": "web/dist.bak_lt22_pre_20261222_dist/assets/pages-runs-runs.D4uowZvh.js",
+      "category": "lt22_web_dist_backup",
+      "bytes": 10891,
+      "sha256": "c60d0fe94922faf23a96cd463fcce12a3f8bfae3d4df789a79bee3bfaa4c9106"
+    },
+    {
+      "path": "web/dist.bak_lt22_pre_20261222_dist/assets/replay-AHVrISyg.css",
+      "category": "lt22_web_dist_backup",
+      "bytes": 2171,
+      "sha256": "fb956b9a89431b1947a2f72b5bcbf6eade025ec6aac51dfd01f5c7c86ad3aa99"
+    },
+    {
+      "path": "web/dist.bak_lt22_pre_20261222_dist/assets/replay.t6L_tPnP.js",
+      "category": "lt22_web_dist_backup",
+      "bytes": 19751,
+      "sha256": "93e80370b6f0d9bf0bf3dd3418b998c9f96a6298ad8d87c0a6535bf7c3252d8a"
+    },
+    {
+      "path": "web/dist.bak_lt22_pre_20261222_dist/assets/runs-BqDfW_7V.css",
+      "category": "lt22_web_dist_backup",
+      "bytes": 5442,
+      "sha256": "517d5a0c02fb91efaa0a14e1628809e3bb905c6b05191fcddaee94f645fd1afa"
+    },
+    {
+      "path": "web/dist.bak_lt22_pre_20261222_dist/assets/uni.3b2e2681.css",
+      "category": "lt22_web_dist_backup",
+      "bytes": 8569,
+      "sha256": "3b2e26810f0ed48ee57d34ad4239f3ef7b08072adabbed020e03cfa70d605dbd"
+    },
+    {
+      "path": "web/dist.bak_lt22_pre_20261222_dist/index.html",
+      "category": "lt22_web_dist_backup",
+      "bytes": 988,
+      "sha256": "642fafd013e5d91f166fd430c02f37e6f3b08b93f5e7b875d3bb9b95b35831b3"
+    },
+    {
+      "path": "web/dist.bak_lt22_pre_20261222_dist/static/favicon.svg",
+      "category": "lt22_web_dist_backup",
+      "bytes": 347,
+      "sha256": "53e381140200bdfafc792cdc0cd25e45317da7bc4cd84c60586c45ba61d65d75"
+    },
+    {
+      "path": "web/dist/assets/detail-BaGZcfJ_.css",
+      "category": "lt22_web_dist",
+      "bytes": 26819,
+      "sha256": "d149347f3910f65b1f07156ffa7923b0b49d8661cb535153bfe5089d869faeda"
+    },
+    {
+      "path": "web/dist/assets/format-Cwft5FgO.css",
+      "category": "lt22_web_dist",
+      "bytes": 2962,
+      "sha256": "14a65fc8ee6aba79482d841efabc38e619301962240d66b75ca5f4fbc40a826c"
+    },
+    {
+      "path": "web/dist/assets/format.DQWUrf7X.js",
+      "category": "lt22_web_dist",
+      "bytes": 8443,
+      "sha256": "89338f04ac84fb4f720afd354390f009213b33cb272106756e01c1ee81dd6ade"
+    },
+    {
+      "path": "web/dist/assets/index-BeVdGUty.css",
+      "category": "lt22_web_dist",
+      "bytes": 15065,
+      "sha256": "9bddb457026e415c01dd85f6821fa73b66325fbdc1703c2171b7136fec30e4e1"
+    },
+    {
+      "path": "web/dist/assets/index-DoA8drdR.css",
+      "category": "lt22_web_dist",
+      "bytes": 10894,
+      "sha256": "53db9b759e40b22dcc930646b8c40944abd2564a3ebc91a8c88cd01069b8b56d"
+    },
+    {
+      "path": "web/dist/assets/index-a1WKovW0.js",
+      "category": "lt22_web_dist",
+      "bytes": 177909,
+      "sha256": "ae765884d286c84ecf9db7363c6b320f66c99a229045827844c6ce5a8d7fb7ad"
+    },
+    {
+      "path": "web/dist/assets/pages-index-index.BlsFT_X4.js",
+      "category": "lt22_web_dist",
+      "bytes": 30724,
+      "sha256": "a0781460e0dbef3788af5fdf94d9282372d9d754ae7c26cb6ddae6a170c7cf1c"
+    },
+    {
+      "path": "web/dist/assets/pages-runs-detail.CFKxpWFG.js",
+      "category": "lt22_web_dist",
+      "bytes": 70979,
+      "sha256": "ab8edd1c2c27fa27eda5438190e4dda4ea5a701a14a24c6a421720c461cbaf85"
+    },
+    {
+      "path": "web/dist/assets/pages-runs-runs.SJeW7M1D.js",
+      "category": "lt22_web_dist",
+      "bytes": 10881,
+      "sha256": "fd76ba5d612197776b9b4e71496fa7172983ea6371de0fd1b79084ff1961477e"
+    },
+    {
+      "path": "web/dist/assets/reducer.ZsgFkD5g.js",
+      "category": "lt22_web_dist",
+      "bytes": 1257,
+      "sha256": "91d75e2cfafd9afd19ee7aa13b295e2ff59b338701fc3637f341220f5b0cf30a"
+    },
+    {
+      "path": "web/dist/assets/replay-AHVrISyg.css",
+      "category": "lt22_web_dist",
+      "bytes": 2171,
+      "sha256": "fb956b9a89431b1947a2f72b5bcbf6eade025ec6aac51dfd01f5c7c86ad3aa99"
+    },
+    {
+      "path": "web/dist/assets/replay.C7YKMIWy.js",
+      "category": "lt22_web_dist",
+      "bytes": 19751,
+      "sha256": "6a74c651466893ff7130eaf0293b1223235505da76fd6f89c97d5657f2dfc1f2"
+    },
+    {
+      "path": "web/dist/assets/runs-BqDfW_7V.css",
+      "category": "lt22_web_dist",
+      "bytes": 5442,
+      "sha256": "517d5a0c02fb91efaa0a14e1628809e3bb905c6b05191fcddaee94f645fd1afa"
+    },
+    {
+      "path": "web/dist/assets/uni.3b2e2681.css",
+      "category": "lt22_web_dist",
+      "bytes": 8569,
+      "sha256": "3b2e26810f0ed48ee57d34ad4239f3ef7b08072adabbed020e03cfa70d605dbd"
+    },
+    {
+      "path": "web/dist/index.html",
+      "category": "lt22_web_dist",
+      "bytes": 988,
+      "sha256": "95b57cd4c97013f7e6d15f4ba0692a1839d499df29138fffcad29ed9778654b4"
+    },
+    {
+      "path": "web/dist/static/favicon.svg",
+      "category": "lt22_web_dist",
+      "bytes": 347,
+      "sha256": "53e381140200bdfafc792cdc0cd25e45317da7bc4cd84c60586c45ba61d65d75"
+    },
+    {
+      "path": "web/docs/verify/lt14_file_hashes.json",
+      "category": "lt22_documentation_evidence_or_history",
+      "bytes": 34010,
+      "sha256": "ab683656e52af97a931b43b4bdbc9f50bcbe064fd4f7012cf0e7d42ff5574bfa"
+    },
+    {
+      "path": "web/docs/verify/lt15e_file_hashes.json",
+      "category": "lt22_documentation_evidence_or_history",
+      "bytes": 39606,
+      "sha256": "3d8b8aa70bb012973294d4119532d1e0c58ded7278adbc48a5c8ee58feb7233b"
+    },
+    {
+      "path": "web/docs/verify/lt17_file_hashes.json",
+      "category": "lt22_documentation_evidence_or_history",
+      "bytes": 40638,
+      "sha256": "60296d698867c98beafb397ea286367cde2eac02ff911ddcc38d31e92e9290e4"
+    },
+    {
+      "path": "web/docs/verify/lt17b_file_hashes.json",
+      "category": "lt22_documentation_evidence_or_history",
+      "bytes": 101628,
+      "sha256": "ea845a80e9791430920b732eb28de2af522841bd38f94fc2a65ff10a55857635"
+    },
+    {
+      "path": "web/docs/verify/lt22_backup_record.json",
+      "category": "lt22_documentation_evidence_or_history",
+      "bytes": 15189,
+      "sha256": "edad34514135c1b0221635cb5cc0d7381054b33b885057663bb4c7a76f1f2124"
+    },
+    {
+      "path": "web/docs/verify/lt22_build_record.json",
+      "category": "lt22_documentation_evidence_or_history",
+      "bytes": 9759,
+      "sha256": "77d36f70a39fd448f1b55b78fa9bb3eaac81df9f604251e4ac0c42c32fb0b219"
+    },
+    {
+      "path": "web/docs/verify/lt22_file_hashes.json",
+      "category": "lt22_documentation_evidence_or_history",
+      "bytes": 98549,
+      "sha256": "5de41d5bb8286791b69944330a7db9377edf427b95372533471f85d4fd45002a"
+    },
+    {
+      "path": "web/docs/verify/lt22_readonly_api_evidence.json",
+      "category": "lt22_documentation_evidence_or_history",
+      "bytes": 2565,
+      "sha256": "9c1ac8051ca9abcaa4b1e13801c07b9ea97e82d56e49fe0c87a4574a59eea72a"
+    },
+    {
+      "path": "web/docs/verify/lt22_regression.json",
+      "category": "lt22_documentation_evidence_or_history",
+      "bytes": 2609,
+      "sha256": "10d5112c46e22fb36284f353dec84a81250a5cf83f7bf08e7cec55a9af24f9a4"
+    },
+    {
+      "path": "web/docs/verify/lt22_run_v4_desktop.png",
+      "category": "lt22_documentation_evidence_or_history",
+      "bytes": 244727,
+      "sha256": "ffcc94baae3224bf84c86fc1694633e7de7bbec69c92a9151c4b9a4bebe75962"
+    },
+    {
+      "path": "web/docs/verify/lt22_ui_acceptance.json",
+      "category": "lt22_documentation_evidence_or_history",
+      "bytes": 6951,
+      "sha256": "926518c66ead560523ef8acf11b9464fa62d6944e1285d066126a4b11046f6f7"
+    },
+    {
+      "path": "web/docs/verify/lt22_upload_desktop.png",
+      "category": "lt22_documentation_evidence_or_history",
+      "bytes": 323819,
+      "sha256": "8ccd81b6f0731e947daec0488b410b0f724ee0a4f5862da47624d421b0290a78"
+    },
+    {
+      "path": "web/src/pages/index/index.vue",
+      "category": "lt22_web_code",
+      "bytes": 54635,
+      "sha256": "39db5c29807ac448808eb449d451ef33383d525cfe29532901ca4e416bf524e9"
+    },
+    {
+      "path": "web/src/pages/index/index.vue.bak_lt22_pre_20261222_index_vue",
+      "category": "lt22_backup",
+      "bytes": 51835,
+      "sha256": "2a2b24e3ad20e64ed45c6e66bc3f3267303348d90227c691c13d2bd3d312da76"
+    },
+    {
+      "path": "web/src/pages/runs/detail.vue",
+      "category": "lt22_web_code",
+      "bytes": 111889,
+      "sha256": "37527baabdf0c5b0d7b691b1ff9802e4acf0cf30444aca86c87141a3a2074c65"
+    },
+    {
+      "path": "web/src/pages/runs/detail.vue.bak_lt22_pre_20261222_detail_vue",
+      "category": "lt22_backup",
+      "bytes": 109543,
+      "sha256": "022813585f09c1e62cf97c22dbf4b5f901163b7b93719039c8f4f2c6a3c5c806"
+    },
+    {
+      "path": "web/src/utils/reducer.js",
+      "category": "lt22_web_code",
+      "bytes": 2631,
+      "sha256": "c990df6e0b894d7892f49f4e16e3ae2b220a895f3d1486d806f1560f5b36a121"
+    },
+    {
+      "path": "web/tests/reducer.test.mjs",
+      "category": "lt22_web_tests",
+      "bytes": 4197,
+      "sha256": "90933bbbfc37c4980084f231bb3aa58fd47fc1ba9be86b311ccf8bfffac420e5"
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+{
+ "schema": "llm-tr-lt16b-file-hashes-1",
+ "task": "LT-WO-16B — two authorized real LLM reducer calls",
+ "generated_at": "2026-12-18T15:25:25+08:00",
+ "status": "PASS — 2/2 calls; A valid 6-event keep, B valid 3-anchor keep; no retry/fallback/substitution; D10 mapping explicit (multi-model D10-3 satisfied; Oracle D10-5 not addressed by model results)",
+ "self_hash_exemption": "LT-WO-16B_FILE_HASHES.json cannot contain its own hash; its bytes/MD5/SHA-256 are reported in the final handoff message. Receipt and evidence are hashed here.",
+ "authorization_and_execution": {
+  "model_a": {
+   "model": "deepseek-v4.1-flash-1214",
+   "calls_allowed": 1,
+   "calls_made": 1,
+   "run_id": "lt16b_model_a_v1"
+  },
+  "model_b": {
+   "model": "qwen-max",
+   "calls_allowed": 1,
+   "calls_made": 1,
+   "run_id": "lt16b_model_b_v1"
+  },
+  "max_total_calls": 2,
+  "total_calls_made": 2,
+  "retries": 0,
+  "fallbacks": 0,
+  "substitutions": 0,
+  "order": "A then B",
+  "temperature": 0.0,
+  "max_tokens": 4096,
+  "timeout_seconds": 180.0,
+  "provider_entry_label_recorded": false,
+  "provider_entry_used_only_for_command_selection": true,
+  "secrets_endpoint_auth_headers_error_bodies_config_raw_recorded": false
+ },
+ "runs": {
+  "runs/lt16b_model_a_v1": {
+   "files_count": 5,
+   "files": {
+    "candidate_keep.json": {
+     "bytes": 1662,
+     "md5": "20348d4be23e341b5635c69cfc62e22d",
+     "sha256": "23dd8649cea46783eb2975277990223cc34f92753c66c2a17e1fbb753aa13b20"
+    },
+    "reducer_model_call.json": {
+     "bytes": 2189,
+     "md5": "4e3989c22c599732483362d4ce49cd82",
+     "sha256": "19cd089cdcae21ac7303fc9f6480763a8e2ae264ddfaa1a79ecf560a2d7a98f0"
+    },
+    "reducer_prompt.txt": {
+     "bytes": 22683,
+     "md5": "281ee0dfb5c82024a6644b0d2a3a7e44",
+     "sha256": "fb9718c6026a5f669741ed7d144caf9d1f9db2fbe97a67d635d3f4155497b69c"
+    },
+    "reducer_raw_response.txt": {
+     "bytes": 369,
+     "md5": "563b91e25324f5c9df05b0e93c19774b",
+     "sha256": "c95a866d77ea65e039e6f1b4c195df48cad62ea916d570c7fe8238bfc7bdb87b"
+    },
+    "validation.json": {
+     "bytes": 4824,
+     "md5": "e58f6b1c523881af9eed16f0ea05d61b",
+     "sha256": "234af69d0f1c5a28daebfe34ce3695608b4a575fcf03a2105c88f8fd9d1c5721"
+    }
+   },
+   "tree_sha256": "2a4ed64301687e217a00a6722caef9b35bad423c6797f13da362cf868166a3f8",
+   "all_files_leak_clean": true
+  },
+  "runs/lt16b_model_b_v1": {
+   "files_count": 5,
+   "files": {
+    "candidate_keep.json": {
+     "bytes": 1561,
+     "md5": "a4549d2621fb65168d6df432603b3965",
+     "sha256": "167bdb88b338727a701fc14f28f13d14e6693ebeb3504aa1edb651f58a9bb26b"
+    },
+    "reducer_model_call.json": {
+     "bytes": 2131,
+     "md5": "3074c1e191e38a89d6a21cd150f5ceca",
+     "sha256": "dbc9b2b537ca7d9a87410c275e47284088660311dc4b862e07601e4b66b29296"
+    },
+    "reducer_prompt.txt": {
+     "bytes": 22683,
+     "md5": "281ee0dfb5c82024a6644b0d2a3a7e44",
+     "sha256": "fb9718c6026a5f669741ed7d144caf9d1f9db2fbe97a67d635d3f4155497b69c"
+    },
+    "reducer_raw_response.txt": {
+     "bytes": 323,
+     "md5": "cbf707936baf2d03992976025fab719c",
+     "sha256": "707826605b151707a4d5f16b1e2b2a5efc05fbbf35882041819efa9c0888a003"
+    },
+    "validation.json": {
+     "bytes": 4532,
+     "md5": "51341dd6f307b02af9da30e2afc2be49",
+     "sha256": "58a4668179fddc43a306ce8f0d9750b9ab084467a23ee528763afed5bcd66a56"
+    }
+   },
+   "tree_sha256": "80d65a6ac4b0a1b784feb04996d7511d353ff0e5674d7111f4fd2599c2656189",
+   "all_files_leak_clean": true
+  }
+ },
+ "receipt": {
+  "path": "platform/backend/LT-WO-16B_RECEIPT.md",
+  "bytes": 21795,
+  "md5": "d812e29a5508cbc9d1160135a1768890",
+  "sha256": "1f070314a61e29977326de3c7ffcb7dd0b10c0f4672aaca1fb45d91826046fed"
+ },
+ "evidence": {
+  "path": "platform/backend/LT-WO-16B_EVIDENCE.json",
+  "bytes": 36701,
+  "md5": "f7e2eea1cc3a62bb68b9959bfc25ee6e",
+  "sha256": "3f31c479fb2af4c0f0717f327dec8f233571f9413f36a8c4f7e8d1b17fa64521"
+ },
+ "deliverables": {
+  "run_dirs": [
+   "runs/lt16b_model_a_v1",
+   "runs/lt16b_model_b_v1"
+  ],
+  "docs": [
+   "platform/backend/LT-WO-16B_RECEIPT.md",
+   "platform/backend/LT-WO-16B_EVIDENCE.json",
+   "platform/backend/LT-WO-16B_FILE_HASHES.json"
+  ],
+  "run_files": {
+   "runs/lt16b_model_a_v1": [
+    "candidate_keep.json",
+    "reducer_model_call.json",
+    "reducer_prompt.txt",
+    "reducer_raw_response.txt",
+    "validation.json"
+   ],
+   "runs/lt16b_model_b_v1": [
+    "candidate_keep.json",
+    "reducer_model_call.json",
+    "reducer_prompt.txt",
+    "reducer_raw_response.txt",
+    "validation.json"
+   ]
+  },
+  "backups": [],
+  "backups_note": "No existing files were modified by LT-16B; no backups were required."
+ },
+ "code_and_prior_deliverables_unchanged": {
+  "platform/backend/llm_model_adapter.py": {
+   "expected_lt16a_sha256": "a8724d2708be97cd684b056b040834c247c880e8e01ed294203c68c3164f05e0",
+   "current_sha256": "a8724d2708be97cd684b056b040834c247c880e8e01ed294203c68c3164f05e0",
+   "unchanged": true
+  },
+  "platform/backend/reducer.py": {
+   "expected_lt16a_sha256": "a1881517151f1a400d85535d3e2d555752e2fbf3b4c5621fb1f00c9d303d5671",
+   "current_sha256": "a1881517151f1a400d85535d3e2d555752e2fbf3b4c5621fb1f00c9d303d5671",
+   "unchanged": true
+  },
+  "platform/backend/offline_dry_run.py": {
+   "expected_lt16a_sha256": "92aff12ed00afb213bd6441c30681f8ae96f88a31feb914eb4fb001b9fd1a888",
+   "current_sha256": "92aff12ed00afb213bd6441c30681f8ae96f88a31feb914eb4fb001b9fd1a888",
+   "unchanged": true
+  },
+  "platform/backend/run_service.py": {
+   "expected_lt16a_sha256": "97dc995e3f6678a2255d9bb0cae2e02de2fb91a9400e3b585a9eb3f6813d8251",
+   "current_sha256": "97dc995e3f6678a2255d9bb0cae2e02de2fb91a9400e3b585a9eb3f6813d8251",
+   "unchanged": true
+  },
+  "platform/backend/README.md": {
+   "expected_lt16a_sha256": "b808d9bfced64f7dc3dd46c7e7002a6953ad6a3ba19c769e16b123fad8c7592c",
+   "current_sha256": "b808d9bfced64f7dc3dd46c7e7002a6953ad6a3ba19c769e16b123fad8c7592c",
+   "unchanged": true
+  },
+  "tests/test_platform_lt16a_llm_adapter.py": {
+   "expected_lt16a_sha256": "edfc3d17ee8bd9148b3aafe0740ea4a2800df85ea5d9b99a56e4c04ac1bef99f",
+   "current_sha256": "edfc3d17ee8bd9148b3aafe0740ea4a2800df85ea5d9b99a56e4c04ac1bef99f",
+   "unchanged": true
+  },
+  "tests/test_platform_reducer.py": {
+   "expected_lt16a_sha256": "dbd26727b02670b665f255dabc0d8ec875883cbf9a28028fcc5ca9cb7da328b4",
+   "current_sha256": "dbd26727b02670b665f255dabc0d8ec875883cbf9a28028fcc5ca9cb7da328b4",
+   "unchanged": true
+  },
+  "platform/backend/LT-WO-16A_RECEIPT.md": {
+   "expected_lt16a_sha256": "ed37f2cd7462565b04b1c3f04aa4e760591070031d18773091c695307ef6b363",
+   "current_sha256": "ed37f2cd7462565b04b1c3f04aa4e760591070031d18773091c695307ef6b363",
+   "unchanged": true
+  },
+  "platform/backend/LT-WO-16A_EVIDENCE.json": {
+   "expected_lt16a_sha256": "4f5b918529cd2b906085ad2e4f79412841a911dec4aa59714d6f73ca78b59842",
+   "current_sha256": "4f5b918529cd2b906085ad2e4f79412841a911dec4aa59714d6f73ca78b59842",
+   "unchanged": true
+  },
+  "platform/backend/LT-WO-16A_FILE_HASHES.json": {
+   "expected_lt16a_sha256": "6a2e91eeff78c87e15db411b5aa19fa949e8c58af4ede6f087c2f7de14a02b29",
+   "current_sha256": "6a2e91eeff78c87e15db411b5aa19fa949e8c58af4ede6f087c2f7de14a02b29",
+   "unchanged": true
+  }
+ },
+ "results": {
+  "model_a": {
+   "model": "deepseek-v4.1-flash-1214",
+   "keep": [
+    "wiki_rename102_v2-line-000033",
+    "wiki_rename102_v2-line-000034",
+    "wiki_rename102_v2-line-000035",
+    "wiki_rename102_v2-line-000036",
+    "wiki_rename102_v2-line-000037",
+    "wiki_rename102_v2-line-000038"
+   ],
+   "keep_count": 6,
+   "validation_valid": true,
+   "validation_checks_pass": "9/9",
+   "prompt_tokens": 6992,
+   "completion_tokens": 2982,
+   "total_tokens": 9974,
+   "latency_ms": 23510,
+   "http_status": 200,
+   "finish_reason": "stop",
+   "truncated": false,
+   "call_id": "llmcall-08f6beec428f",
+   "response_id": "b6ed4eae-19e9-933d-988e-ca959c8588ed",
+   "tree_sha256": "2a4ed64301687e217a00a6722caef9b35bad423c6797f13da362cf868166a3f8"
+  },
+  "model_b": {
+   "model": "qwen-max",
+   "keep": [
+    "wiki_rename102_v2-line-000033",
+    "wiki_rename102_v2-line-000036",
+    "wiki_rename102_v2-line-000038"
+   ],
+   "keep_count": 3,
+   "validation_valid": true,
+   "validation_checks_pass": "9/9",
+   "prompt_tokens": 7788,
+   "completion_tokens": 99,
+   "total_tokens": 7887,
+   "latency_ms": 4584,
+   "http_status": 200,
+   "finish_reason": "stop",
+   "truncated": false,
+   "call_id": "llmcall-760e21e379f0",
+   "response_id": "chatcmpl-56ec2614-dfee-9884-bd48-8096d79604c6",
+   "tree_sha256": "80d65a6ac4b0a1b784feb04996d7511d353ff0e5674d7111f4fd2599c2656189"
+  },
+  "totals": {
+   "calls": 2,
+   "attempts": 2,
+   "retries": 0,
+   "fallbacks": 0,
+   "prompt_tokens": 14780,
+   "completion_tokens": 3081,
+   "total_tokens": 17861,
+   "latency_ms_sum": 28094,
+   "valid_candidates": 2,
+   "invalid_candidates": 0
+  },
+  "cross_run": {
+   "two_new_runs_only": true,
+   "call_ids_unique": true,
+   "a_before_b": true,
+   "prompt_identical_a_b": true,
+   "graph_identical_a_b": true,
+   "recorded_attempts_total": 2,
+   "commanded_calls": 2,
+   "retries": 0,
+   "fallbacks": 0,
+   "models_distinct": true,
+   "both_http_200": true,
+   "both_valid": true,
+   "keep_sets_differ": true,
+   "a_is_superset_of_b_anchors": true
+  }
+ },
+ "d10_assessment": {
+  "work_plan": "LLM-TR_10个工作日工作计划_v1_20261217.md §4 D10 验收必须逐项回答 (lines 118-126)",
+  "item_3_text": "至少 2 个模型的候选 keep 是否记录 token、耗时、原始响应与校验结果？",
+  "item_3_satisfied_by_lt16b": true,
+  "item_3_note": "Two real models (deepseek-v4.1-flash-1214, qwen-max) each made 1 call; keep lists, token usage, latency, raw responses, candidate/validation records, and PASS checks are recorded in the two run dirs. Both candidates are valid and distinct (A: 6 events lines 33-38; B: 3 anchor events 33/36/38).",
+  "item_5_text": "Oracle 是否给出具体 observed/expected/step/context？是否至少有一个负对照？",
+  "item_5_addressed_by_lt16b": false,
+  "item_5_satisfied_by_two_model_results": false,
+  "item_5_note": "LT-16B only runs reducer model calls; it does not run AVD/Replayer/Oracle and produces no Oracle verdict. The two model results cannot establish/satisfy D10 item 5 as written in the work plan. D10-5 must be assessed from separate existing Oracle positive evidence and negative-control evidence (e.g., prior real-device runs), which LT-16B did not rerun or alter.",
+  "mapping_note": "If the commander's 'D10 第 5 项' numbering refers to the multi-model requirement, that requirement corresponds to work-plan D10 item 3, which the two model results satisfy. This receipt states both mappings explicitly to avoid mis-claiming Oracle evidence.",
+  "explicit_answer": {
+   "if_item_5_means_work_plan_D10_5_oracle": "两模型结果不满足，也不涉及 D10 第 5 项。该工作计划的 D10 第 5 项问的是 Oracle observed/expected/step/context 与负对照；LT-16B 未运行 AVD/Replayer/Oracle，未产生任何 Oracle 判定或负对照，因此不能用本单模型结果声称满足 D10-5；D10-5 须依据既有 Oracle 证据单独核对。",
+   "if_item_5_means_multi_model_requirement": "若司令部所指‘第 5 项’实为多模型要求，则按工作计划对应 D10 第 3 项（至少 2 个模型候选 keep 记录 token/耗时/原始响应/校验结果），本次两次真实模型调用满足该要求（2 个模型、各自 1 次、均有效且候选不同）。",
+   "avoid_misclaim": "为避免把模型候选结果误当 Oracle 证据，回执与证据同时列出上述两种编号映射；LT-16B 未补造任何候选或 Oracle 结论。"
+  }
+ },
+ "security_scan": {
+  "real_providers_json_read_for_execution": true,
+  "authorization": "explicit commander authorization; provider entry label used only for command selection",
+  "config_values_scanned_in_memory_only": true,
+  "run_artifacts_leak_scan": {
+   "runs/lt16b_model_a_v1": true,
+   "runs/lt16b_model_b_v1": true
+  },
+  "docs_leak_scan": {
+   "platform/backend/LT-WO-16B_RECEIPT.md": {
+    "hits": {},
+    "clean": true,
+    "model_name_qwen_max_occurrences": 9
+   },
+   "platform/backend/LT-WO-16B_EVIDENCE.json": {
+    "hits": {},
+    "clean": true,
+    "model_name_qwen_max_occurrences": 8
+   }
+  },
+  "provider_entry_label_standalone_hits": 0,
+  "authorized_config_secret_endpoint_host_hits": 0,
+  "sensitive_content_pattern_hits": 0,
+  "model_name_qwen_max_recorded_as_required": true,
+  "error_response_bodies_present": false,
+  "redaction_applied": {
+   "model_a": false,
+   "model_b": false
+  },
+  "note": "Scans load authorized config values in memory for comparison and record only category counts/booleans; no secret/endpoint/provider entry label is written here."
+ },
+ "protected_assets": {
+  "lt16a_final_snapshot_at": "2026-12-18T13:10:02+08:00",
+  "lt16b_final_snapshot_at": "2026-12-18T15:24:11+08:00",
+  "runs": {
+   "pre_lt16b": 24,
+   "post_lt16b": 26,
+   "new_dirs": [
+    "lt16b_model_a_v1",
+    "lt16b_model_b_v1"
+   ],
+   "old_24_dirs_equal": true,
+   "old_24_key_files_equal": true,
+   "old_full_runs_equal": {
+    "lt11c_stage_b_real_v1": true,
+    "lt11c_stage_b_real_v1__device": true,
+    "lt15_repeat_real_v2": true,
+    "lt15_repeat_real_v2__device": true,
+    "lt13_device_replay_v81_negative_v1": true,
+    "lt15_repeat_real_v3": true,
+    "lt15_repeat_real_v3__device": true
+   },
+   "staging": []
+  },
+  "uploads_equal": true,
+  "contracts_equal": true,
+  "packages_equal": true,
+  "experiments_equal": true,
+  "agentic_replayer_equal": true,
+  "platform_device_equal": true,
+  "replayer_equal": true,
+  "replayer_sha256": "eb226d009e52246fddbe06ea5362b9dca6b8d62e0362b912c0eac4321e7ae39b",
+  "lock_equal": true,
+  "lock": {
+   "exists": true,
+   "sha256": "d8acf78a815e03f37550a86387b953b674263b2a9f927dd44c4ec4fe706424f2"
+  },
+  "backend_tree_diff_vs_lt16a": {
+   "added": [
+    "LT-WO-16A_FILE_HASHES.json",
+    "LT-WO-16B_EVIDENCE.json",
+    "LT-WO-16B_RECEIPT.md"
+   ],
+   "changed": [
+    "LT-WO-16A_EVIDENCE.json",
+    "LT-WO-16A_RECEIPT.md"
+   ],
+   "removed": [],
+   "expected": "LT-16A final docs (EVIDENCE/RECEIPT/FILE_HASHES) + LT-16B docs (RECEIPT/EVIDENCE, plus FILE_HASHES after this snapshot); no code changes"
+  },
+  "tests_tree_diff_vs_lt16a": {
+   "added": [
+    "test_web_lt14.py.bak_lt17b_pre_20261218_test_web_lt14",
+    "test_web_lt15e.py.bak_lt17b_pre_20261218_test_web_lt15e",
+    "test_web_lt17b.py"
+   ],
+   "changed": [
+    "test_web_lt14.py",
+    "test_web_lt15e.py"
+   ],
+   "removed": [],
+   "note": "LT-17B concurrent changes; LT-16B changed no tests"
+  },
+  "web_tree_diff_vs_lt16a": {
+   "added_count": 117,
+   "changed": [
+    "dist/index.html",
+    "src/pages/index/index.vue",
+    "src/pages/runs/detail.vue"
+   ],
+   "removed_count": 8,
+   "note": "LT-17B / LT-17 concurrent; LT-16B changed no web files"
+  },
+  "concurrent_workstream": "LT-17B (web dist/src + tests + backups) and LT-16A finalization after its snapshot; neither is LT-16B",
+  "lt16b_changes_only": [
+   "runs/lt16b_model_a_v1/* (5 files)",
+   "runs/lt16b_model_b_v1/* (5 files)",
+   "platform/backend/LT-WO-16B_RECEIPT.md",
+   "platform/backend/LT-WO-16B_EVIDENCE.json",
+   "platform/backend/LT-WO-16B_FILE_HASHES.json"
+  ]
+ },
+ "final_state": {
+  "checked_at": "2026-12-18T15:25:25+08:00",
+  "runs_dirs_count": 26,
+  "lt16b_runs": [
+   "lt16b_model_a_v1",
+   "lt16b_model_b_v1"
+  ],
+  "staging_entries": [],
+  "backend_pycache": false,
+  "tests_pycache": false,
+  "lock": {
+   "exists": true,
+   "sha256": "d8acf78a815e03f37550a86387b953b674263b2a9f927dd44c4ec4fe706424f2"
+  },
+  "old_runs_key_equal": true,
+  "old_runs_full_equal": true,
+  "code_unchanged": true,
+  "docs_leak_scan": {
+   "platform/backend/LT-WO-16B_RECEIPT.md": {
+    "hits": {},
+    "clean": true,
+    "model_name_qwen_max_occurrences": 9
+   },
+   "platform/backend/LT-WO-16B_EVIDENCE.json": {
+    "hits": {},
+    "clean": true,
+    "model_name_qwen_max_occurrences": 8
+   }
+  },
+  "run_leak_scan": {
+   "runs/lt16b_model_a_v1": true,
+   "runs/lt16b_model_b_v1": true
+  },
+  "provider_entry_label_recorded": false,
+  "secrets_endpoint_headers_error_bodies_recorded": false,
+  "external_network_calls": 2,
+  "retries": 0,
+  "fallbacks": 0,
+  "substitutions": 0,
+  "new_code_or_test_files": 0,
+  "existing_files_modified_by_lt16b": 0
+ },
+ "lt16a_reference": {
+  "receipt_sha256": "ed37f2cd7462565b04b1c3f04aa4e760591070031d18773091c695307ef6b363",
+  "evidence_sha256": "4f5b918529cd2b906085ad2e4f79412841a911dec4aa59714d6f73ca78b59842",
+  "file_hashes_sha256": "6a2e91eeff78c87e15db411b5aa19fa949e8c58af4ede6f087c2f7de14a02b29",
+  "all_unchanged": true
+ },
+ "notes": [
+  "Exactly two authorized real calls were made (A then B), each with one transport attempt; no retry, fallback, substitution or third call.",
+  "Both candidates validated 9/9 PASS; A kept 6 events (lines 33-38), B kept 3 anchors (33/36/38); both are recorded as-is, no fabrication.",
+  "Provider entry label is not recorded anywhere; model names (including qwen-max) are recorded as required. Standalone provider entry label scan = 0.",
+  "D10 work-plan item 5 (Oracle observed/expected/step/context + negative control) is NOT satisfied/ addressed by these model results; multi-model work-plan item 3 IS satisfied. See d10_assessment.",
+  "No code, README, test, contract, device, Replayer, web or historical run was modified; web/tests changes are concurrent LT-17B work; LT-16A docs match their final hashes.",
+  "LT-16B budget exhausted (2/2); any further real call requires new explicit commander authorization."
+ ]
+}

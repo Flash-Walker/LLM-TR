@@ -1,0 +1,45 @@
+LLM-TR D10 最终测试记录 v1
+生成时间: 2026-12-18T16:48:44+08:00
+项目目录: D:\KEA\LLM-TR
+测试范围: 后端/图/Reducer/API/回放任务/本地回放适配器/真机回放/lock/LLM 离线适配器 共 10 个测试模块
+Python: 3.9.13 (C:\Users\Lenovo\AppData\Local\Programs\Python\Python39\python.exe)
+工作目录: D:\KEA\LLM-TR
+执行命令:
+  python.exe -B -m unittest tests.test_p0 tests.test_kea2_adapter tests.test_platform_graph tests.test_platform_reducer tests.test_platform_api tests.test_platform_replay_jobs tests.test_platform_local_replay_adapter tests.test_platform_lt11c tests.test_platform_lt15c_lock_readonly tests.test_platform_lt16a_llm_adapter
+退出码: 0
+wall 耗时: 116.059 s
+unittest 报告: Ran 201 tests in 112.862s / OK
+
+说明:
+- 本次收尾仅执行上述本地自动化测试；未启动 AVD、未启动 Replayer、未调用真实模型。
+- 原始输出如下（保留原样）。Web/Node 既有回归记录见 web/docs/verify/lt17c_test_results.json（web_py39 43 OK、web_conda 43 OK、node_replay 9 pass / 0 fail；LT-17C 未改代码，本次未重复运行）。
+
+--- 原始输出 ---.........................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 201 tests in 112.862s
+
+OK
+
+=== D10-4 真机 Profile 不匹配负例复核（2026-12-18） ===
+运行 ID: lt18d_device_profile_mismatch_v1
+运行目录: runs\lt18d_device_profile_mismatch_v1
+执行入口: platform\device\device_replay.py --version 8.1 --execute
+执行环境: Pixel_9 / emulator-5554（未使用 -wipe-data；未调用真实模型）
+结果:
+  summary.status=FAILED_DEVICE_MISMATCH
+  replay-result-1.execution_status=DEVICE_MISMATCH
+  replay-result-1.oracle_status=NOT_EVALUABLE
+  replay-result-1.target_reproduced=null
+  replay-result-1.actual_action_count=0
+  replay-result-1.skipped_events=6
+  profile diff: font_scale expected=1.0 actual=1.15（diff_fields=["font_scale"]；checked_field_count=20）
+  reset/Replayer: 未执行（replay/ 不存在；replayer_stdout.log="replayer was not executed in this attempt"）
+  schema validation: PASS（schema_valid=true；evidence_paths_valid=true；checked=27）
+  cleanup: clean=true；adb_serials=[]；port_5554_in_use=false；qemu_processes_after=0
+恢复复核:
+  Pixel_9 font_scale 已恢复 1.0（冷启动持久化复核通过）；重装同一上传包 APK 后 profile 重新采集对比基线=MATCH（diff_count=0）；复核后设备关机，无残留进程/端口。
+关键哈希:
+  replay-result-1.json = 11781941ee4b97c49f9f1eda96ae5295e64127436c32ec338ce9dd3c72d6f8c5
+  replay-result-1.schema_validation.json = f02dec3c4082f2baa80caf80a9b6bdbcc073bb706a9090b3edffb79fd9c332e7
+  profile_comparison.json = 1d02d384cfef8b0744d5269324fa2f20072de30e269168984adb9f83479433e3
+说明: 本次未修改后端代码，v1 中 201 tests OK 的后端测试未重复执行。

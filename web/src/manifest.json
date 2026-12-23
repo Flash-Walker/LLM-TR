@@ -1,0 +1,18 @@
+{
+  "name": "LLM-TR 轨迹验证台",
+  "appid": "",
+  "description": "LLM-TR Trace 验证平台的 H5 前端（本地 API 驱动；离线 mock；不调用真实模型、不接设备 / LLM-TR Trace Verification Platform H5 frontend; local API driven; offline mock; no real model or device calls in this build）。",
+  "versionName": "0.1.0",
+  "versionCode": "1",
+  "transformPx": false,
+  "h5": {
+    "title": "LLM-TR · 轨迹验证台",
+    "router": {
+      "mode": "hash"
+    }
+  },
+  "uniStatistics": {
+    "enable": false
+  },
+  "vueVersion": "3"
+}

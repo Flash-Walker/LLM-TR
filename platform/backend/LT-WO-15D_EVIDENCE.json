@@ -1,0 +1,2226 @@
+{
+ "schema": "llm-tr-lt15d-evidence-1",
+ "task": "LT-WO-15D exclusive-window real repeat run #3 (lt15_repeat_real_v3)",
+ "generated_at": "2026-12-18T12:04:30+08:00",
+ "run_id": "lt15_repeat_real_v3",
+ "child_run_id": "lt15_repeat_real_v3__device",
+ "result": "PASS: single real-device replay COMPLETED + TARGET_VIOLATION; root result ingested and validated 7/7; child cleanup clean; IME restored; emulator stopped; service stopped; OS lock released; lock file retained and recorded",
+ "no_code_or_device_changes": "No code/device/contract/Replayer/history-run changes. Only new run dirs lt15_repeat_real_v3 + lt15_repeat_real_v3__device, new repo-root lock file .runs.llm-tr-backend.lock (retained by LT-WO-15C design; lock released), and new LT-WO-15D docs/evidence/hashes.",
+ "launch_command": "py -3.9 -B platform\\backend\\api.py --port 8000 --replay-adapter local-device --allow-real-device --allow-oracle-verdict",
+ "preflight": {
+  "pre_snapshot_at": "2026-12-18T11:57:19+08:00",
+  "preflight_checks": "8000/8001/5554 free; adb devices empty; no emulator/qemu/replayer/python backend; no staging; runs/lt15_repeat_real_v3 & ...__device absent; repo root lock absent; 22 existing runs; uploads/web/device/contracts/Replayer unchanged",
+  "package": {
+   "status": 200,
+   "package_id": "pkg_cfde57d5823e9a96",
+   "sha256": "cfde57d5823e9a9630f97e79b7c3e3307cbea93cef4b4920c8566acaf5d4baa8",
+   "trace_id": "wiki_rename102_v2",
+   "checks": [
+    [
+     "zip_safety",
+     "PASS"
+    ],
+    [
+     "zip_limits",
+     "PASS"
+    ],
+    [
+     "required_files",
+     "PASS"
+    ],
+    [
+     "device_profile",
+     "PASS"
+    ],
+    [
+     "canonical",
+     "PASS"
+    ],
+    [
+     "vc_violation_checks",
+     "PASS"
+    ],
+    [
+     "trace_organization",
+     "PASS"
+    ]
+   ]
+  },
+  "prepare_summary": {
+   "at": "2026-12-18T11:57:47+08:00",
+   "health": {
+    "status": "ok",
+    "read_only": false,
+    "auto_recover_replay": true,
+    "runs_root": "D:\\KEA\\LLM-TR\\runs",
+    "runs_root_lock": {
+     "schema": "llm-tr-runs-root-lock-info-1",
+     "mode": "exclusive-writer",
+     "held": true,
+     "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+     "runs_root": "D:\\KEA\\LLM-TR\\runs",
+     "mechanism": "msvcrt.locking(LK_NBLCK,1)",
+     "stale_lock_policy": "OS lock auto-released on process exit/crash; leftover lock file/PID metadata never blocks a restart",
+     "pid": 70676,
+     "acquired_at": "2026-12-18T03:57:38.706Z",
+     "holder": {
+      "schema": "llm-tr-runs-root-lock-1",
+      "runs_root": "D:\\KEA\\LLM-TR\\runs",
+      "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+      "pid": 70676,
+      "service": "llm-tr-backend",
+      "version": "0.4.0",
+      "purpose": "writable",
+      "acquired_at": "2026-12-18T03:57:38.706Z",
+      "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+      "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart"
+     }
+    },
+    "replay_adapter": {
+     "name": "local-device-replay-adapter",
+     "kind": "device-subprocess",
+     "is_mock": false,
+     "version": "8.1"
+    },
+    "replay_real_device_enabled": true,
+    "oracle_verdict_capability": true,
+    "oracle_verdict_enabled": true,
+    "launch_options": {
+     "replay_adapter": "local-device",
+     "allow_real_device": true,
+     "allow_oracle_verdict": true
+    },
+    "replay_staging_cleanup": {
+     "schema": "llm-tr-replay-staging-cleanup-1",
+     "runs_root": "runs",
+     "pattern": ".replay_staging_<run_id>_<12 lowercase hex>.tmp",
+     "scanned_matching": 0,
+     "cleaned": [],
+     "refused": [],
+     "errors": [],
+     "cleaned_count": 0,
+     "refused_count": 0,
+     "error_count": 0,
+     "at": "2026-12-18T03:57:38.707Z"
+    },
+    "time": "2026-12-18T03:57:47.778Z"
+   },
+   "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+   "lock_meta": {
+    "acquired_at": "2026-12-18T03:57:38.706Z",
+    "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+    "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+    "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+    "pid": 70676,
+    "purpose": "writable",
+    "runs_root": "D:\\KEA\\LLM-TR\\runs",
+    "schema": "llm-tr-runs-root-lock-1",
+    "service": "llm-tr-backend",
+    "version": "0.4.0"
+   },
+   "backend_pid": 70676,
+   "env_gate": {
+    "adb": "List of devices attached",
+    "port_8000": true,
+    "port_8001": false,
+    "port_5554": false,
+    "processes": [
+     {
+      "image": "python.exe",
+      "pid": "70676"
+     },
+     {
+      "image": "python.exe",
+      "pid": "68532"
+     }
+    ],
+    "staging": [],
+    "target_absent": true,
+    "child_absent": true
+   },
+   "package": {
+    "status": 200,
+    "package_id": "pkg_cfde57d5823e9a96",
+    "sha256": "cfde57d5823e9a9630f97e79b7c3e3307cbea93cef4b4920c8566acaf5d4baa8",
+    "trace_id": "wiki_rename102_v2",
+    "checks": [
+     [
+      "zip_safety",
+      "PASS"
+     ],
+     [
+      "zip_limits",
+      "PASS"
+     ],
+     [
+      "required_files",
+      "PASS"
+     ],
+     [
+      "device_profile",
+      "PASS"
+     ],
+     [
+      "canonical",
+      "PASS"
+     ],
+     [
+      "vc_violation_checks",
+      "PASS"
+     ],
+     [
+      "trace_organization",
+      "PASS"
+     ]
+    ]
+   },
+   "create_status": 201,
+   "run_id": "lt15_repeat_real_v3",
+   "state": "VALIDATED",
+   "status": "ok",
+   "package_id": "pkg_cfde57d5823e9a96",
+   "device_profile_hash": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+   "trace_id": "wiki_rename102_v2",
+   "keep_ids": [
+    "wiki_rename102_v2-line-000033",
+    "wiki_rename102_v2-line-000034",
+    "wiki_rename102_v2-line-000035",
+    "wiki_rename102_v2-line-000036",
+    "wiki_rename102_v2-line-000037",
+    "wiki_rename102_v2-line-000038"
+   ],
+   "keep_count": 6,
+   "action_count": 4,
+   "skipped_events": null,
+   "candidate_keep_sha256": "e613d66bee7b8dd71e5e441b5511491871c240826b6bbd41291a60f7ab31281c",
+   "candidate_keep_bytes": 1199,
+   "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+   "root_request_bytes": 1649,
+   "manifest_request": {
+    "bytes": 1649,
+    "file": "request.json",
+    "sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4"
+   },
+   "request_matches_record": true,
+   "replay_pre": {
+    "status": "NOT_STARTED",
+    "attempt": 0,
+    "root_request_sha256": null,
+    "request_binding": null,
+    "oracle_status": "NOT_EVALUABLE",
+    "target_reproduced": null,
+    "job_id": null
+   },
+   "run_files": [
+    "candidate_keep.json",
+    "graph.json",
+    "graph_build_report.json",
+    "manifest.json",
+    "reducer_prompt.txt",
+    "reducer_raw_response.txt",
+    "request.json",
+    "validation.json"
+   ],
+   "detail_pre": {
+    "state": "VALIDATED",
+    "status": "ok",
+    "device_started": false,
+    "replay_started": false,
+    "is_replay_result": false,
+    "offline_only": true
+   },
+   "child_exists": false,
+   "staging": [],
+   "lock_holder_pid": 70676
+  },
+  "health_initial": {
+   "status": "ok",
+   "read_only": false,
+   "auto_recover_replay": true,
+   "runs_root": "D:\\KEA\\LLM-TR\\runs",
+   "runs_root_lock": {
+    "schema": "llm-tr-runs-root-lock-info-1",
+    "mode": "exclusive-writer",
+    "held": true,
+    "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+    "runs_root": "D:\\KEA\\LLM-TR\\runs",
+    "mechanism": "msvcrt.locking(LK_NBLCK,1)",
+    "stale_lock_policy": "OS lock auto-released on process exit/crash; leftover lock file/PID metadata never blocks a restart",
+    "pid": 70676,
+    "acquired_at": "2026-12-18T03:57:38.706Z",
+    "holder": {
+     "schema": "llm-tr-runs-root-lock-1",
+     "runs_root": "D:\\KEA\\LLM-TR\\runs",
+     "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+     "pid": 70676,
+     "service": "llm-tr-backend",
+     "version": "0.4.0",
+     "purpose": "writable",
+     "acquired_at": "2026-12-18T03:57:38.706Z",
+     "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+     "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart"
+    }
+   },
+   "replay_adapter": {
+    "name": "local-device-replay-adapter",
+    "kind": "device-subprocess",
+    "is_mock": false,
+    "version": "8.1"
+   },
+   "replay_real_device_enabled": true,
+   "oracle_verdict_capability": true,
+   "oracle_verdict_enabled": true,
+   "launch_options": {
+    "replay_adapter": "local-device",
+    "allow_real_device": true,
+    "allow_oracle_verdict": true
+   },
+   "replay_staging_cleanup": {
+    "schema": "llm-tr-replay-staging-cleanup-1",
+    "runs_root": "runs",
+    "pattern": ".replay_staging_<run_id>_<12 lowercase hex>.tmp",
+    "scanned_matching": 0,
+    "cleaned": [],
+    "refused": [],
+    "errors": [],
+    "cleaned_count": 0,
+    "refused_count": 0,
+    "error_count": 0,
+    "at": "2026-12-18T03:57:38.707Z"
+   },
+   "time": "2026-12-18T03:57:47.778Z"
+  },
+  "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+  "lock_holder": {
+   "pid": 70676,
+   "acquired_at": "2026-12-18T03:57:38.706Z",
+   "service": "llm-tr-backend",
+   "version": "0.4.0",
+   "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)"
+  }
+ },
+ "trigger_log": [
+  {
+   "at": "2026-12-18T11:57:57+08:00",
+   "event": "pre_trigger_gate",
+   "health_status": "ok",
+   "health_read_only": false,
+   "health_auto_recover_replay": true,
+   "health_runs_root": "D:\\KEA\\LLM-TR\\runs",
+   "health_replay_adapter": {
+    "name": "local-device-replay-adapter",
+    "kind": "device-subprocess",
+    "is_mock": false,
+    "version": "8.1"
+   },
+   "health_replay_real_device_enabled": true,
+   "health_oracle_verdict_capability": true,
+   "health_launch_options": {
+    "replay_adapter": "local-device",
+    "allow_real_device": true,
+    "allow_oracle_verdict": true
+   },
+   "lock_info": {
+    "schema": "llm-tr-runs-root-lock-info-1",
+    "mode": "exclusive-writer",
+    "held": true,
+    "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+    "runs_root": "D:\\KEA\\LLM-TR\\runs",
+    "mechanism": "msvcrt.locking(LK_NBLCK,1)",
+    "stale_lock_policy": "OS lock auto-released on process exit/crash; leftover lock file/PID metadata never blocks a restart",
+    "pid": 70676,
+    "acquired_at": "2026-12-18T03:57:38.706Z",
+    "holder": {
+     "schema": "llm-tr-runs-root-lock-1",
+     "runs_root": "D:\\KEA\\LLM-TR\\runs",
+     "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+     "pid": 70676,
+     "service": "llm-tr-backend",
+     "version": "0.4.0",
+     "purpose": "writable",
+     "acquired_at": "2026-12-18T03:57:38.706Z",
+     "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+     "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart"
+    }
+   },
+   "lock_meta": {
+    "acquired_at": "2026-12-18T03:57:38.706Z",
+    "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+    "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+    "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+    "pid": 70676,
+    "purpose": "writable",
+    "runs_root": "D:\\KEA\\LLM-TR\\runs",
+    "schema": "llm-tr-runs-root-lock-1",
+    "service": "llm-tr-backend",
+    "version": "0.4.0"
+   },
+   "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+   "port_8000": true,
+   "port_8001": false,
+   "port_5554": false,
+   "adb": "List of devices attached",
+   "processes": [
+    {
+     "image": "python.exe",
+     "pid": "70676"
+    },
+    {
+     "image": "python.exe",
+     "pid": "71216"
+    }
+   ],
+   "staging": [],
+   "run_state": "VALIDATED",
+   "run_status": "ok",
+   "device_started": false,
+   "child_exists": false,
+   "target_dir_exists": true,
+   "dsh_subprocess_count": 3
+  },
+  {
+   "at": "2026-12-18T11:57:57+08:00",
+   "event": "trigger_post_replay"
+  },
+  {
+   "at": "2026-12-18T11:57:57+08:00",
+   "event": "enqueue_response",
+   "status": 202,
+   "job_id": "replay-41f5e8e164a8",
+   "state": "QUEUED",
+   "replay_keys": [
+    "status",
+    "adapter",
+    "job_id",
+    "attempt",
+    "queued_at",
+    "started_at",
+    "finished_at",
+    "progress",
+    "execution_status",
+    "oracle_status",
+    "target_reproduced",
+    "root_request_sha256",
+    "request_binding",
+    "verdict",
+    "result_path",
+    "result_sha256",
+    "result_bytes",
+    "validation",
+    "errors",
+    "reserved_states",
+    "reason",
+    "oracle_verdict_allowed",
+    "require_device_profile"
+   ],
+   "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+   "request_binding": {
+    "schema": "llm-tr-replay-request-binding-1",
+    "root_request_path": "request.json",
+    "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+    "root_request_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+    "root_request_replay_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+    "root_request_matches_record": true,
+    "root_request_is_symlink": false,
+    "evidence_request_path": null,
+    "child_request_path": "replay/request.json",
+    "child_request_sha256": null,
+    "child_request_is_symlink": false,
+    "bindings_separate": false,
+    "at": "2026-12-18T03:57:57.815Z"
+   }
+  },
+  {
+   "at": "2026-12-18T11:57:57+08:00",
+   "event": "state_change",
+   "state": "REPLAYING",
+   "status": "replay_running",
+   "replay_status": "REPLAYING",
+   "progress": {
+    "job_id": "replay-41f5e8e164a8",
+    "stage": "starting"
+   },
+   "execution_status": null,
+   "oracle_status": "NOT_EVALUABLE",
+   "target": null,
+   "device_started": false,
+   "replay_started": true
+  },
+  {
+   "at": "2026-12-18T11:57:59+08:00",
+   "event": "state_change",
+   "state": "REPLAYING",
+   "status": "replay_running",
+   "replay_status": "REPLAYING",
+   "progress": {
+    "child_run_id": "lt15_repeat_real_v3__device",
+    "package_id": "pkg_cfde57d5823e9a96",
+    "runner": "real",
+    "stage": "device-subprocess-starting",
+    "version": "8.1"
+   },
+   "execution_status": null,
+   "oracle_status": "NOT_EVALUABLE",
+   "target": null,
+   "device_started": false,
+   "replay_started": true
+  },
+  {
+   "at": "2026-12-18T12:00:26+08:00",
+   "event": "state_change",
+   "state": "VERDICT",
+   "status": "ok",
+   "replay_status": "COMPLETED",
+   "progress": {
+    "child_run_id": "lt15_repeat_real_v3__device",
+    "execution_status": "COMPLETED",
+    "runner": "real",
+    "stage": "device-result-ingested"
+   },
+   "execution_status": "COMPLETED",
+   "oracle_status": "TARGET_VIOLATION",
+   "target": true,
+   "device_started": true,
+   "replay_started": true
+  }
+ ],
+ "enqueue_response": {
+  "status": 202,
+  "body": {
+   "accepted": true,
+   "queued": true,
+   "run_id": "lt15_repeat_real_v3",
+   "state": "QUEUED",
+   "job_id": "replay-41f5e8e164a8",
+   "adapter": {
+    "name": "local-device-replay-adapter",
+    "kind": "device-subprocess",
+    "is_mock": false,
+    "version": "8.1"
+   },
+   "replay": {
+    "status": "QUEUED",
+    "adapter": {
+     "name": "local-device-replay-adapter",
+     "kind": "device-subprocess",
+     "is_mock": false,
+     "version": "8.1"
+    },
+    "job_id": "replay-41f5e8e164a8",
+    "attempt": 1,
+    "queued_at": "2026-12-18T03:57:57.814Z",
+    "started_at": null,
+    "finished_at": null,
+    "progress": {
+     "stage": "queued",
+     "job_id": "replay-41f5e8e164a8"
+    },
+    "execution_status": null,
+    "oracle_status": "NOT_EVALUABLE",
+    "target_reproduced": null,
+    "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+    "request_binding": {
+     "schema": "llm-tr-replay-request-binding-1",
+     "root_request_path": "request.json",
+     "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+     "root_request_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+     "root_request_replay_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+     "root_request_matches_record": true,
+     "root_request_is_symlink": false,
+     "evidence_request_path": null,
+     "child_request_path": "replay/request.json",
+     "child_request_sha256": null,
+     "child_request_is_symlink": false,
+     "bindings_separate": false,
+     "at": "2026-12-18T03:57:57.815Z"
+    },
+    "verdict": null,
+    "result_path": null,
+    "result_sha256": null,
+    "result_bytes": null,
+    "validation": null,
+    "errors": [],
+    "reserved_states": [
+     "QUEUED",
+     "REPLAYING",
+     "VERDICT"
+    ],
+    "reason": "Replay not started. Configure a replay adapter (explicit opt-in: --replay-adapter local-device; tests inject adapters) and POST /api/runs/{run_id}/replay; the default server refuses replay with 503 and never performs device operations implicitly.",
+    "oracle_verdict_allowed": true,
+    "require_device_profile": true
+   },
+   "links": {
+    "self": "/api/runs/lt15_repeat_real_v3",
+    "result": "/api/runs/lt15_repeat_real_v3/result",
+    "artifacts": "/api/runs/lt15_repeat_real_v3/artifacts",
+    "replay": "/api/runs/lt15_repeat_real_v3/replay",
+    "replay_result": "/api/runs/lt15_repeat_real_v3/replay-result",
+    "web": "/"
+   }
+  }
+ },
+ "run_final_api": {
+  "state": "VERDICT",
+  "status": "ok",
+  "replay_status": "COMPLETED",
+  "execution_status": null,
+  "oracle_status": null,
+  "target_reproduced": null,
+  "is_replay_result": true,
+  "device_started": true,
+  "real_model_called": false,
+  "replay_started": true,
+  "replay_result_path": "replay-result-1.json",
+  "offline_only": false,
+  "mock": true,
+  "reserved_states_entered": true
+ },
+ "health_post_replay": {
+  "status": "ok",
+  "read_only": false,
+  "auto_recover_replay": true,
+  "runs_root": "D:\\KEA\\LLM-TR\\runs",
+  "runs_root_lock": {
+   "schema": "llm-tr-runs-root-lock-info-1",
+   "mode": "exclusive-writer",
+   "held": true,
+   "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+   "runs_root": "D:\\KEA\\LLM-TR\\runs",
+   "mechanism": "msvcrt.locking(LK_NBLCK,1)",
+   "stale_lock_policy": "OS lock auto-released on process exit/crash; leftover lock file/PID metadata never blocks a restart",
+   "pid": 70676,
+   "acquired_at": "2026-12-18T03:57:38.706Z",
+   "holder": {
+    "schema": "llm-tr-runs-root-lock-1",
+    "runs_root": "D:\\KEA\\LLM-TR\\runs",
+    "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+    "pid": 70676,
+    "service": "llm-tr-backend",
+    "version": "0.4.0",
+    "purpose": "writable",
+    "acquired_at": "2026-12-18T03:57:38.706Z",
+    "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+    "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart"
+   }
+  },
+  "replay_adapter": {
+   "name": "local-device-replay-adapter",
+   "kind": "device-subprocess",
+   "is_mock": false,
+   "version": "8.1"
+  },
+  "replay_real_device_enabled": true,
+  "oracle_verdict_capability": true,
+  "oracle_verdict_enabled": true,
+  "launch_options": {
+   "replay_adapter": "local-device",
+   "allow_real_device": true,
+   "allow_oracle_verdict": true
+  },
+  "replay_staging_cleanup": {
+   "schema": "llm-tr-replay-staging-cleanup-1",
+   "runs_root": "runs",
+   "pattern": ".replay_staging_<run_id>_<12 lowercase hex>.tmp",
+   "scanned_matching": 0,
+   "cleaned": [],
+   "refused": [],
+   "errors": [],
+   "cleaned_count": 0,
+   "refused_count": 0,
+   "error_count": 0,
+   "at": "2026-12-18T03:57:38.707Z"
+  },
+  "time": "2026-12-18T04:00:48.006Z"
+ },
+ "timeline": [
+  {
+   "at": "2026-12-18T11:57:19+08:00",
+   "event": "pre snapshot complete: 22 runs, targets absent, no lock/staging; protected digests match LT-15C"
+  },
+  {
+   "at": "2026-12-18T11:57:37/38+08:00",
+   "event": "backend started (PID 70676): py -3.9 -B platform\\backend\\api.py --port 8000 --replay-adapter local-device --allow-real-device --allow-oracle-verdict; health read_only=false/auto_recover_replay=true/runs_root_lock.mode=exclusive-writer/held=true; lock holder PID 70676; staging cleanup 0"
+  },
+  {
+   "at": "2026-12-18T11:57:47+08:00",
+   "event": "GET package pkg_cfde57d5823e9a96 200 (7/7 PASS)"
+  },
+  {
+   "at": "2026-12-18T11:57:47+08:00",
+   "event": "POST /api/runs -> 201 VALIDATED lt15_repeat_real_v3; candidate keep 33-38 (6 events/4 actions); profile 1b1411be...; root request 1,649 B c0af2f06...; child absent; staging empty"
+  },
+  {
+   "at": "2026-12-18T11:57:57+08:00",
+   "event": "pre-trigger gate PASS; ONE POST /api/runs/lt15_repeat_real_v3/replay -> 202; job replay-41f5e8e164a8; QUEUED -> REPLAYING"
+  },
+  {
+   "at": "2026-12-18T11:57:59+08:00",
+   "event": "progress device-subprocess-starting: child lt15_repeat_real_v3__device, runner real, version 8.1"
+  },
+  {
+   "at": "2026-12-18T11:57:58+08:00",
+   "event": "child run.log start; candidate PASS 6 events (4 actions) lines 33-38 sha 7feb8423..., mock=True"
+  },
+  {
+   "at": "2026-12-18T11:58:00+08:00",
+   "event": "emulator launched pid=70516: Pixel_9 -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect (no -wipe-data)"
+  },
+  {
+   "at": "2026-12-18T11:58:36+08:00",
+   "event": "boot completed in 36.2s; AVD=Pixel_9; 11:58:46 install PASS (2.7.50550-alpha-2025-11-17 / 50550); 11:58:48 profile gate match stable_live=1b1411be..."
+  },
+  {
+   "at": "2026-12-18T11:58:55+08:00",
+   "event": "IME gboard-show-ime ready (show_ime 0->1, AdbKeyboard->Gboard); 11:59:02 reset start"
+  },
+  {
+   "at": "2026-12-18T11:59:29/33+08:00",
+   "event": "reset finished rc=0 marker=True lists=True duration=26.8s; reset PASS lists=['alpha','beta','gamma']; clean-reset binding valid target_row=beta; pre-replay gate PASS (one reset only)"
+  },
+  {
+   "at": "2026-12-18T11:59:53+08:00",
+   "event": "Replayer v8.1 subprocess finished rc=0 timed_out=False duration=19.1s old_result=True"
+  },
+  {
+   "at": "2026-12-18T11:59:57+08:00",
+   "event": "Replayer outcome=COMPLETED; Oracle selection mode=completed_oracle status=TARGET_VIOLATION target=True"
+  },
+  {
+   "at": "2026-12-18T11:59:59+08:00",
+   "event": "IME restore restored=True errors=[]; emulator stop requested; 12:00:01 adb emu kill OK; cleanup wait 35s"
+  },
+  {
+   "at": "2026-12-18T12:00:23+08:00",
+   "event": "emulator stop status=stopped clean=True serials=[] processes=0 ime_restored=True; cleanup_verification clean=true ime_restored=true (checked 12:00:23)"
+  },
+  {
+   "at": "2026-12-18T12:00:25+08:00",
+   "event": "child replay-result-1 written: COMPLETED + TARGET_VIOLATION target=True violation_details=1 unresolved=0 schema=PASS; child finished; child result + 43 evidence files ready"
+  },
+  {
+   "at": "2026-12-18T12:00:26+08:00",
+   "event": "root VERDICT: status=ok, replay COMPLETED, execution COMPLETED, oracle TARGET_VIOLATION, target=true, is_replay_result=true (API/manifest verdict), device_started=true, real_model_called=false, adapter returncode 0; root replay-result-1.json 12,285 B 5e7259ac...; child ingested"
+  },
+  {
+   "at": "2026-12-18T12:00:26+08:00",
+   "event": "independent validation 7/7 PASS (errors=[], warnings=[]); evidence 43 all exist/hash match; request binding separate; root matches record"
+  },
+  {
+   "at": "2026-12-18T12:00:xx+08:00",
+   "event": "post-replay health: read_only=false, auto_recover_replay=true, lock held by 70676, lock holder unchanged; port 8001 free; adb empty; no emulator; staging empty; service log shows exactly 1 POST replay"
+  },
+  {
+   "at": "2026-12-18T12:00:4x/12:01+08:00",
+   "event": "service stopped; port 8000/8001/5554 free; lock OS probe acquired=true (released); lock file retained 450 B sha d8acf78a... with PID 70676 metadata (bytes unchanged); no emulator/qemu/replayer/python backend"
+  },
+  {
+   "at": "2026-12-18T12:01:48+08:00",
+   "event": "post snapshot: 24 runs (only +lt15_repeat_real_v3, +...__device); existing 22 runs key-equal; all protected assets equal; backend/tests unchanged; staging empty; lock file exists"
+  },
+  {
+   "at": "2026-12-18T12:02+08:00",
+   "event": "integrity: no unexpected changes; code hashes equal LT-15C baseline; no pycache; final state clean"
+  }
+ ],
+ "verification_summary": {
+  "schema": "llm-tr-lt15d-verification-1",
+  "at": "2026-12-18T12:00:50+08:00",
+  "run_id": "lt15_repeat_real_v3",
+  "child_run_id": "lt15_repeat_real_v3__device",
+  "health_post": {
+   "status": "ok",
+   "read_only": false,
+   "auto_recover_replay": true,
+   "runs_root": "D:\\KEA\\LLM-TR\\runs",
+   "runs_root_lock": {
+    "schema": "llm-tr-runs-root-lock-info-1",
+    "mode": "exclusive-writer",
+    "held": true,
+    "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+    "runs_root": "D:\\KEA\\LLM-TR\\runs",
+    "mechanism": "msvcrt.locking(LK_NBLCK,1)",
+    "stale_lock_policy": "OS lock auto-released on process exit/crash; leftover lock file/PID metadata never blocks a restart",
+    "pid": 70676,
+    "acquired_at": "2026-12-18T03:57:38.706Z",
+    "holder": {
+     "schema": "llm-tr-runs-root-lock-1",
+     "runs_root": "D:\\KEA\\LLM-TR\\runs",
+     "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+     "pid": 70676,
+     "service": "llm-tr-backend",
+     "version": "0.4.0",
+     "purpose": "writable",
+     "acquired_at": "2026-12-18T03:57:38.706Z",
+     "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+     "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart"
+    }
+   },
+   "replay_adapter": {
+    "name": "local-device-replay-adapter",
+    "kind": "device-subprocess",
+    "is_mock": false,
+    "version": "8.1"
+   },
+   "replay_real_device_enabled": true,
+   "oracle_verdict_capability": true,
+   "oracle_verdict_enabled": true,
+   "launch_options": {
+    "replay_adapter": "local-device",
+    "allow_real_device": true,
+    "allow_oracle_verdict": true
+   },
+   "replay_staging_cleanup": {
+    "schema": "llm-tr-replay-staging-cleanup-1",
+    "runs_root": "runs",
+    "pattern": ".replay_staging_<run_id>_<12 lowercase hex>.tmp",
+    "scanned_matching": 0,
+    "cleaned": [],
+    "refused": [],
+    "errors": [],
+    "cleaned_count": 0,
+    "refused_count": 0,
+    "error_count": 0,
+    "at": "2026-12-18T03:57:38.707Z"
+   },
+   "time": "2026-12-18T04:00:48.006Z"
+  },
+  "env_post": {
+   "adb": "List of devices attached",
+   "port_8000": true,
+   "port_8001": false,
+   "port_5554": false,
+   "staging": [],
+   "processes": [
+    {
+     "image": "python.exe",
+     "pid": "70676"
+    },
+    {
+     "image": "python.exe",
+     "pid": "70472"
+    }
+   ],
+   "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+   "lock_exists": true,
+   "lock_meta": {
+    "acquired_at": "2026-12-18T03:57:38.706Z",
+    "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+    "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+    "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+    "pid": 70676,
+    "purpose": "writable",
+    "runs_root": "D:\\KEA\\LLM-TR\\runs",
+    "schema": "llm-tr-runs-root-lock-1",
+    "service": "llm-tr-backend",
+    "version": "0.4.0"
+   },
+   "lock_holder_matches_health": true,
+   "health_lock_held": true,
+   "health_lock_mode": "exclusive-writer"
+  },
+  "root_rr": {
+   "exists": true,
+   "bytes": 12285,
+   "sha256": "5e7259acba70692a1280764f90e9210ba736eea55d18132938d66f42c9a782ee",
+   "md5": "2b95d80f27621d914343140f36d0639d",
+   "schema": null,
+   "run_id": "lt15_repeat_real_v3",
+   "is_replay_result": null,
+   "execution_status": "COMPLETED",
+   "oracle_status": "TARGET_VIOLATION",
+   "target_reproduced": true,
+   "counts": {
+    "input_event_count": 6,
+    "input_action_count": 4,
+    "actual_action_count": 4,
+    "skipped_event_count": null,
+    "unresolved_event_count": null,
+    "extra_action_count": null,
+    "violation_count": null,
+    "evidence_file_count": null
+   },
+   "skipped_events": [
+    {
+     "after_event_id": null,
+     "event_id": "wiki_rename102_v2-line-000033",
+     "reason": "PBT_BOUNDARY_ONLY"
+    },
+    {
+     "after_event_id": null,
+     "event_id": "wiki_rename102_v2-line-000038",
+     "reason": "PBT_BOUNDARY_ONLY"
+    }
+   ],
+   "unresolved_events": [],
+   "extra_actions": null,
+   "violation": {
+    "code": "TITLE_TRUNCATED_PREFIX",
+    "context": "post-replay Saved page at pbt-03 fail boundary (step 38): target reading list at recorded row index 1 (container bounds [42, 1255, 804, 1312]) displays truncated item_title 'f}&('; old target title 'beta' is absent; surrounding rows match recorded context; rename dialog is closed; target binding established (row slot/geometry + context + old-name removal).",
+    "event_id": "wiki_rename102_v2-line-000038",
+    "evidence_path": "replay/xml/replay_after.xml",
+    "expected": "f}&(<%xW",
+    "observed": "f}&(",
+    "pbt_id": "pbt-03",
+    "step": 38
+   },
+   "hashes": {
+    "app_apk_sha256": "fa74af46178fd7b5b113580741413b5dd8e74bd79afed8548716a25bd60cd9e1",
+    "candidate_trace_sha256": "7feb842305af8ea7b82190a40e15236c1ea10d8f10151f60660cea39f4bd9188",
+    "device_profile_hash": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+    "normalized_trace_sha256": "21bf1d6d5677ac414a436b7392014d14162c9dea3e40fa70fec01d274a1f8390",
+    "request_sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041",
+    "reset_preset_sha256": "7c559f66c30906e9208637e2bb797be4088d15dbaed97082e378b456f6140367",
+    "source_trace_sha256": "7bc19cafc4656f84b32206fe6c2c93640b18a6fe5a96aa2384428984e3476e2a",
+    "vc_sha256": "220f198062ae9eaf0eada2a77f11d2d541935725c82fb59d6fb44ff19a9e05f0"
+   },
+   "evidence": {
+    "run_dir": "runs/lt15_repeat_real_v3",
+    "manifest": "replay/device_manifest.json",
+    "events": "replay/events.jsonl",
+    "oracle_result": "replay/oracle_result.json",
+    "replay_log": "replay/replay_stdout.log",
+    "candidate_trace": "replay/candidate.jsonl",
+    "request": "replay/request.json",
+    "device_profile": "replay/device_profile_baseline.json"
+   }
+  },
+  "root_manifest": {
+   "sha256": "4296c8aab4ece8172dee551102b3b16666ddd2b2aa1d624ba8e83d9dd0e7b97a",
+   "bytes": 52323,
+   "state": "VERDICT",
+   "status": "ok",
+   "device_started": true,
+   "replay_started": true,
+   "real_model_called": false,
+   "is_replay_result": null,
+   "replay_result_path": "replay-result-1.json",
+   "reserved_states_entered": true,
+   "state_history": [
+    "UPLOADED",
+    "NORMALIZED",
+    "REDUCED",
+    "VALIDATED",
+    "QUEUED",
+    "REPLAYING",
+    "VERDICT"
+   ],
+   "replay": {
+    "status": "COMPLETED",
+    "attempt": 1,
+    "job_id": "replay-41f5e8e164a8",
+    "execution_status": "COMPLETED",
+    "oracle_status": "TARGET_VIOLATION",
+    "target_reproduced": true,
+    "oracle_verdict_allowed": true,
+    "require_device_profile": true,
+    "errors": [],
+    "adapter": {
+     "is_mock": false,
+     "kind": "device-subprocess",
+     "name": "local-device-replay-adapter",
+     "version": "8.1"
+    },
+    "adapter_metadata": {
+     "adapter": "local-device-replay-adapter",
+     "adapter_version": "lt-wo-11b-local-replay-adapter-1",
+     "child_run_dir": "D:\\KEA\\LLM-TR\\runs\\lt15_repeat_real_v3__device",
+     "child_run_id": "lt15_repeat_real_v3__device",
+     "device_replay_path": "D:\\KEA\\LLM-TR\\platform\\device\\device_replay.py",
+     "device_started": true,
+     "evidence_dir": "replay",
+     "fixture": false,
+     "progress": {
+      "child_run_id": "lt15_repeat_real_v3__device",
+      "execution_status": "COMPLETED",
+      "runner": "real",
+      "stage": "device-result-ingested"
+     },
+     "real_model_called": false,
+     "returncode": 0,
+     "runner": "real",
+     "version": "8.1"
+    },
+    "result_path": "replay-result-1.json",
+    "result_sha256": "5e7259acba70692a1280764f90e9210ba736eea55d18132938d66f42c9a782ee",
+    "result_bytes": 12285,
+    "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+    "request_binding": {
+     "at": "2026-12-18T04:00:26.027Z",
+     "bindings_separate": true,
+     "child_request_is_symlink": false,
+     "child_request_path": "replay/request.json",
+     "child_request_sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041",
+     "evidence_request_path": "replay/request.json",
+     "root_request_is_symlink": false,
+     "root_request_matches_record": true,
+     "root_request_path": "request.json",
+     "root_request_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+     "root_request_replay_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+     "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+     "schema": "llm-tr-replay-request-binding-1"
+    }
+   }
+  },
+  "root_request": {
+   "sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+   "bytes": 1649,
+   "keys": [
+    "anchors",
+    "device_profile_hash",
+    "normalized_sha256",
+    "note",
+    "package_id",
+    "package_sha256",
+    "received_at",
+    "run_id",
+    "schema",
+    "server_resolved",
+    "source",
+    "source_map_sha256",
+    "trace_id"
+   ],
+   "package_id": "pkg_cfde57d5823e9a96",
+   "device_profile_hash": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+   "run_id": "lt15_repeat_real_v3",
+   "anchors": null
+  },
+  "binding": {
+   "manifest_request_device_profile_hash": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+   "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+   "root_request_bytes": 1649,
+   "manifest_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+   "manifest_replay_root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+   "child_request_sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041",
+   "child_request_bytes": 46874,
+   "evidence_request": "replay/request.json",
+   "request_binding": {
+    "at": "2026-12-18T04:00:26.027Z",
+    "bindings_separate": true,
+    "child_request_is_symlink": false,
+    "child_request_path": "replay/request.json",
+    "child_request_sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041",
+    "evidence_request_path": "replay/request.json",
+    "root_request_is_symlink": false,
+    "root_request_matches_record": true,
+    "root_request_path": "request.json",
+    "root_request_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+    "root_request_replay_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+    "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+    "schema": "llm-tr-replay-request-binding-1"
+   },
+   "root_matches_record": true,
+   "bindings_separate": true,
+   "evidence_request_is_replay_request": true,
+   "root_request_sha_matches_enqueue": true
+  },
+  "candidate": {
+   "keep": [
+    "wiki_rename102_v2-line-000033",
+    "wiki_rename102_v2-line-000034",
+    "wiki_rename102_v2-line-000035",
+    "wiki_rename102_v2-line-000036",
+    "wiki_rename102_v2-line-000037",
+    "wiki_rename102_v2-line-000038"
+   ],
+   "keep_count": 6,
+   "sha256": "e613d66bee7b8dd71e5e441b5511491871c240826b6bbd41291a60f7ab31281c",
+   "bytes": 1199,
+   "actions": 4,
+   "skipped": null,
+   "mock": true
+  },
+  "child_rr": {
+   "exists": true,
+   "bytes": 11920,
+   "sha256": "621379c573d0c2b51dce5e2784abefcadbeab4a501584e3194b7f2ec58435dad",
+   "execution_status": "COMPLETED",
+   "oracle_status": "TARGET_VIOLATION",
+   "target_reproduced": true,
+   "violation": {
+    "observed": "f}&(",
+    "expected": "f}&(<%xW",
+    "step": 38,
+    "context": "post-replay Saved page at pbt-03 fail boundary (step 38): target reading list at recorded row index 1 (container bounds [42, 1255, 804, 1312]) displays truncated item_title 'f}&('; old target title 'beta' is absent; surrounding rows match recorded context; rename dialog is closed; target binding established (row slot/geometry + context + old-name removal).",
+    "evidence_path": "xml/replay_after.xml",
+    "code": "TITLE_TRUNCATED_PREFIX",
+    "event_id": "wiki_rename102_v2-line-000038",
+    "pbt_id": "pbt-03"
+   },
+   "counts": {
+    "input_event_count": 6,
+    "input_action_count": 4,
+    "actual_action_count": 4,
+    "skipped_event_count": null,
+    "unresolved_event_count": null
+   },
+   "evidence_count": 43,
+   "hashes": {
+    "candidate_trace_sha256": "7feb842305af8ea7b82190a40e15236c1ea10d8f10151f60660cea39f4bd9188",
+    "device_profile_hash": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+    "source_trace_sha256": "7bc19cafc4656f84b32206fe6c2c93640b18a6fe5a96aa2384428984e3476e2a",
+    "request_sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041",
+    "app_apk_sha256": "fa74af46178fd7b5b113580741413b5dd8e74bd79afed8548716a25bd60cd9e1",
+    "reset_preset_sha256": "7c559f66c30906e9208637e2bb797be4088d15dbaed97082e378b456f6140367",
+    "vc_sha256": "220f198062ae9eaf0eada2a77f11d2d541935725c82fb59d6fb44ff19a9e05f0",
+    "normalized_trace_sha256": "21bf1d6d5677ac414a436b7392014d14162c9dea3e40fa70fec01d274a1f8390"
+   }
+  },
+  "child_manifest": {
+   "sha256": "8a774334afcfd7a3119e79105fdb007a6da25af88aaa9c3fc73e67e05fb60cd7",
+   "bytes": 44958,
+   "run_id": "lt15_repeat_real_v3__device",
+   "no_real_llm": true,
+   "mock_candidate": true,
+   "candidate_lines": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "version": "8.1",
+   "replayer": {
+    "replayer_path": "D:\\KEA\\v1.0.3\\Kea2\\Reducer_kea\\version_8.1\\Replayer_Mode1.py",
+    "replayer_sha256": "eb226d009e52246fddbe06ea5362b9dca6b8d62e0362b912c0eac4321e7ae39b",
+    "replayer_bytes": 163533,
+    "vc_path": "D:\\KEA\\LLM-TR\\uploads\\pkg_cfde57d5823e9a96\\extracted\\vc\\violation_checks.py",
+    "vc_sha256": "c03da2cc69158913d18469a97d7cf9cf25b5800d682d1e4aa93b7603c4323be4",
+    "vc_bytes": 42828,
+    "version": "8.1",
+    "known_pair": true,
+    "label": "Replayer_Mode1 v8.1"
+   }
+  },
+  "child_oracle": {
+   "sha256": "25c3b6e7b6515b5be82d87ad7e0603ebb189b1a61cdc0b8b8addf5316807afe7",
+   "bytes": 11365,
+   "status": null,
+   "target_reproduced": true
+  },
+  "cleanup": {
+   "schema": "llm-tr-lt12c-cleanup-verification-1",
+   "checked_at": "2026-12-18T12:00:23+08:00",
+   "adb_devices_returncode": 0,
+   "adb_serials": [],
+   "port_5554_in_use": false,
+   "initial_emulator_qemu_processes_after": [
+    "\"emulator.exe\",\"68020\",\"Console\",\"1\",\"11,828 K\""
+   ],
+   "emulator_qemu_processes_after": [],
+   "emulator_stop": {
+    "status": "stopped",
+    "pid": 70516,
+    "adb_emu_kill": {
+     "returncode": 0,
+     "stdout": "OK: killing emulator, bye bye\n\nOK\n\n",
+     "stderr": ""
+    }
+   },
+   "clean": true,
+   "ime_restored": true
+  },
+  "emulator_stop": {
+   "started_at": "2026-12-18T11:59:59+08:00",
+   "pid": 70516,
+   "adb_emu_kill": {
+    "returncode": 0,
+    "stdout": "OK: killing emulator, bye bye\n\nOK\n\n",
+    "stderr": ""
+   },
+   "taskkill": null,
+   "process_returncode": 0,
+   "already_exited": false,
+   "status": "stopped",
+   "serial_present_before_stop": true,
+   "stopped_at": "2026-12-18T12:00:01+08:00",
+   "still_running": false,
+   "adb_serials_after": [],
+   "adb_devices_after_returncode": 0,
+   "initial_emulator_qemu_processes_after": [
+    "\"emulator.exe\",\"68020\",\"Console\",\"1\",\"11,828 K\""
+   ],
+   "emulator_qemu_processes_after": [],
+   "port_5554_in_use_after": false,
+   "cleanup_wait_seconds": 35.0,
+   "clean": true
+  },
+  "ime": {
+   "restored": true,
+   "before": {
+    "show_ime_with_hard_keyboard": "0",
+    "default_input_method": "com.github.uiautomator/.AdbKeyboard"
+   },
+   "after_restore": {
+    "show_ime_with_hard_keyboard": "0",
+    "default_input_method": "com.github.uiautomator/.AdbKeyboard"
+   },
+   "mode": "gboard-show-ime"
+  },
+  "child_log_tail": [
+   "[2026-12-18T11:57:58+08:00] LT-WO-12C formal replay start: run_id=lt15_repeat_real_v3__device version=8.1 ime_mode=gboard-show-ime",
+   "[2026-12-18T11:57:58+08:00] candidate PASS: 6 events (4 actions), lines=[33, 34, 35, 36, 37, 38] sha=7feb842305af8ea7b82190a40e15236c1ea10d8f10151f60660cea39f4bd9188 mock=True",
+   "[2026-12-18T11:58:00+08:00] emulator launched pid=70516 args=['-avd', 'Pixel_9', '-port', '5554', '-no-window', '-no-audio', '-no-snapshot', '-no-boot-anim', '-gpu', 'swiftshader_indirect']",
+   "[2026-12-18T11:58:36+08:00] boot completed in 36.2s; AVD=Pixel_9",
+   "[2026-12-18T11:58:46+08:00] install PASS: {'expected_version_name': '2.7.50550-alpha-2025-11-17', 'expected_version_code': '50550', 'actual_version_name': '2.7.50550-alpha-2025-11-17', 'actual_version_code': '50550', 'match': True, 'evidence_file': 'raw/dumpsys_package_after_install.txt'}",
+   "[2026-12-18T11:58:48+08:00] profile gate: match=True stable_live=1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+   "[2026-12-18T11:58:55+08:00] IME environment: mode=gboard-show-ime before(show_ime=0,default_ime=com.github.uiautomator/.AdbKeyboard,cur=com.github.uiautomator/.AdbKeyboard) after(show_ime=1,default_ime=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME,cur=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME) ready=True failures=[]",
+   "[2026-12-18T11:59:02+08:00] pre-reset state: top=com.google.android.apps.nexuslauncher/.NexusLauncherActivity lists=[]",
+   "[2026-12-18T11:59:29+08:00] reset finished rc=0 marker=True lists=True timed_out=False duration=26.8s",
+   "[2026-12-18T11:59:33+08:00] reset PASS rc=0 lists=['alpha', 'beta', 'gamma']",
+   "[2026-12-18T11:59:33+08:00] clean-reset binding valid=True rows=['alpha', 'beta', 'gamma'] target_row=beta failures=[]",
+   "[2026-12-18T11:59:33+08:00] pre-replay gate: binding_valid=True ime_after_reset=True failures=[] gate_passed=True",
+   "[2026-12-18T11:59:53+08:00] replayer subprocess finished rc=0 timed_out=False duration=19.1s old_result=True",
+   "[2026-12-18T11:59:57+08:00] Replayer outcome=COMPLETED; Oracle selection mode=completed_oracle status=TARGET_VIOLATION target=True",
+   "[2026-12-18T11:59:59+08:00] IME restore: restored=True errors=[]",
+   "[2026-12-18T12:00:23+08:00] emulator stop status=stopped clean=True serials=[] processes=0 ime_restored=True",
+   "[2026-12-18T12:00:25+08:00] replay-result-1 written: execution_status=COMPLETED oracle_status=TARGET_VIOLATION target=True violation_details=1 unresolved=0 schema=PASS",
+   "[2026-12-18T12:00:25+08:00] LT-WO-12C finished: status=TARGET_VIOLATION execution_status=COMPLETED oracle_status=TARGET_VIOLATION target=True"
+  ],
+  "run_log_bytes": 2619,
+  "run_log_sha256": "0aec4377e1143abcac2b2a407e0d69abe871fa8e681314f8a4c3012d6c925ef8",
+  "root_files": {
+   "count": 97,
+   "bytes": 6669813,
+   "tree_digest_sha256": "d9054e84fb74b1a35e907d3eba21386bb007d9d6e193b8ff3e7c954651260fa3",
+   "replay_files": 88,
+   "replay_bytes": 6402852,
+   "replay_tree_digest": "d70a862bd62c6022ee1912950ab77a364054ec4631e887ef202223c6bacc0460"
+  },
+  "child_files": {
+   "count": 89,
+   "bytes": 6414772,
+   "tree_digest_sha256": "7fa475515aee9dd993ce168b21ea6f85a807566f9084da3d8daec070dc6b84dc"
+  },
+  "validator": {
+   "valid": true,
+   "errors": [],
+   "warnings": [],
+   "checks": [
+    [
+     "schema",
+     "PASS"
+    ],
+    [
+     "identity",
+     "PASS"
+    ],
+    [
+     "execution_oracle_target",
+     "PASS"
+    ],
+    [
+     "evidence",
+     "PASS"
+    ],
+    [
+     "request_binding",
+     "PASS"
+    ],
+    [
+     "hashes",
+     "PASS"
+    ],
+    [
+     "counts",
+     "PASS"
+    ]
+   ]
+  },
+  "evidence_check": {
+   "files": 43,
+   "all_exist": true,
+   "all_bytes_match": true,
+   "all_sha_match": true,
+   "all_under_replay": true
+  },
+  "api_replay_result_status": 200,
+  "api_replay_result_matches_file": true,
+  "validation_manifest": {
+   "sha256": "74a65a26296c0b13ea08aabb7302a5910f8f856de483dcdc8eb7ae626fd52f4b",
+   "valid": true,
+   "error_codes": null
+  }
+ },
+ "details": {
+  "root_rr_hashes": {
+   "app_apk_sha256": "fa74af46178fd7b5b113580741413b5dd8e74bd79afed8548716a25bd60cd9e1",
+   "candidate_trace_sha256": "7feb842305af8ea7b82190a40e15236c1ea10d8f10151f60660cea39f4bd9188",
+   "device_profile_hash": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+   "normalized_trace_sha256": "21bf1d6d5677ac414a436b7392014d14162c9dea3e40fa70fec01d274a1f8390",
+   "request_sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041",
+   "reset_preset_sha256": "7c559f66c30906e9208637e2bb797be4088d15dbaed97082e378b456f6140367",
+   "source_trace_sha256": "7bc19cafc4656f84b32206fe6c2c93640b18a6fe5a96aa2384428984e3476e2a",
+   "vc_sha256": "220f198062ae9eaf0eada2a77f11d2d541935725c82fb59d6fb44ff19a9e05f0"
+  },
+  "root_rr_versions": {
+   "adapter_version": "lt-wo-12c-formal-device-replay-1",
+   "agent_model": null,
+   "agent_policy": "no-agent",
+   "agent_prompt_version": null,
+   "oracle_policy": "independent clean-reset Oracle on actual replay_after XML + contract; legacy Replayer bug_reproduced/verdict_kind never used",
+   "oracle_version": "independent-wiki-rename-oracle-1",
+   "platform_version": "llm-tr-platform-0.3.0",
+   "replayer_version": "Replayer_Mode1 v8.1 (sha256=eb226d009e52246fddbe06ea5362b9dca6b8d62e0362b912c0eac4321e7ae39b) [LT-WO-12C formal entry]",
+   "reset_policy": "one reset per run via uploaded package RestartWiki_rename.py + preset_3lists.db; no -wipe-data"
+  },
+  "root_rr_schema_version": "replay-result-1",
+  "root_rr_run_id": "lt15_repeat_real_v3",
+  "root_rr_extra_violations": [],
+  "root_rr_violation_count": 1,
+  "root_rr_evidence_count": 43,
+  "root_rr_evidence_request": "replay/request.json",
+  "root_rr_evidence_run_dir": "runs/lt15_repeat_real_v3",
+  "root_rr_replay_sha256": null,
+  "root_rr_replay_result_equals_root": null,
+  "root_manifest_replay_verdict": {
+   "execution_status": "COMPLETED",
+   "is_oracle_verdict": true,
+   "is_replay_result": true,
+   "kind": "oracle_verdict",
+   "oracle_status": "TARGET_VIOLATION",
+   "target_reproduced": true
+  },
+  "root_manifest_replay_is_replay_result": true,
+  "root_manifest_replay_is_oracle_verdict": true,
+  "api_detail_is_replay_result": true,
+  "api_detail_replay_verdict": {
+   "kind": "oracle_verdict",
+   "execution_status": "COMPLETED",
+   "oracle_status": "TARGET_VIOLATION",
+   "target_reproduced": true,
+   "is_replay_result": true,
+   "is_oracle_verdict": true
+  },
+  "api_detail_result_kind": null,
+  "api_detail_result_ready": null,
+  "child_rr_bytes": 11920,
+  "child_rr_sha256": "621379c573d0c2b51dce5e2784abefcadbeab4a501584e3194b7f2ec58435dad",
+  "child_rr_hashes": {
+   "candidate_trace_sha256": "7feb842305af8ea7b82190a40e15236c1ea10d8f10151f60660cea39f4bd9188",
+   "device_profile_hash": "1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402",
+   "source_trace_sha256": "7bc19cafc4656f84b32206fe6c2c93640b18a6fe5a96aa2384428984e3476e2a",
+   "request_sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041",
+   "app_apk_sha256": "fa74af46178fd7b5b113580741413b5dd8e74bd79afed8548716a25bd60cd9e1",
+   "reset_preset_sha256": "7c559f66c30906e9208637e2bb797be4088d15dbaed97082e378b456f6140367",
+   "vc_sha256": "220f198062ae9eaf0eada2a77f11d2d541935725c82fb59d6fb44ff19a9e05f0",
+   "normalized_trace_sha256": "21bf1d6d5677ac414a436b7392014d14162c9dea3e40fa70fec01d274a1f8390"
+  },
+  "child_rr_versions": {
+   "replayer_version": "Replayer_Mode1 v8.1 (sha256=eb226d009e52246fddbe06ea5362b9dca6b8d62e0362b912c0eac4321e7ae39b) [LT-WO-12C formal entry]",
+   "oracle_version": "independent-wiki-rename-oracle-1",
+   "platform_version": "llm-tr-platform-0.3.0",
+   "adapter_version": "lt-wo-12c-formal-device-replay-1",
+   "oracle_policy": "independent clean-reset Oracle on actual replay_after XML + contract; legacy Replayer bug_reproduced/verdict_kind never used",
+   "reset_policy": "one reset per run via uploaded package RestartWiki_rename.py + preset_3lists.db; no -wipe-data",
+   "agent_policy": "no-agent",
+   "agent_model": null,
+   "agent_prompt_version": null
+  },
+  "child_manifest": {
+   "schema": "llm-tr-replay-evidence-manifest-1",
+   "run_id": "lt15_repeat_real_v3__device",
+   "no_real_llm": true,
+   "mock_candidate": true,
+   "candidate_lines": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "candidate_event_count": null,
+   "candidate_action_count": 4,
+   "version": "8.1",
+   "replayer": {
+    "replayer_path": "D:\\KEA\\v1.0.3\\Kea2\\Reducer_kea\\version_8.1\\Replayer_Mode1.py",
+    "replayer_sha256": "eb226d009e52246fddbe06ea5362b9dca6b8d62e0362b912c0eac4321e7ae39b",
+    "replayer_bytes": 163533,
+    "vc_path": "D:\\KEA\\LLM-TR\\uploads\\pkg_cfde57d5823e9a96\\extracted\\vc\\violation_checks.py",
+    "vc_sha256": "c03da2cc69158913d18469a97d7cf9cf25b5800d682d1e4aa93b7603c4323be4",
+    "vc_bytes": 42828,
+    "version": "8.1",
+    "known_pair": true,
+    "label": "Replayer_Mode1 v8.1"
+   },
+   "agent_model": null,
+   "real_model_called": null,
+   "device_started": null
+  },
+  "child_manifest_keys": [
+   "attempt_note",
+   "authorization",
+   "baseline_profile",
+   "candidate_action_count",
+   "candidate_keep_sha256",
+   "candidate_line_count",
+   "candidate_lines",
+   "candidate_source",
+   "candidate_trace_sha256",
+   "clean_reset_binding_validation",
+   "clean_reset_contract",
+   "clean_reset_contract_precheck",
+   "cleanup",
+   "created_at",
+   "device",
+   "device_profile_baseline_file",
+   "device_profile_hash",
+   "emulator_stop",
+   "entry",
+   "events",
+   "execution_status",
+   "execution_status_pre_result",
+   "hashes",
+   "ime_environment",
+   "legacy_replayer_result",
+   "mock_candidate",
+   "no_real_llm",
+   "notes",
+   "oracle_contract",
+   "oracle_contract_precheck",
+   "oracle_result",
+   "oracle_selection_mode",
+   "oracle_selection_notes",
+   "oracle_status",
+   "post_replay_state",
+   "pre_replay_gate",
+   "precondition_missing_events",
+   "record_evidence",
+   "reference_reset_after_xml",
+   "reference_reset_after_xml_sha256",
+   "replay_evidence_audit",
+   "replay_process",
+   "replay_result",
+   "replayer",
+   "replayer_internal",
+   "replayer_legacy_vc_sha256",
+   "replayer_runner",
+   "reset",
+   "run_id",
+   "saved_page_state",
+   "schema",
+   "schema_validation",
+   "target_action_id",
+   "target_action_present_in_candidate",
+   "target_reproduced",
+   "task",
+   "unresolved_events",
+   "updated_at",
+   "version",
+   "versions",
+   "violation_details"
+  ],
+  "child_oracle_keys": [
+   "classification_context",
+   "contract",
+   "evaluated_at",
+   "evaluation_mode",
+   "evidence",
+   "execution_status_context",
+   "notes",
+   "oracle_status",
+   "oracle_version",
+   "post_state_observation",
+   "precondition_missing_events",
+   "schema",
+   "target_binding",
+   "target_reproduced",
+   "trace_id",
+   "unresolved_events",
+   "violation_details"
+  ],
+  "child_oracle_summary": {
+   "status": null,
+   "target_reproduced": true,
+   "is_oracle_verdict": null,
+   "mode": null,
+   "oracle_status": "TARGET_VIOLATION"
+  },
+  "child_request_keys": [
+   "attempt_note",
+   "authorization",
+   "baseline_profile",
+   "candidate_action_count",
+   "candidate_derivation",
+   "candidate_event_count",
+   "candidate_keep",
+   "candidate_keep_path",
+   "candidate_keep_sha256",
+   "candidate_lines",
+   "candidate_mock",
+   "candidate_source",
+   "candidate_trace",
+   "candidate_trace_bytes",
+   "candidate_trace_sha256",
+   "clean_reset_binding_validation",
+   "clean_reset_contract_precheck",
+   "cleanup",
+   "device",
+   "device_stop",
+   "entry",
+   "ime_environment_before_replay",
+   "ime_environment_final",
+   "ime_plan",
+   "ime_restore",
+   "legacy_replayer_result",
+   "mock_candidate",
+   "normalized_trace_sha256",
+   "oracle_contract",
+   "oracle_selection_mode",
+   "oracle_selection_notes",
+   "pre_replay_gate",
+   "precondition_missing_events",
+   "record_evidence",
+   "reference_reset_xml",
+   "replayer",
+   "replayer_legacy_vc_sha256",
+   "reset",
+   "run_id",
+   "saved_page_state",
+   "schema",
+   "source_map_sha256",
+   "source_package",
+   "source_steps_sha256",
+   "started_at",
+   "target_action_id",
+   "target_action_present_in_candidate",
+   "task",
+   "vc_note",
+   "version"
+  ],
+  "child_request_run_id": "lt15_repeat_real_v3__device",
+  "child_request_task": "LT-WO-12C",
+  "root_request_keys": [
+   "anchors",
+   "device_profile_hash",
+   "normalized_sha256",
+   "note",
+   "package_id",
+   "package_sha256",
+   "received_at",
+   "run_id",
+   "schema",
+   "server_resolved",
+   "source",
+   "source_map_sha256",
+   "trace_id"
+  ],
+  "root_request_run_id": "lt15_repeat_real_v3",
+  "root_request_ancors": null,
+  "candidate_keep_keys": [
+   "adapter",
+   "graph_sha256",
+   "keep",
+   "mock_run",
+   "note",
+   "parse",
+   "prompt_file",
+   "prompt_sha256",
+   "prompt_version",
+   "rationale",
+   "raw_output_file",
+   "schema",
+   "trace_id"
+  ],
+  "candidate_keep": {
+   "keep": [
+    "wiki_rename102_v2-line-000033",
+    "wiki_rename102_v2-line-000034",
+    "wiki_rename102_v2-line-000035",
+    "wiki_rename102_v2-line-000036",
+    "wiki_rename102_v2-line-000037",
+    "wiki_rename102_v2-line-000038"
+   ],
+   "keep_count": 6,
+   "action_count": 4,
+   "sha256": "e613d66bee7b8dd71e5e441b5511491871c240826b6bbd41291a60f7ab31281c",
+   "bytes": 1199,
+   "candidate_sha256_expected": "7feb842305af8ea7b82190a40e15236c1ea10d8f10151f60660cea39f4bd9188"
+  },
+  "log_checks": {
+   "reset_finished_count": 1,
+   "reset_pass_count": 1,
+   "wipe_data_present": false,
+   "replayer_duration_line": [
+    "[2026-12-18T11:59:53+08:00] replayer subprocess finished rc=0 timed_out=False duration=19.1s old_result=True"
+   ],
+   "replayer_start_lines": [
+    "[2026-12-18T11:59:53+08:00] replayer subprocess finished rc=0 timed_out=False duration=19.1s old_result=True",
+    "[2026-12-18T11:59:57+08:00] Replayer outcome=COMPLETED; Oracle selection mode=completed_oracle status=TARGET_VIOLATION target=True"
+   ],
+   "emulator_launch_line": [
+    "[2026-12-18T11:58:00+08:00] emulator launched pid=70516 args=['-avd', 'Pixel_9', '-port', '5554', '-no-window', '-no-audio', '-no-snapshot', '-no-boot-anim', '-gpu', 'swiftshader_indirect']"
+   ],
+   "ime_lines": [
+    "[2026-12-18T11:58:55+08:00] IME environment: mode=gboard-show-ime before(show_ime=0,default_ime=com.github.uiautomator/.AdbKeyboard,cur=com.github.uiautomator/.AdbKeyboard) after(show_ime=1,default_ime=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME,cur=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME) ready=True failures=[]",
+    "[2026-12-18T11:59:59+08:00] IME restore: restored=True errors=[]"
+   ],
+   "reset_lines": [
+    "[2026-12-18T11:59:02+08:00] pre-reset state: top=com.google.android.apps.nexuslauncher/.NexusLauncherActivity lists=[]",
+    "[2026-12-18T11:59:29+08:00] reset finished rc=0 marker=True lists=True timed_out=False duration=26.8s",
+    "[2026-12-18T11:59:33+08:00] reset PASS rc=0 lists=['alpha', 'beta', 'gamma']",
+    "[2026-12-18T11:59:33+08:00] clean-reset binding valid=True rows=['alpha', 'beta', 'gamma'] target_row=beta failures=[]",
+    "[2026-12-18T11:59:33+08:00] pre-replay gate: binding_valid=True ime_after_reset=True failures=[] gate_passed=True"
+   ],
+   "oracle_lines": [
+    "[2026-12-18T11:59:57+08:00] Replayer outcome=COMPLETED; Oracle selection mode=completed_oracle status=TARGET_VIOLATION target=True",
+    "[2026-12-18T12:00:25+08:00] replay-result-1 written: execution_status=COMPLETED oracle_status=TARGET_VIOLATION target=True violation_details=1 unresolved=0 schema=PASS",
+    "[2026-12-18T12:00:25+08:00] LT-WO-12C finished: status=TARGET_VIOLATION execution_status=COMPLETED oracle_status=TARGET_VIOLATION target=True"
+   ],
+   "wipe_mentions": [],
+   "attempt_mentions": [],
+   "real_llm_mentions": []
+  },
+  "root_log_matches_child": true,
+  "root_log_equals_child_log_sha": true,
+  "child_run_log_lines": 18,
+  "run_log_head": [
+   "[2026-12-18T11:57:58+08:00] LT-WO-12C formal replay start: run_id=lt15_repeat_real_v3__device version=8.1 ime_mode=gboard-show-ime",
+   "[2026-12-18T11:57:58+08:00] candidate PASS: 6 events (4 actions), lines=[33, 34, 35, 36, 37, 38] sha=7feb842305af8ea7b82190a40e15236c1ea10d8f10151f60660cea39f4bd9188 mock=True",
+   "[2026-12-18T11:58:00+08:00] emulator launched pid=70516 args=['-avd', 'Pixel_9', '-port', '5554', '-no-window', '-no-audio', '-no-snapshot', '-no-boot-anim', '-gpu', 'swiftshader_indirect']",
+   "[2026-12-18T11:58:36+08:00] boot completed in 36.2s; AVD=Pixel_9",
+   "[2026-12-18T11:58:46+08:00] install PASS: {'expected_version_name': '2.7.50550-alpha-2025-11-17', 'expected_version_code': '50550', 'actual_version_name': '2.7.50550-alpha-2025-11-17', 'actual_version_code': '50550', 'match': True, 'evidence_file': 'raw/dumpsys_package_after_install.txt'}"
+  ],
+  "run_log_tail": [
+   "[2026-12-18T11:59:33+08:00] clean-reset binding valid=True rows=['alpha', 'beta', 'gamma'] target_row=beta failures=[]",
+   "[2026-12-18T11:59:33+08:00] pre-replay gate: binding_valid=True ime_after_reset=True failures=[] gate_passed=True",
+   "[2026-12-18T11:59:53+08:00] replayer subprocess finished rc=0 timed_out=False duration=19.1s old_result=True",
+   "[2026-12-18T11:59:57+08:00] Replayer outcome=COMPLETED; Oracle selection mode=completed_oracle status=TARGET_VIOLATION target=True",
+   "[2026-12-18T11:59:59+08:00] IME restore: restored=True errors=[]",
+   "[2026-12-18T12:00:23+08:00] emulator stop status=stopped clean=True serials=[] processes=0 ime_restored=True",
+   "[2026-12-18T12:00:25+08:00] replay-result-1 written: execution_status=COMPLETED oracle_status=TARGET_VIOLATION target=True violation_details=1 unresolved=0 schema=PASS",
+   "[2026-12-18T12:00:25+08:00] LT-WO-12C finished: status=TARGET_VIOLATION execution_status=COMPLETED oracle_status=TARGET_VIOLATION target=True"
+  ]
+ },
+ "service_log_audit": {
+  "launch_command": "py -3.9 -B platform\\backend\\api.py --port 8000 --replay-adapter local-device --allow-real-device --allow-oracle-verdict",
+  "startup_line": "LLM-TR local backend starting on http://127.0.0.1:8000 (loopback only; read_only=False; runs_root=D:\\KEA\\LLM-TR\\runs; replay_adapter=local-device; allow_real_device=True; allow_oracle_verdict=True; mock/stub never accept Oracle verdicts)",
+  "server_process_pid": 70676,
+  "post_replay_count": 1,
+  "post_runs_count": 1,
+  "post_replay_status": 202,
+  "post_runs_status": 201,
+  "get_replay_result_count": 1,
+  "get_replay_result_status": 200,
+  "other_write_methods": "none observed",
+  "http_errors": "none observed (all responses 200/201/202)",
+  "retry_observed": false,
+  "notes": "Service log shows exactly one POST /api/runs/lt15_repeat_real_v3/replay (202) and one POST /api/runs (201); no second replay trigger, no DELETE/PUT/PATCH; server was stopped after evidence capture; job output was captured from the managed background job.",
+  "key_lines": [
+   "LLM-TR local backend starting on http://127.0.0.1:8000 (loopback only; read_only=False; runs_root=D:\\KEA\\LLM-TR\\runs; replay_adapter=local-device; allow_real_device=True; allow_oracle_verdict=True; mock/stub never accept Oracle verdicts)",
+   "INFO:     127.0.0.1:57113 - \"POST /api/runs HTTP/1.1\" 201 Created",
+   "INFO:     127.0.0.1:57133 - \"POST /api/runs/lt15_repeat_real_v3/replay HTTP/1.1\" 202 Accepted",
+   "INFO:     127.0.0.1:60742 - \"GET /api/runs/lt15_repeat_real_v3/replay-result HTTP/1.1\" 200 OK",
+   "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)"
+  ]
+ },
+ "child_run_log": "[2026-12-18T11:57:58+08:00] LT-WO-12C formal replay start: run_id=lt15_repeat_real_v3__device version=8.1 ime_mode=gboard-show-ime\n[2026-12-18T11:57:58+08:00] candidate PASS: 6 events (4 actions), lines=[33, 34, 35, 36, 37, 38] sha=7feb842305af8ea7b82190a40e15236c1ea10d8f10151f60660cea39f4bd9188 mock=True\n[2026-12-18T11:58:00+08:00] emulator launched pid=70516 args=['-avd', 'Pixel_9', '-port', '5554', '-no-window', '-no-audio', '-no-snapshot', '-no-boot-anim', '-gpu', 'swiftshader_indirect']\n[2026-12-18T11:58:36+08:00] boot completed in 36.2s; AVD=Pixel_9\n[2026-12-18T11:58:46+08:00] install PASS: {'expected_version_name': '2.7.50550-alpha-2025-11-17', 'expected_version_code': '50550', 'actual_version_name': '2.7.50550-alpha-2025-11-17', 'actual_version_code': '50550', 'match': True, 'evidence_file': 'raw/dumpsys_package_after_install.txt'}\n[2026-12-18T11:58:48+08:00] profile gate: match=True stable_live=1b1411be39aee33e6004deae5dc5d90221c57a61b23b9caa2d70cdc5bd618402\n[2026-12-18T11:58:55+08:00] IME environment: mode=gboard-show-ime before(show_ime=0,default_ime=com.github.uiautomator/.AdbKeyboard,cur=com.github.uiautomator/.AdbKeyboard) after(show_ime=1,default_ime=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME,cur=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME) ready=True failures=[]\n[2026-12-18T11:59:02+08:00] pre-reset state: top=com.google.android.apps.nexuslauncher/.NexusLauncherActivity lists=[]\n[2026-12-18T11:59:29+08:00] reset finished rc=0 marker=True lists=True timed_out=False duration=26.8s\n[2026-12-18T11:59:33+08:00] reset PASS rc=0 lists=['alpha', 'beta', 'gamma']\n[2026-12-18T11:59:33+08:00] clean-reset binding valid=True rows=['alpha', 'beta', 'gamma'] target_row=beta failures=[]\n[2026-12-18T11:59:33+08:00] pre-replay gate: binding_valid=True ime_after_reset=True failures=[] gate_passed=True\n[2026-12-18T11:59:53+08:00] replayer subprocess finished rc=0 timed_out=False duration=19.1s old_result=True\n[2026-12-18T11:59:57+08:00] Replayer outcome=COMPLETED; Oracle selection mode=completed_oracle status=TARGET_VIOLATION target=True\n[2026-12-18T11:59:59+08:00] IME restore: restored=True errors=[]\n[2026-12-18T12:00:23+08:00] emulator stop status=stopped clean=True serials=[] processes=0 ime_restored=True\n[2026-12-18T12:00:25+08:00] replay-result-1 written: execution_status=COMPLETED oracle_status=TARGET_VIOLATION target=True violation_details=1 unresolved=0 schema=PASS\n[2026-12-18T12:00:25+08:00] LT-WO-12C finished: status=TARGET_VIOLATION execution_status=COMPLETED oracle_status=TARGET_VIOLATION target=True\n",
+ "post_stop": {
+  "at": "2026-12-18T12:01:43+08:00",
+  "ports": {
+   "8000": false,
+   "8001": false,
+   "5554": false
+  },
+  "adb": "List of devices attached",
+  "processes": [
+   {
+    "image": "python.exe",
+    "pid": "70636"
+   }
+  ],
+  "staging": [],
+  "lock_file": {
+   "path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+   "exists": true,
+   "bytes": 450,
+   "sha256_before_probe": "d8acf78a815e03f37550a86387b953b674263b2a9f927dd44c4ec4fe706424f2",
+   "sha256_after_probe": "d8acf78a815e03f37550a86387b953b674263b2a9f927dd44c4ec4fe706424f2",
+   "md5_after_probe": "6d39802d2ee8cf0c70c1fbc0a1b22421",
+   "bytes_unchanged_by_probe": true,
+   "metadata_before_probe": {
+    "acquired_at": "2026-12-18T03:57:38.706Z",
+    "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+    "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+    "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+    "pid": 70676,
+    "purpose": "writable",
+    "runs_root": "D:\\KEA\\LLM-TR\\runs",
+    "schema": "llm-tr-runs-root-lock-1",
+    "service": "llm-tr-backend",
+    "version": "0.4.0"
+   },
+   "metadata_after_probe": {
+    "acquired_at": "2026-12-18T03:57:38.706Z",
+    "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+    "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+    "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+    "pid": 70676,
+    "purpose": "writable",
+    "runs_root": "D:\\KEA\\LLM-TR\\runs",
+    "schema": "llm-tr-runs-root-lock-1",
+    "service": "llm-tr-backend",
+    "version": "0.4.0"
+   }
+  },
+  "os_lock_release_probe": {
+   "attempted": true,
+   "acquired": true,
+   "error": null
+  },
+  "released": true
+ },
+ "lock_file": {
+  "exists": true,
+  "bytes": 450,
+  "sha256": "d8acf78a815e03f37550a86387b953b674263b2a9f927dd44c4ec4fe706424f2",
+  "md5": "6d39802d2ee8cf0c70c1fbc0a1b22421",
+  "metadata": {
+   "acquired_at": "2026-12-18T03:57:38.706Z",
+   "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+   "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+   "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+   "pid": 70676,
+   "purpose": "writable",
+   "runs_root": "D:\\KEA\\LLM-TR\\runs",
+   "schema": "llm-tr-runs-root-lock-1",
+   "service": "llm-tr-backend",
+   "version": "0.4.0"
+  },
+  "released_probe": {
+   "attempted": true,
+   "acquired": true,
+   "error": null
+  }
+ },
+ "comparison": {
+  "A_stage_b": {
+   "run_id": "lt11c_stage_b_real_v1",
+   "triggered_at": "2026-12-17T20:19:21+08:00",
+   "verdict_at": "2026-12-17T20:22:09+08:00",
+   "job_id": "replay-97b18e494f70",
+   "root_state_chain": [
+    "UPLOADED",
+    "NORMALIZED",
+    "REDUCED",
+    "VALIDATED",
+    "QUEUED",
+    "REPLAYING",
+    "VERDICT"
+   ],
+   "root_verdict": {
+    "state": "VERDICT",
+    "status": "ok",
+    "execution_status": "COMPLETED",
+    "oracle_status": "TARGET_VIOLATION",
+    "target_reproduced": true,
+    "api_is_replay_result": true,
+    "verdict_is_replay_result": true
+   },
+   "root_rr": {
+    "bytes": 12289,
+    "sha256": "3b4d59d26835c246b3b7ca7180bb0c7d542eeee06417eda8f96132b0b90d4bdd"
+   },
+   "root_manifest_sha256": "32097e90658d097ffd6ebe17d2748c437bc65d8b4b02862158ceadbae1693238",
+   "root_request": {
+    "bytes": 1651,
+    "sha256": "eb8813a0122b0eb12da568b160d008ad29d9a6e72e35ff210f0caf3d33fa2fe2"
+   },
+   "child_request": {
+    "bytes": 46882,
+    "sha256": "9e291ef3c12766a6d556ccf288b634d50c46fb26127a23151f91bfac9248e92b"
+   },
+   "child_rr": {
+    "bytes": 11924,
+    "sha256": "ccba4c39bb2b12143b2907a46e5d1bead944de23d46f602cdc505cadb0d29c55"
+   },
+   "counts": {
+    "input_event_count": 6,
+    "input_action_count": 4,
+    "actual_action_count": 4,
+    "skipped": 2,
+    "unresolved": 0,
+    "extra_violations": 0,
+    "evidence_files": 43
+   },
+   "violation": "observed f&( / expected f}&(<%xW / step 38 / pbt-03 / TITLE_TRUNCATED_PREFIX / event_id wiki_rename102_v2-line-000038 / evidence_path replay/xml/replay_after.xml",
+   "files": {
+    "root": {
+     "count": 97,
+     "bytes": 6179830,
+     "tree_digest": "6b9dbc2949e021d4de6ac267fb01ac6fca6f2fb170e63d468e03492e5fa39939"
+    },
+    "child": {
+     "count": 89,
+     "bytes": 5924583,
+     "tree_digest": "7d2d07394f6b31363bf244000a974afd9b7644bc8ee8ed5492c16e42d85e7493"
+    }
+   },
+   "cleanup": "child cleanup clean=true, ime_restored=true, emulator stopped; root ingested",
+   "valid": true
+  },
+  "B_v2_failed": {
+   "run_id": "lt15_repeat_real_v2",
+   "triggered_at": "2026-12-18T09:53:55+08:00",
+   "interrupted_at": "2026-12-18T09:54:23+08:00",
+   "job_id": "replay-00f2dbacb3b5",
+   "root_state_chain": [
+    "UPLOADED",
+    "NORMALIZED",
+    "REDUCED",
+    "VALIDATED",
+    "QUEUED",
+    "REPLAYING",
+    "VERDICT(interrupted)"
+   ],
+   "root_verdict": {
+    "state": "VERDICT",
+    "status": "replay_interrupted",
+    "execution_status": "INFRA_ERROR",
+    "oracle_status": "NOT_EVALUABLE",
+    "target_reproduced": null,
+    "api_is_replay_result": false,
+    "verdict_is_replay_result": false
+   },
+   "root_rr": null,
+   "root_manifest_sha256": "630536a2b3d6e51bc2952135a0de2714d4a11e20ba06a165504e8d0e4bc2526c",
+   "root_request": {
+    "bytes": 1649,
+    "sha256": "06b23b2f80a9c142c4d3be8822fbef53279ba1cecf73bc2324a30bc14525456a"
+   },
+   "child_request": {
+    "bytes": 46874,
+    "sha256": "c888a94e519708e48644483b430d680724c47e4ad92293c26ed66720e54ac17b"
+   },
+   "child_rr": {
+    "bytes": 11920,
+    "sha256": "7c9aa09d3c10a45cdea11a96f20ee8ce27aab8f721d1843a882585c559146fd0"
+   },
+   "counts": {
+    "note": "child completed 6/4/4, skipped 2, evidence 43, but NOT ingested"
+   },
+   "files": {
+    "root": {
+     "count": 96,
+     "bytes": 6641854,
+     "tree_digest": "c0bb220a4d70c2a0e824f3beee83b8a4f3b23f8ffbe3d05bbe6f4485f99ad878"
+    },
+    "child": {
+     "count": 89,
+     "bytes": 6436691,
+     "tree_digest": "5e5c1b9ce7c3ae4c03a44f7e0285e57a3da83ac42d5813690fe60f52e9d91596"
+    }
+   },
+   "cleanup": "child cleanup clean=true, ime_restored=true, emulator stopped; root NOT ingested (no replay-result)",
+   "valid": false,
+   "failure": "external LT-15B read-only backend on shared runs/ triggered startup auto-recovery (fixed in LT-WO-15C)"
+  },
+  "C_v3": {
+   "run_id": "lt15_repeat_real_v3",
+   "triggered_at": "2026-12-18T11:57:57+08:00",
+   "verdict_at": "2026-12-18T12:00:26+08:00",
+   "job_id": "replay-41f5e8e164a8",
+   "root_state_chain": [
+    "UPLOADED",
+    "NORMALIZED",
+    "REDUCED",
+    "VALIDATED",
+    "QUEUED",
+    "REPLAYING",
+    "VERDICT"
+   ],
+   "root_verdict": {
+    "sha256": "4296c8aab4ece8172dee551102b3b16666ddd2b2aa1d624ba8e83d9dd0e7b97a",
+    "bytes": 52323,
+    "state": "VERDICT",
+    "status": "ok",
+    "device_started": true,
+    "replay_started": true,
+    "real_model_called": false,
+    "is_replay_result": null,
+    "replay_result_path": "replay-result-1.json",
+    "reserved_states_entered": true,
+    "state_history": [
+     "UPLOADED",
+     "NORMALIZED",
+     "REDUCED",
+     "VALIDATED",
+     "QUEUED",
+     "REPLAYING",
+     "VERDICT"
+    ],
+    "replay": {
+     "status": "COMPLETED",
+     "attempt": 1,
+     "job_id": "replay-41f5e8e164a8",
+     "execution_status": "COMPLETED",
+     "oracle_status": "TARGET_VIOLATION",
+     "target_reproduced": true,
+     "oracle_verdict_allowed": true,
+     "require_device_profile": true,
+     "errors": [],
+     "adapter": {
+      "is_mock": false,
+      "kind": "device-subprocess",
+      "name": "local-device-replay-adapter",
+      "version": "8.1"
+     },
+     "adapter_metadata": {
+      "adapter": "local-device-replay-adapter",
+      "adapter_version": "lt-wo-11b-local-replay-adapter-1",
+      "child_run_dir": "D:\\KEA\\LLM-TR\\runs\\lt15_repeat_real_v3__device",
+      "child_run_id": "lt15_repeat_real_v3__device",
+      "device_replay_path": "D:\\KEA\\LLM-TR\\platform\\device\\device_replay.py",
+      "device_started": true,
+      "evidence_dir": "replay",
+      "fixture": false,
+      "progress": {
+       "child_run_id": "lt15_repeat_real_v3__device",
+       "execution_status": "COMPLETED",
+       "runner": "real",
+       "stage": "device-result-ingested"
+      },
+      "real_model_called": false,
+      "returncode": 0,
+      "runner": "real",
+      "version": "8.1"
+     },
+     "result_path": "replay-result-1.json",
+     "result_sha256": "5e7259acba70692a1280764f90e9210ba736eea55d18132938d66f42c9a782ee",
+     "result_bytes": 12285,
+     "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+     "request_binding": {
+      "at": "2026-12-18T04:00:26.027Z",
+      "bindings_separate": true,
+      "child_request_is_symlink": false,
+      "child_request_path": "replay/request.json",
+      "child_request_sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041",
+      "evidence_request_path": "replay/request.json",
+      "root_request_is_symlink": false,
+      "root_request_matches_record": true,
+      "root_request_path": "request.json",
+      "root_request_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+      "root_request_replay_recorded_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+      "root_request_sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4",
+      "schema": "llm-tr-replay-request-binding-1"
+     }
+    }
+   },
+   "root_rr": {
+    "bytes": 12285,
+    "sha256": "5e7259acba70692a1280764f90e9210ba736eea55d18132938d66f42c9a782ee"
+   },
+   "root_manifest_sha256": "4296c8aab4ece8172dee551102b3b16666ddd2b2aa1d624ba8e83d9dd0e7b97a",
+   "root_request": {
+    "bytes": 1649,
+    "sha256": "c0af2f06d8198575b6a353488c76a1bf66368145940f48a146fe1af3e3900de4"
+   },
+   "child_request": {
+    "bytes": 46874,
+    "sha256": "573dc8e21a636e7fdceb1ee0fa8405f5c52bd2cab17d6dac52d92fd3c89ec041"
+   },
+   "child_rr": {
+    "bytes": 11920,
+    "sha256": "621379c573d0c2b51dce5e2784abefcadbeab4a501584e3194b7f2ec58435dad"
+   },
+   "counts": {
+    "input_event_count": 6,
+    "input_action_count": 4,
+    "actual_action_count": 4,
+    "skipped": 2,
+    "unresolved": 0,
+    "extra_violations": 0,
+    "evidence_files": 43
+   },
+   "files": {
+    "root": {
+     "count": 97,
+     "bytes": 6669813,
+     "tree_digest_sha256": "d9054e84fb74b1a35e907d3eba21386bb007d9d6e193b8ff3e7c954651260fa3",
+     "replay_files": 88,
+     "replay_bytes": 6402852,
+     "replay_tree_digest": "d70a862bd62c6022ee1912950ab77a364054ec4631e887ef202223c6bacc0460"
+    },
+    "child": {
+     "count": 89,
+     "bytes": 6414772,
+     "tree_digest_sha256": "7fa475515aee9dd993ce168b21ea6f85a807566f9084da3d8daec070dc6b84dc"
+    }
+   },
+   "cleanup": "child cleanup clean=true, ime_restored=true, emulator stopped; root ingested normally; service stopped & lock released",
+   "valid": true
+  },
+  "hash_diffs": {
+   "A_vs_C_root": {
+    "same_count": 37,
+    "changed_count": 60,
+    "added_count": 0,
+    "removed_count": 0,
+    "added": [],
+    "removed": []
+   },
+   "A_vs_C_child": {
+    "same_count": 32,
+    "changed_count": 57,
+    "added_count": 0,
+    "removed_count": 0,
+    "added": [],
+    "removed": []
+   },
+   "B_vs_C_root": {
+    "same_count": 35,
+    "changed_count": 61,
+    "added_count": 1,
+    "removed_count": 0,
+    "added": [
+     "replay-result-1.json"
+    ],
+    "removed": []
+   },
+   "B_vs_C_child": {
+    "same_count": 30,
+    "changed_count": 59,
+    "added_count": 0,
+    "removed_count": 0,
+    "added": [],
+    "removed": []
+   },
+   "A_vs_C_root_same_files": [
+    "candidate_keep.json",
+    "graph.json",
+    "reducer_prompt.txt",
+    "reducer_raw_response.txt",
+    "replay/candidate.jsonl",
+    "replay/candidate_keep.json",
+    "replay/device_profile_baseline.json",
+    "replay/events.jsonl",
+    "replay/oracle/input_contract_clean_reset.json",
+    "replay/raw/emu_avd_name.txt",
+    "replay/raw/emu_avd_name_boot_verify.txt",
+    "replay/raw/install_stderr.txt",
+    "replay/raw/install_stdout.txt",
+    "replay/raw/replayer_internal.json",
+    "replay/raw/replayer_result_v81.json",
+    "replay/raw/settings_accelerometer_rotation.txt",
+    "replay/raw/settings_auto_time_zone.txt",
+    "replay/raw/settings_font_scale.txt",
+    "replay/raw/settings_system_locales.txt",
+    "replay/raw/settings_user_rotation.txt",
+    "replay/raw/sys_boot_completed.txt",
+    "replay/raw/wm_density.txt",
+    "replay/raw/wm_size.txt",
+    "replay/reference/lt10_v81_reset_after_reference.xml",
+    "replay/replayer_stderr.log",
+    "replay/reset/after.xml",
+    "replay/reset/reset_stderr.log",
+    "replay/screenshots/screenshot-18-070152687.png",
+    "replay/screenshots/screenshot-18-070157871.png",
+    "replay/screenshots/screenshot-18-070201682.png",
+    "replay/screenshots/screenshot-18-070207519.png",
+    "replay/screenshots/screenshot-18-070209973.png",
+    "replay/screenshots/screenshot-18-070216027.png",
+    "replay/xml/18-150152542-00021.xml",
+    "replay/xml/18-150218899-00022.xml",
+    "replay/xml/replay_after.xml",
+    "validation.json"
+   ],
+   "A_vs_C_child_same_files": [
+    "candidate.jsonl",
+    "candidate_keep.json",
+    "device_profile_baseline.json",
+    "events.jsonl",
+    "oracle/input_contract_clean_reset.json",
+    "raw/emu_avd_name.txt",
+    "raw/emu_avd_name_boot_verify.txt",
+    "raw/install_stderr.txt",
+    "raw/install_stdout.txt",
+    "raw/replayer_internal.json",
+    "raw/replayer_result_v81.json",
+    "raw/settings_accelerometer_rotation.txt",
+    "raw/settings_auto_time_zone.txt",
+    "raw/settings_font_scale.txt",
+    "raw/settings_system_locales.txt",
+    "raw/settings_user_rotation.txt",
+    "raw/sys_boot_completed.txt",
+    "raw/wm_density.txt",
+    "raw/wm_size.txt",
+    "reference/lt10_v81_reset_after_reference.xml",
+    "replayer_stderr.log",
+    "reset/after.xml",
+    "reset/reset_stderr.log",
+    "screenshots/screenshot-18-070152687.png",
+    "screenshots/screenshot-18-070157871.png",
+    "screenshots/screenshot-18-070201682.png",
+    "screenshots/screenshot-18-070207519.png",
+    "screenshots/screenshot-18-070209973.png",
+    "screenshots/screenshot-18-070216027.png",
+    "xml/18-150152542-00021.xml",
+    "xml/18-150218899-00022.xml",
+    "xml/replay_after.xml"
+   ]
+  }
+ },
+ "protected_assets": {
+  "pre_post": {
+   "stage_b_root_full": {
+    "equal_pre_post": true,
+    "pre_digest": "6b9dbc2949e021d4de6ac267fb01ac6fca6f2fb170e63d468e03492e5fa39939",
+    "post_digest": "6b9dbc2949e021d4de6ac267fb01ac6fca6f2fb170e63d468e03492e5fa39939",
+    "matches_lt15c": true
+   },
+   "stage_b_child_full": {
+    "equal_pre_post": true,
+    "pre_digest": "7d2d07394f6b31363bf244000a974afd9b7644bc8ee8ed5492c16e42d85e7493",
+    "post_digest": "7d2d07394f6b31363bf244000a974afd9b7644bc8ee8ed5492c16e42d85e7493",
+    "matches_lt15c": true
+   },
+   "v2_root_full": {
+    "equal_pre_post": true,
+    "pre_digest": "c0bb220a4d70c2a0e824f3beee83b8a4f3b23f8ffbe3d05bbe6f4485f99ad878",
+    "post_digest": "c0bb220a4d70c2a0e824f3beee83b8a4f3b23f8ffbe3d05bbe6f4485f99ad878",
+    "matches_lt15c": true
+   },
+   "v2_child_full": {
+    "equal_pre_post": true,
+    "pre_digest": "5e5c1b9ce7c3ae4c03a44f7e0285e57a3da83ac42d5813690fe60f52e9d91596",
+    "post_digest": "5e5c1b9ce7c3ae4c03a44f7e0285e57a3da83ac42d5813690fe60f52e9d91596",
+    "matches_lt15c": true
+   },
+   "lt13_full": {
+    "equal_pre_post": true,
+    "pre_digest": "4bcfda0a78f613ed55e1d0e7899f32ab5065d7bc7b15fc67324268b33eb67821",
+    "post_digest": "4bcfda0a78f613ed55e1d0e7899f32ab5065d7bc7b15fc67324268b33eb67821",
+    "matches_lt15c": true
+   },
+   "uploads_full": {
+    "equal_pre_post": true,
+    "pre_digest": "2820d60275e697059dca102ca06d3d3c388fdd176a0ce7f2da809c0ce82ce6cd",
+    "post_digest": "2820d60275e697059dca102ca06d3d3c388fdd176a0ce7f2da809c0ce82ce6cd",
+    "matches_lt15c": true
+   },
+   "web_full": {
+    "equal_pre_post": true,
+    "pre_digest": "aebbd0c27b8518bdbe36a2b5fb7ddd0ebd4d1c5b9c2f42b7e1e8d4edee1006c5",
+    "post_digest": "aebbd0c27b8518bdbe36a2b5fb7ddd0ebd4d1c5b9c2f42b7e1e8d4edee1006c5",
+    "matches_lt15c": null
+   },
+   "platform_device_full": {
+    "equal_pre_post": true,
+    "pre_digest": "97c9c222c78ff5c04754159d9296f764f4b74e8815f3db6b56f34a816dcbe93a",
+    "post_digest": "97c9c222c78ff5c04754159d9296f764f4b74e8815f3db6b56f34a816dcbe93a",
+    "matches_lt15c": true
+   },
+   "platform_backend_full": {
+    "equal_pre_post": true,
+    "pre_digest": "2d41cabe5d05c126e3a30b2a908928aa62c41560f4ea0f2cdf989f3b0793bc43",
+    "post_digest": "2d41cabe5d05c126e3a30b2a908928aa62c41560f4ea0f2cdf989f3b0793bc43",
+    "matches_lt15c": null
+   },
+   "tests_full": {
+    "equal_pre_post": true,
+    "pre_digest": "11dbc2a2bf13ef4fad1e8f6a6c7aaa45904dc0982141113ff1a8516c954a6532",
+    "post_digest": "11dbc2a2bf13ef4fad1e8f6a6c7aaa45904dc0982141113ff1a8516c954a6532",
+    "matches_lt15c": null
+   },
+   "contracts_full": {
+    "equal_pre_post": true,
+    "pre_digest": "95cef8b4806a92d27d48cb46b24e2d6ac23768557698678ed219d549257d0a4b",
+    "post_digest": "95cef8b4806a92d27d48cb46b24e2d6ac23768557698678ed219d549257d0a4b",
+    "matches_lt15c": true
+   },
+   "packages_full": {
+    "equal_pre_post": true,
+    "pre_digest": "ed316446f3c112cd30cad143434eb6c83f3aa3f4098fd62826002f9474fbd21a",
+    "post_digest": "ed316446f3c112cd30cad143434eb6c83f3aa3f4098fd62826002f9474fbd21a",
+    "matches_lt15c": true
+   },
+   "experiments_full": {
+    "equal_pre_post": true,
+    "pre_digest": "f81b79a04d16110fc355359824a7d475190ebc8c1d5471327e208b4238c7ff70",
+    "post_digest": "f81b79a04d16110fc355359824a7d475190ebc8c1d5471327e208b4238c7ff70",
+    "matches_lt15c": true
+   },
+   "agentic_replayer_full": {
+    "equal_pre_post": true,
+    "pre_digest": "077b80b839c83ecfbab4147a0efb8f2c3b1c860ef1ff50ca41abaabcd5f93bdf",
+    "post_digest": "077b80b839c83ecfbab4147a0efb8f2c3b1c860ef1ff50ca41abaabcd5f93bdf",
+    "matches_lt15c": true
+   }
+  },
+  "runs_added": [
+   "lt15_repeat_real_v3",
+   "lt15_repeat_real_v3__device"
+  ],
+  "runs_removed": [],
+  "existing_runs_key_equal": true,
+  "pre_staging": [],
+  "post_staging": [],
+  "lock_pre": {
+   "exists": false
+  },
+  "lock_post": {
+   "exists": true,
+   "bytes": 450,
+   "sha256": "d8acf78a815e03f37550a86387b953b674263b2a9f927dd44c4ec4fe706424f2",
+   "metadata": {
+    "acquired_at": "2026-12-18T03:57:38.706Z",
+    "lock_mechanism": "msvcrt.locking(LK_NBLCK,1)",
+    "lock_path": "D:\\KEA\\LLM-TR\\.runs.llm-tr-backend.lock",
+    "note": "OS file lock is authoritative; pid/timestamps are informational and a stale file never blocks a restart",
+    "pid": 70676,
+    "purpose": "writable",
+    "runs_root": "D:\\KEA\\LLM-TR\\runs",
+    "schema": "llm-tr-runs-root-lock-1",
+    "service": "llm-tr-backend",
+    "version": "0.4.0"
+   }
+  },
+  "new_v3": {
+   "root": {
+    "files": 97,
+    "bytes": 6669813,
+    "tree_digest": "d9054e84fb74b1a35e907d3eba21386bb007d9d6e193b8ff3e7c954651260fa3"
+   },
+   "child": {
+    "files": 89,
+    "bytes": 6414772,
+    "tree_digest": "7fa475515aee9dd993ce168b21ea6f85a807566f9084da3d8daec070dc6b84dc"
+   }
+  },
+  "code_hashes_unchanged_from_lt15c": {
+   "api.py": "f508d60e96da291b92df0b8d3fc2003f45e2b0e5795e59680800b122d1c2abfd",
+   "run_service.py": "ae9de2613ea8af935d7270f2c1a3a1fdece0fe30257559ee84512cacf4258854",
+   "runs_root_lock.py": "7e66796c50d9bc4dbc6b458dd6095a070e1224a2ed08fc36cf30115c920a5a81"
+  }
+ },
+ "isolation_and_no_retry": {
+  "backend_pid": 70676,
+  "lock_holder_pid_pre_trigger": 70676,
+  "lock_holder_pid_post_replay": 70676,
+  "lock_holder_pid_post_stop_metadata": 70676,
+  "port_8001_free": "pre-trigger, post-replay, post-stop all false",
+  "other_backend_observed": false,
+  "other_python_or_uvicorn_observed": "only our backend PID 70676 and the short-lived trigger/verify scripts; no second API/uvicorn process",
+  "dsh_note": "Pre-trigger DSH subprocess count was 3 (our trigger shell + older DSH helper shells; one stale helper from 2026-12-17 running only an adb/AVD listing, no backend/python and not using runs/). No other DSH backend or run writer was observed; repo lock holder stayed 70676 and runs changed only by this run. A read-only observer could not be globally blocked by design, but none was observed (8001 free, no extra python/uvicorn, no staging/run mutations).",
+  "one_post_replay": true,
+  "attempts": 1,
+  "resets": 1,
+  "retries": 0,
+  "wipe_data": false,
+  "real_llm": false,
+  "child_manifest_no_real_llm": true,
+  "child_manifest_mock_candidate": true,
+  "child_manifest_agent_model": null,
+  "root_real_model_called": false,
+  "root_adapter_returncode": 0,
+  "root_fixture": false
+ },
+ "notes": [
+  "Root run is_replay_result=true is exposed at API detail (/api/runs/lt15_repeat_real_v3 -> is_replay_result=true) and manifest replay.verdict.is_replay_result=true (kind=oracle_verdict,is_oracle_verdict=true); the raw replay-result-1.json schema has no top-level is_replay_result field (same as repeat #1/A). Validator 7/7 PASS.",
+  "Counts: input_event_count=6, input_action_count=4, actual_action_count=4; skipped_events=2 (33/38 PBT_BOUNDARY_ONLY); unresolved_events=0; extra_violations=[] (0); violation_details=1; evidence.files=43.",
+  "Cleanup initial emulator process list included one emulator.exe entry (PID 68020) while stopping; cleanup waited 35s and final list is empty (clean=true, adb_serials=[], port_5554_in_use=false). Launched emulator pid=70516; emulator_stop status=stopped pid=70516 clean=true; no emulator remains.",
+  "Lock file .runs.llm-tr-backend.lock (450 B, sha256 d8acf78a815e03f37550a86387b953b674263b2a9f927dd44c4ec4fe706424f2, md5 6d39802d2ee8cf0c70c1fbc0a1b22421) is retained at repo root as permitted; it is NOT held (OS lock probe acquired=true and released; file bytes unchanged by probe). Not deleted.",
+  "No code/contracts/device/Replayer/history-run changes. Backend/tests pre-post trees identical; only new LT-WO-15D docs/evidence/hashes are added to platform/backend after the post snapshot. No pycache."
+ ]
+}
