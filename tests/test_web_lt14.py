@@ -85,7 +85,11 @@ REQUIRED_SCREENSHOTS = [
 # selection (CreateRunRequest.reduction_adapter + LT-22 health fields).  The current Web
 # baseline is formally re-baselined to the LT-22 api.py hash; the LT-15E baseline stays
 # recorded in the immutable historical manifests (lt14_file_hashes.json / lt15e_file_hashes.json).
-LT15E_API_BASELINE_SHA256 = "937ad77cc2f7aa4c2e1cb7f9df8e2ba2ae4f8aebea2e3c3f1cc876b8d8a5b712"
+# LT-30 revision 9: platform/backend/api.py was authorized to change for the K2R reducer option
+# (--reduction-adapter k2r/--allow-k2r-reduction) and raw-trace ablation selector. The current Web
+# baseline is formally re-baselined to the LT-30 api.py hash; the LT-22 baseline stays recorded in
+# the immutable historical manifests (lt14_file_hashes.json / lt15e_file_hashes.json).
+LT15E_API_BASELINE_SHA256 = "01612e23d42fa7f189e718ffc41f43f275d3374834f942631ea9439c05b37c2c"
 # LT-WO-15E B segment (authorized, offline): device task-label parameterization
 # changed device_replay.py and the normalization tightening changed replay_gates.py.
 # LT-22 revision 4: the LT-20/LT-20C 5556 adaptation (authorized earlier; see
@@ -532,7 +536,7 @@ class WebLt14ContractTests(unittest.TestCase):
         self.assertTrue(HASH_MANIFEST.is_file(), "current Web hash baseline (lt22_file_hashes.json) missing")
         manifest = json.loads(read(HASH_MANIFEST))
         self.assertEqual(manifest["schema"], "llm-tr-lt25-file-hashes-1")
-        self.assertEqual(manifest.get("revision"), 8, "expected LT-27 revision 8 baseline")
+        self.assertEqual(manifest.get("revision"), 9, "expected LT-30 revision 9 baseline")
         mismatches = []
         for entry in manifest["entries"]:
             path = REPO_ROOT / entry["path"]

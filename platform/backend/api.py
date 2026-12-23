@@ -119,7 +119,8 @@ REPLAY_ADAPTER_CHOICES = ("none", "local-device")
 # LT-WO-21 explicit reducer adapter opt-in.  Default "mock" keeps the
 # deterministic offline reducer; "real-model" is accepted only together with
 # the explicit ``--allow-real-reduction`` flag and an external configuration.
-REDUCTION_ADAPTER_CHOICES = ("mock", "real-model")
+REDUCTION_ADAPTER_CHOICES = ("mock", "real-model", "k2r", "real-model-raw")
+ABLATION_CHOICES = ("raw_trace_no_graph",)
 REDUCTION_CONFIG_SOURCES = ("auto", "providers-file", "env")
 
 ENDPOINTS = [
@@ -163,13 +164,22 @@ class CreateRunRequest(BaseModel):
         max_length=64,
         description="Uploaded package id (from POST /api/packages). When omitted the server-side fixed sample (source=server_sample) is used.",
     )
-    reduction_adapter: Optional[Literal["mock", "real-model"]] = Field(
+    reduction_adapter: Optional[Literal["mock", "real-model", "k2r", "real-model-raw"]] = Field(
         default=None,
         description=(
-            "LT-22 per-run reducer selection: omitted defaults to 'mock' (offline mock reducer). "
-            "'real-model' is accepted only when the backend was started with explicit "
-            "--reduction-adapter real-model --allow-real-reduction; otherwise the request fails closed "
-            "with 400 REAL_REDUCTION_NOT_AUTHORIZED (no run directory, no silent fallback)."
+            "Per-run reducer selection: omitted defaults to 'mock' (offline mock reducer). "
+            "'real-model' and 'real-model-raw' are accepted only when the backend was started with explicit "
+            "--reduction-adapter real-model --allow-real-reduction; otherwise the request fails closed with "
+            "400 REAL_REDUCTION_NOT_AUTHORIZED (no run directory, no silent fallback). 'k2r' selects the existing "
+            "Kea2Reducer script (no LLM call) and is accepted only with --reduction-adapter k2r --allow-k2r-reduction "
+            "(otherwise 400 K2R_REDUCTION_NOT_AUTHORIZED). 'real-model-raw' is the raw-trace no-graph ablation."
+        ),
+    )
+    ablation: Optional[Literal["raw_trace_no_graph"]] = Field(
+        default=None,
+        description=(
+            "Explicit ablation selector: 'raw_trace_no_graph' is equivalent to reduction_adapter='real-model-raw'; "
+            "graph.json is NOT generated and the raw steps.log/XML are fed to the real model directly."
         ),
     )
 
@@ -268,6 +278,7 @@ def create_app(
     read_only: bool = False,
     reduction_adapter: Optional[Any] = None,
     allow_real_reduction: bool = False,
+    allow_k2r_reduction: bool = False,
 ) -> FastAPI:
     """Create the FastAPI application (tests inject temporary roots and a replay adapter).
 
@@ -304,6 +315,7 @@ def create_app(
         read_only=read_only,
         reduction_adapter=reduction_adapter,
         allow_real_reduction=allow_real_reduction,
+        allow_k2r_reduction=allow_k2r_reduction,
     )
     effective_read_only = bool(getattr(resolved_service, "read_only", read_only))
     if read_only and not effective_read_only:
@@ -399,6 +411,7 @@ def create_app(
                 note=payload.note,
                 package_id=payload.package_id,
                 reduction_adapter=payload.reduction_adapter,
+                ablation=payload.ablation,
             )
         )
         run_id = str(detail["run_id"])
@@ -579,17 +592,43 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         help=(
             "Reducer adapter wiring. 'mock' (default) keeps the deterministic offline mock reducer. "
             "'real-model' requires the explicit --allow-real-reduction flag and an external configuration; "
-            "the provider entry label, credential and endpoint are never exposed in health/artifacts."
+            "'k2r' requires --allow-k2r-reduction and runs the existing Kea2Reducer script (no LLM call); "
+            "'real-model-raw' wires the real-model adapter for raw-trace no-graph ablation runs. "
+            "The provider entry label, credential and endpoint are never exposed in health/artifacts."
         ),
     )
     parser.add_argument(
         "--allow-real-reduction",
         action="store_true",
         help=(
-            "Explicitly authorize the real-model reducer adapter. Must be passed together with "
-            "--reduction-adapter real-model; default off (fail-closed, no configuration read, no model call)."
+            "Explicitly authorize the real-model reducer adapter (and real-model-raw ablation runs). "
+            "Must be passed together with --reduction-adapter real-model (or real-model-raw); "
+            "default off (fail-closed, no configuration read, no model call)."
         ),
     )
+    parser.add_argument(
+        "--allow-k2r-reduction",
+        action="store_true",
+        help=(
+            "Explicitly authorize the K2R reducer (existing Kea2Reducer script, no LLM call). "
+            "Must be passed together with --reduction-adapter k2r; default off (fail-closed)."
+        ),
+    )
+    parser.add_argument(
+        "--k2r-script",
+        default=None,
+        metavar="PATH",
+        help="Existing K2R implementation script (default: D:\\KEA\\v1.0.3\\Kea2\\Reducer_kea\\version_9.0\\pruneStepsLog_v8.py).",
+    )
+    parser.add_argument("--k2r-python", default=None, metavar="EXE", help="Python executable used to invoke the K2R script.")
+    parser.add_argument(
+        "--k2r-device-serial",
+        default=None,
+        metavar="SERIAL",
+        help="Device serial for K2R replay; 5554/emulator-5554 is forbidden (default: emulator-5556).",
+    )
+    parser.add_argument("--k2r-adb-path", default=None, metavar="PATH", help="Optional adb executable path for K2R (KEA_ADB_PATH).")
+    parser.add_argument("--k2r-timeout-seconds", type=float, default=None, metavar="SEC", help="K2R subprocess timeout in seconds.")
     parser.add_argument(
         "--reduction-provider",
         default=None,
@@ -628,6 +667,7 @@ def _validate_launch_options(
     *,
     reduction_adapter_name: str = "mock",
     allow_real_reduction: bool = False,
+    allow_k2r_reduction: bool = False,
 ) -> Optional[str]:
     """Return a human-readable error for unsafe/incomplete opt-in combinations, else None."""
 
@@ -643,9 +683,13 @@ def _validate_launch_options(
         if allow_oracle_verdict:
             return "--read-only is mutually exclusive with --allow-oracle-verdict"
         if reduction_adapter_name != "mock":
-            return "--read-only is mutually exclusive with --reduction-adapter real-model (read-only observers never wire a real reducer)"
+            if reduction_adapter_name == "real-model":
+                return "--read-only is mutually exclusive with --reduction-adapter real-model (read-only observers never wire a real reducer)"
+            return f"--read-only is mutually exclusive with --reduction-adapter {reduction_adapter_name} (read-only observers never wire a reducer adapter)"
         if allow_real_reduction:
             return "--read-only is mutually exclusive with --allow-real-reduction"
+        if allow_k2r_reduction:
+            return "--read-only is mutually exclusive with --allow-k2r-reduction"
         return None
     if allow_real_device and replay_adapter_name != "local-device":
         return "--allow-real-device requires --replay-adapter local-device"
@@ -653,10 +697,14 @@ def _validate_launch_options(
         return "--allow-oracle-verdict requires --replay-adapter local-device"
     if allow_oracle_verdict and not allow_real_device:
         return "--allow-oracle-verdict requires --allow-real-device (explicit real-device opt-in)"
-    if reduction_adapter_name == "real-model" and not allow_real_reduction:
-        return "--reduction-adapter real-model requires --allow-real-reduction (explicit real-model reducer opt-in)"
-    if allow_real_reduction and reduction_adapter_name != "real-model":
+    if reduction_adapter_name in ("real-model", "real-model-raw") and not allow_real_reduction:
+        return f"--reduction-adapter {reduction_adapter_name} requires --allow-real-reduction (explicit real-model reducer opt-in)"
+    if allow_real_reduction and reduction_adapter_name not in ("real-model", "real-model-raw"):
         return "--allow-real-reduction requires --reduction-adapter real-model"
+    if reduction_adapter_name == "k2r" and not allow_k2r_reduction:
+        return "--reduction-adapter k2r requires --allow-k2r-reduction (explicit K2R reducer opt-in, no LLM call)"
+    if allow_k2r_reduction and reduction_adapter_name != "k2r":
+        return "--allow-k2r-reduction requires --reduction-adapter k2r"
     return None
 
 
@@ -691,6 +739,27 @@ def _build_real_reduction_adapter(args: Any) -> Any:
         raise ValueError(f"real reduction adapter construction failed: {exc.code}") from exc
 
 
+def _build_k2r_reduction_adapter(args: Any) -> Any:
+    """Lazily construct the K2R reducer adapter (LT-30B, no LLM call).
+
+    Wraps the existing Kea2Reducer script; construction is fail-closed (missing
+    script / forbidden 5554 serial -> startup ValueError, never a mock fallback).
+    """
+
+    import k2r_reducer as k2r_module
+
+    try:
+        return k2r_module.build_k2r_adapter(
+            script_path=getattr(args, "k2r_script", None),
+            python_executable=getattr(args, "k2r_python", None),
+            device_serial=getattr(args, "k2r_device_serial", None),
+            adb_path=getattr(args, "k2r_adb_path", None),
+            timeout_seconds=getattr(args, "k2r_timeout_seconds", None),
+        )
+    except k2r_module.K2RAdapterError as exc:
+        raise ValueError(f"K2R reduction adapter construction failed: {exc.code}") from exc
+
+
 def build_app_from_args(
     args: Any,
     *,
@@ -717,6 +786,7 @@ def build_app_from_args(
     read_only = bool(getattr(args, "read_only", False))
     reduction_adapter_name = str(getattr(args, "reduction_adapter", "mock") or "mock")
     allow_real_reduction = bool(getattr(args, "allow_real_reduction", False))
+    allow_k2r_reduction = bool(getattr(args, "allow_k2r_reduction", False))
     effective_runs_root = runs_root if runs_root is not None else getattr(args, "runs_root", None)
     error = _validate_launch_options(
         replay_adapter_name,
@@ -725,6 +795,7 @@ def build_app_from_args(
         read_only,
         reduction_adapter_name=reduction_adapter_name,
         allow_real_reduction=allow_real_reduction,
+        allow_k2r_reduction=allow_k2r_reduction,
     )
     if error is not None:
         raise ValueError(error)
@@ -734,11 +805,14 @@ def build_app_from_args(
         else (LocalReplayAdapter(allow_real_device=allow_real_device) if replay_adapter_name == "local-device" else None)
     )
     reduction_adapter: Any = None
-    if reduction_adapter_name == "real-model":
+    if reduction_adapter_name in ("real-model", "real-model-raw"):
         # Explicit opt-in only: the real reducer adapter is constructed here;
         # any construction failure propagates as a startup failure (no mock
         # fallback).
         reduction_adapter = _build_real_reduction_adapter(args)
+    elif reduction_adapter_name == "k2r":
+        # Explicit opt-in only: wraps the existing K2R script (no LLM call).
+        reduction_adapter = _build_k2r_reduction_adapter(args)
     application = create_app(
         runs_root=effective_runs_root,
         web_dist=web_dist,
@@ -749,6 +823,7 @@ def build_app_from_args(
         read_only=read_only,
         reduction_adapter=reduction_adapter,
         allow_real_reduction=allow_real_reduction,
+        allow_k2r_reduction=allow_k2r_reduction,
     )
     application.state.launch_options = {
         "replay_adapter": replay_adapter_name,
@@ -757,6 +832,9 @@ def build_app_from_args(
         "reduction_adapter": reduction_adapter_name,
         "allow_real_reduction": allow_real_reduction,
     }
+    # LT-30: keep the legacy launch_options shape unchanged unless K2R is opted in.
+    if allow_k2r_reduction:
+        application.state.launch_options["allow_k2r_reduction"] = True
     return application
 
 
@@ -773,10 +851,16 @@ def run_server(
     uploads_root: Optional[str | Path] = None,
     reduction_adapter_name: str = "mock",
     allow_real_reduction: bool = False,
+    allow_k2r_reduction: bool = False,
     reduction_provider: Optional[str] = None,
     reduction_model: Optional[str] = None,
     reduction_providers_config: Optional[str | Path] = None,
     reduction_config_source: str = "auto",
+    k2r_script: Optional[str] = None,
+    k2r_python: Optional[str] = None,
+    k2r_device_serial: Optional[str] = None,
+    k2r_adb_path: Optional[str] = None,
+    k2r_timeout_seconds: Optional[float] = None,
 ) -> int:
     """Run uvicorn on 127.0.0.1:<port>; loopback binding is not configurable.
 
@@ -797,6 +881,7 @@ def run_server(
         read_only,
         reduction_adapter_name=reduction_adapter_name,
         allow_real_reduction=allow_real_reduction,
+        allow_k2r_reduction=allow_k2r_reduction,
     )
     if option_error is not None:
         code = "READ_ONLY_OPTIONS_CONFLICT" if (read_only and "--read-only" in option_error) else "LAUNCH_OPTIONS_INVALID"
@@ -833,10 +918,16 @@ def run_server(
                     runs_root=runs_root,
                     reduction_adapter=reduction_adapter_name,
                     allow_real_reduction=allow_real_reduction,
+                    allow_k2r_reduction=allow_k2r_reduction,
                     reduction_provider=reduction_provider,
                     reduction_model=reduction_model,
                     reduction_providers_config=reduction_providers_config,
                     reduction_config_source=reduction_config_source,
+                    k2r_script=k2r_script,
+                    k2r_python=k2r_python,
+                    k2r_device_serial=k2r_device_serial,
+                    k2r_adb_path=k2r_adb_path,
+                    k2r_timeout_seconds=k2r_timeout_seconds,
                 ),
                 runs_root=runs_root,
                 web_dist=web_dist,
@@ -875,6 +966,8 @@ def run_server(
             "reduction_adapter": reduction_adapter_name,
             "allow_real_reduction": bool(allow_real_reduction),
         }
+        if allow_k2r_reduction:
+            target_app.state.launch_options["allow_k2r_reduction"] = True
     target_app.state.bind_host = BIND_HOST
     target_app.state.bind_port = port
     print(
@@ -883,7 +976,7 @@ def run_server(
         f"replay_adapter={replay_adapter_name}; allow_real_device={bool(allow_real_device)}; "
         f"allow_oracle_verdict={bool(allow_oracle_verdict)}; "
         f"reduction_adapter={reduction_adapter_name}; allow_real_reduction={bool(allow_real_reduction)}; "
-        f"mock/stub never accept Oracle verdicts)",
+        f"allow_k2r_reduction={bool(allow_k2r_reduction)}; mock/stub never accept Oracle verdicts)",
         flush=True,
     )
     try:
@@ -911,6 +1004,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         bool(args.read_only),
         reduction_adapter_name=args.reduction_adapter,
         allow_real_reduction=bool(args.allow_real_reduction),
+        allow_k2r_reduction=bool(args.allow_k2r_reduction),
     )
     if option_error is not None:
         parser.error(option_error)
@@ -923,10 +1017,16 @@ def main(argv: Optional[List[str]] = None) -> int:
         runs_root=args.runs_root,
         reduction_adapter_name=args.reduction_adapter,
         allow_real_reduction=bool(args.allow_real_reduction),
+        allow_k2r_reduction=bool(args.allow_k2r_reduction),
         reduction_provider=args.reduction_provider,
         reduction_model=args.reduction_model,
         reduction_providers_config=args.reduction_providers_config,
         reduction_config_source=args.reduction_config_source,
+        k2r_script=args.k2r_script,
+        k2r_python=args.k2r_python,
+        k2r_device_serial=args.k2r_device_serial,
+        k2r_adb_path=args.k2r_adb_path,
+        k2r_timeout_seconds=args.k2r_timeout_seconds,
     )
 
 

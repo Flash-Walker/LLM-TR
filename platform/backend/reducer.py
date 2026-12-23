@@ -28,6 +28,7 @@ import copy
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -54,6 +55,10 @@ except ImportError:  # pragma: no cover - package-style fallback
 
 PROMPT_VERSION = "reducer-prompt-v1"
 PROMPT_TEMPLATE_PATH = Path(__file__).resolve().parent / "prompts" / "reducer_prompt_v1.txt"
+RAW_PROMPT_VERSION = "reducer-prompt-raw-trace-v1"
+RAW_PROMPT_TEMPLATE_PATH = Path(__file__).resolve().parent / "prompts" / "reducer_prompt_raw_trace_v1.txt"
+RAW_ABLATION_NAME = "raw_trace_no_graph"
+RAW_MODE_NAME = "raw-trace"
 CANDIDATE_SCHEMA = "llm-tr-candidate-keep-1"
 VALIDATION_SCHEMA = "llm-tr-keep-validation-1"
 DEFAULT_NORMALIZED = ROOT / "experiments" / "wiki_rename102_v2" / "organized" / "normalized.jsonl"
@@ -74,11 +79,25 @@ VALIDATION_ARTIFACT = "validation.json"
 # LT-WO-16A: written only when a real-model reducer call is made; mock/default
 # runs remain byte-compatible and never emit this artifact.
 MODEL_CALL_ARTIFACT = "reducer_model_call.json"
+K2R_RUN_ARTIFACT = "reducer_k2r_run.json"
+K2R_RUN_SCHEMA = "llm-tr-k2r-run-1"
 REAL_MODEL_ADAPTER_NAME = "real-model"
+RAW_MODEL_ADAPTER_NAME = "real-model-raw"
+K2R_ADAPTER_NAME = "k2r"
 MOCK_SCOPE = "Offline deterministic keep-list validation only; no replay, Oracle verdict, device or model call."
 REAL_MODEL_SCOPE = (
     "Deterministic keep-list validation only; a real model reducer call occurred "
     "(see reducer_model_call.json); no replay, Oracle verdict or device operation."
+)
+RAW_MODEL_SCOPE = (
+    "Raw-trace ablation (raw_trace_no_graph): deterministic keep-list validation only; "
+    "graph_generated=false and no graph.json exists; a real model reducer call occurred "
+    "(see reducer_model_call.json); no replay, Oracle verdict or device operation."
+)
+K2R_SCOPE = (
+    "Deterministic keep-list validation only; candidate keep set came from the existing "
+    "Kea2Reducer (K2R) replay-adjudicated script (no LLM call; see reducer_k2r_run.json); "
+    "no replay, Oracle verdict or device operation in the platform validation stage."
 )
 
 _FENCE_RE = re.compile(r"```(?:json|JSON)?\s*(.*?)```", re.DOTALL)
@@ -153,7 +172,7 @@ class ReducerModelAdapter(Protocol):
 @dataclass
 class ReducerEvaluation:
     trace_id: str
-    graph_sha256: str
+    graph_sha256: str | None
     prompt: str
     prompt_sha256: str
     raw_output: str
@@ -163,6 +182,10 @@ class ReducerEvaluation:
     anchors: list[Anchor]
     anchor_source: str
     call_metadata: dict[str, Any] | None = None
+    graph_generated: bool = True
+    raw_trace_sha256: str | None = None
+    mode: str = "graph"
+    ablation: str | None = None
 
 
 @dataclass
@@ -178,6 +201,8 @@ class ReducerOutcome:
     model_call_path: Path | None = None
     model_call_sha256: str | None = None
     call_metadata: dict[str, Any] | None = None
+    k2r_run_path: Path | None = None
+    k2r_run_sha256: str | None = None
 
 
 # --------------------------------------------------------------------------- #
@@ -241,13 +266,44 @@ class StubAdapter:
 
 
 def _adapter_metadata(adapter: ReducerModelAdapter) -> dict[str, Any]:
-    return {
+    metadata = {
         "name": str(getattr(adapter, "name", type(adapter).__name__)),
         "kind": str(getattr(adapter, "kind", "mock")),
         "provider": str(getattr(adapter, "provider", "offline")),
         "model": str(getattr(adapter, "model", getattr(adapter, "name", "unknown"))),
         "mock": bool(getattr(adapter, "is_mock", True)),
     }
+    kind = metadata["kind"]
+    if kind == "k2r":
+        info_getter = getattr(adapter, "info", None)
+        info = info_getter() if callable(info_getter) else {}
+        if isinstance(info, Mapping):
+            for key in (
+                "version",
+                "algorithm",
+                "source_script",
+                "source_script_sha256",
+                "source_workspace",
+                "device_serial",
+            ):
+                if key in info:
+                    metadata[key] = info[key]
+        metadata["llm_called"] = bool(getattr(adapter, "llm_called", False))
+        metadata["graph_generated"] = True
+        metadata["mode"] = "k2r"
+        metadata["ablation"] = None
+    elif kind == "real-model":
+        mode = str(getattr(adapter, "mode", "graph") or "graph")
+        if mode == RAW_MODE_NAME:
+            metadata.update(
+                {
+                    "llm_called": True,
+                    "graph_generated": False,
+                    "mode": RAW_MODE_NAME,
+                    "ablation": RAW_ABLATION_NAME,
+                }
+            )
+    return metadata
 
 
 # --------------------------------------------------------------------------- #
@@ -356,9 +412,251 @@ def build_event_rows(graph: Mapping[str, Any], events: Sequence[Mapping[str, Any
     return rows
 
 
-# --------------------------------------------------------------------------- #
-# Anchors
-# --------------------------------------------------------------------------- #
+def build_event_rows_raw(
+    events: Sequence[Mapping[str, Any]],
+    source_map_events: Sequence[Mapping[str, Any]],
+) -> list[dict[str, Any]]:
+    """Build raw-trace ablation rows without any graph/coverage/state artifact.
+
+    Event metadata comes only from the normalized trace + source_map.jsonl
+    (event type / raw source event / XML references).  No graph, state_id,
+    coverage classification, node or edge data is read or synthesized.
+    """
+
+    if not source_map_events:
+        raise ReducerError(
+            "raw-trace ablation requires source_map.jsonl entries",
+            code="RAW_TRACE_SOURCE_MAP_MISSING",
+        )
+    source_by_id: dict[str, Mapping[str, Any]] = {}
+    for item in source_map_events:
+        event_id = item.get("event_id")
+        if isinstance(event_id, str) and event_id:
+            source_by_id[event_id] = item
+    events_by_id: dict[str, Mapping[str, Any]] = {}
+    for event in events:
+        event_id = event.get("event_id")
+        if not isinstance(event_id, str) or not event_id:
+            raise ReducerError("normalized trace event has no event_id", code="TRACE_SCHEMA_ERROR")
+        if event_id in events_by_id:
+            raise ReducerError(f"duplicate event_id in normalized trace: {event_id}", code="TRACE_SCHEMA_ERROR")
+        events_by_id[event_id] = event
+    if not events_by_id:
+        raise ReducerError("raw-trace ablation requires a non-empty normalized trace", code="TRACE_SCHEMA_ERROR")
+
+    rows: list[dict[str, Any]] = []
+    previous_line = 0
+    for event in sorted(events, key=lambda item: (int(item.get("source_line_1based") or 0), str(item.get("event_id")))):
+        event_id = str(event.get("event_id"))
+        source_map = source_by_id.get(event_id)
+        if source_map is None:
+            raise ReducerError(f"event {event_id!r} is missing from source_map.jsonl", code="RAW_TRACE_SOURCE_MAP_MISSING")
+        line = event.get("source_line_1based")
+        if not isinstance(line, int) or line < previous_line:
+            raise ReducerError(f"{event_id}: normalized events are not ordered by source_line_1based", code="TRACE_ORDER_ERROR")
+        previous_line = line
+        boundary = event.get("boundary")
+        if boundary not in ALLOWED_BOUNDARIES:
+            raise ReducerError(f"{event_id}: unsupported boundary {boundary!r}", code="TRACE_SCHEMA_ERROR")
+        source_event = source_map.get("source_event") if isinstance(source_map.get("source_event"), Mapping) else {}
+        event_type = source_event.get("Type") or source_map.get("Type") or ("Script" if event.get("action") else "ScriptInfo")
+        xml_refs: dict[str, str] = {}
+        evidence_refs = event.get("evidence_refs") if isinstance(event.get("evidence_refs"), Mapping) else {}
+        for key in ("pre_xml", "post_xml"):
+            value = evidence_refs.get(key)
+            if isinstance(value, str) and value:
+                xml_refs[key] = value
+        xml_mapping = source_map.get("xml_mapping") if isinstance(source_map.get("xml_mapping"), Mapping) else {}
+        for key in ("pre_xml", "pbt_start_xml", "pbt_end_xml"):
+            value = xml_mapping.get(key)
+            if isinstance(value, str) and value and key not in xml_refs:
+                xml_refs[key] = value
+        rows.append(
+            {
+                "event_id": event_id,
+                "source_line_1based": line,
+                "event_type": str(event_type),
+                "boundary": boundary,
+                "action": event.get("action"),
+                "pbt_id": event.get("pbt_id"),
+                "coverage": "raw_trace",
+                "state_id": None,
+                "pre_state_id": None,
+                "post_state_id": None,
+                "payload": event.get("payload") if isinstance(event.get("payload"), Mapping) else {},
+                "locator_hints": event.get("locator_hints") if isinstance(event.get("locator_hints"), Mapping) else {},
+                "xml_refs": xml_refs,
+            }
+        )
+    return rows
+
+
+def _summarize_xml_file(path: Path, *, max_nodes: int = 10, max_chars: int = 1400) -> str:
+    try:
+        root = ET.parse(path).getroot()
+    except (OSError, ET.ParseError) as exc:
+        return f"(xml unreadable: {type(exc).__name__})"
+    lines: list[str] = []
+    for node in root.iter("node"):
+        if str(node.attrib.get("visible-to-user", "true")).lower() == "false":
+            continue
+        text = str(node.attrib.get("text") or "").strip()
+        rid = str(node.attrib.get("resource-id") or "").strip()
+        desc = str(node.attrib.get("content-desc") or "").strip()
+        clickable = str(node.attrib.get("clickable") or "").lower() == "true"
+        if not (text or rid or desc or clickable):
+            continue
+        parts = []
+        cls = str(node.attrib.get("class") or "").strip().rsplit(".", 1)[-1]
+        if cls:
+            parts.append(f"class={cls}")
+        if rid:
+            parts.append(f"id={rid}")
+        if text:
+            parts.append(f"text={text[:80]!r}")
+        if desc:
+            parts.append(f"desc={desc[:80]!r}")
+        if clickable:
+            parts.append("clickable=true")
+        bounds = str(node.attrib.get("bounds") or "").strip()
+        if bounds:
+            parts.append(f"bounds={bounds}")
+        lines.append("- " + " ".join(parts))
+        if len(lines) >= max_nodes:
+            break
+    if not lines:
+        return "(no visible/text/clickable nodes)"
+    text_out = "\n".join(lines)
+    if len(text_out) > max_chars:
+        text_out = text_out[:max_chars].rstrip() + "\n... (truncated)"
+    return text_out
+
+
+def _resolve_xml_path(xml_dir: Path, ref: str) -> Path | None:
+    raw_ref = Path(str(ref))
+    candidates = []
+    if raw_ref.is_absolute():
+        candidates.append(raw_ref)
+    else:
+        candidates.append(xml_dir / raw_ref.name)
+        candidates.append(xml_dir / raw_ref)
+        candidates.append(xml_dir.parent / raw_ref)
+    xml_root = xml_dir.resolve()
+    for candidate in candidates:
+        try:
+            resolved = candidate.resolve()
+            resolved.relative_to(xml_root)
+        except (OSError, ValueError):
+            continue
+        if resolved.is_file():
+            return resolved
+    return None
+
+
+def _build_raw_xml_excerpts(
+    rows: Sequence[Mapping[str, Any]],
+    xml_dir: Path | None,
+    *,
+    max_files: int = 12,
+    max_total_chars: int = 14000,
+) -> tuple[str, list[str]]:
+    if xml_dir is None:
+        return "(no xml directory available for this trace)", []
+    seen: set[Path] = set()
+    excerpts: list[str] = []
+    included: list[str] = []
+    total_chars = 0
+    for row in rows:
+        refs = row.get("xml_refs") if isinstance(row.get("xml_refs"), Mapping) else {}
+        for ref in refs.values():
+            if not isinstance(ref, str) or not ref:
+                continue
+            resolved = _resolve_xml_path(xml_dir, ref)
+            if resolved is None or resolved in seen:
+                continue
+            seen.add(resolved)
+            summary = _summarize_xml_file(resolved)
+            block = f"### {resolved.name} (referenced by {row['event_id']})\n{summary}"
+            if len(excerpts) >= max_files or total_chars + len(block) > max_total_chars:
+                continue
+            excerpts.append(block)
+            included.append(resolved.name)
+            total_chars += len(block)
+        if len(excerpts) >= max_files or total_chars >= max_total_chars:
+            break
+    if not excerpts:
+        return "(no referenced xml snapshot files found)", []
+    return "\n".join(excerpts), included
+
+
+def discover_raw_trace_material(
+    normalized_path: str | Path,
+    source_map_path: str | Path,
+    raw_trace_paths: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Load raw steps.log + XML location for the no-graph ablation; never builds graph.json."""
+
+    options = raw_trace_paths if isinstance(raw_trace_paths, Mapping) else {}
+    norm_path = Path(normalized_path)
+    maps_path = Path(source_map_path)
+    steps_value = options.get("steps_log")
+    if steps_value is None:
+        candidates = [
+            norm_path.parent / "source.steps.log",
+            norm_path.parent / "steps.log",
+            norm_path.parent.parent / "extracted" / "steps.log",
+            maps_path.parent / "source.steps.log",
+            maps_path.parent.parent / "extracted" / "steps.log",
+        ]
+        existing = next((item for item in candidates if item.is_file()), None)
+        if existing is None:
+            raise ReducerError(
+                "raw-trace ablation cannot locate the original steps.log",
+                code="RAW_TRACE_MISSING",
+                details={"normalized": str(norm_path), "source_map": str(maps_path)},
+            )
+        steps_path = existing.resolve()
+    else:
+        steps_path = Path(str(steps_value)).expanduser()
+        if not steps_path.is_file():
+            raise ReducerError(
+                f"raw-trace steps.log does not exist: {steps_path}",
+                code="RAW_TRACE_MISSING",
+            )
+        steps_path = steps_path.resolve()
+
+    xml_value = options.get("xml_dir")
+    xml_dir: Path | None = None
+    if xml_value is not None:
+        candidate = Path(str(xml_value)).expanduser()
+        if candidate.is_dir():
+            xml_dir = candidate.resolve()
+    else:
+        for candidate in (
+            norm_path.parent.parent / "extracted" / "xml",
+            norm_path.parent / "xml",
+            maps_path.parent.parent / "extracted" / "xml",
+            maps_path.parent / "xml",
+            steps_path.parent / "xml",
+        ):
+            if candidate.is_dir():
+                xml_dir = candidate.resolve()
+                break
+    try:
+        raw_bytes = steps_path.read_bytes()
+        steps_text = raw_bytes.decode("utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise ReducerError(f"cannot read raw steps.log {steps_path}: {exc}", code="RAW_TRACE_READ_ERROR") from exc
+    package_metadata = options.get("package_metadata") if isinstance(options.get("package_metadata"), Mapping) else {}
+    return {
+        "steps_log_path": str(steps_path),
+        "steps_log_sha256": sha256_bytes(raw_bytes),
+        "steps_log_text": steps_text,
+        "steps_log_bytes": len(raw_bytes),
+        "xml_dir": str(xml_dir) if xml_dir is not None else None,
+        "package_metadata": copy.deepcopy(dict(package_metadata)),
+        "raw_trace_sha256": sha256_bytes(raw_bytes),
+    }
 
 
 def _anchor_from_row(row: Mapping[str, Any], role: str) -> Anchor:
@@ -528,6 +826,8 @@ def _event_table(rows: Sequence[Mapping[str, Any]], anchors: Sequence[Anchor]) -
             state = f"state={row.get('state_id')}(pre={row.get('pre_state_id') or 'none'},post={row.get('post_state_id') or 'none'})"
         elif row.get("coverage") == "boundary_only":
             state = "state=none (boundary_only: only enclosing PBT start/end context)"
+        elif row.get("coverage") == "raw_trace":
+            state = "state=n/a (raw-trace ablation: no graph/state/coverage)"
         else:
             state = "state=none (missing)"
         hints = {key: value for key, value in (row.get("locator_hints") or {}).items() if value is not None}
@@ -574,9 +874,75 @@ def render_prompt(
     return rendered
 
 
-# --------------------------------------------------------------------------- #
-# Model output parsing
-# --------------------------------------------------------------------------- #
+def render_prompt_raw_trace(
+    rows: Sequence[Mapping[str, Any]],
+    anchors: Sequence[Anchor],
+    canonical: Mapping[str, Any] | None = None,
+    *,
+    trace_id: str,
+    raw_material: Mapping[str, Any],
+) -> str:
+    """Render the raw-trace ablation prompt: steps.log + XML excerpts, no graph summary."""
+
+    template_path = RAW_PROMPT_TEMPLATE_PATH
+    try:
+        template = template_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise ReducerError(f"cannot read raw prompt template {template_path}: {exc}", code="PROMPT_TEMPLATE_ERROR") from exc
+    property_name, bug, failing_inputs = _target_context(canonical)
+    xml_dir_value = raw_material.get("xml_dir")
+    xml_dir = Path(str(xml_dir_value)) if xml_dir_value else None
+    xml_excerpts, included_xml = _build_raw_xml_excerpts(rows, xml_dir)
+    steps_text = str(raw_material.get("steps_log_text") or "")
+    steps_lines = steps_text.splitlines()
+    # Keep the raw trace bounded for token budget; never synthesize or graph-summarize it.
+    max_steps_chars = 30000
+    numbered_lines: list[str] = []
+    used_chars = 0
+    truncated = False
+    for index, raw in enumerate(steps_lines, 1):
+        line = f"[L{index:04d}] {raw}"
+        if used_chars + len(line) + 1 > max_steps_chars:
+            truncated = True
+            break
+        numbered_lines.append(line)
+        used_chars += len(line) + 1
+    steps_block = "\n".join(numbered_lines) if numbered_lines else "(empty steps.log)"
+    if truncated:
+        steps_block += f"\n... (steps.log truncated at {max_steps_chars} chars for the prompt token budget; full raw file has {len(steps_lines)} lines)"
+    metadata = {
+        "trace_id": trace_id,
+        "mode": RAW_MODE_NAME,
+        "ablation": RAW_ABLATION_NAME,
+        "graph_generated": False,
+        "steps_log_sha256": raw_material.get("steps_log_sha256"),
+        "steps_log_bytes": raw_material.get("steps_log_bytes"),
+        "steps_log_total_lines": len(steps_lines),
+        "events_total": len(rows),
+        "xml_excerpt_files": included_xml,
+        "package_metadata": raw_material.get("package_metadata") or {},
+    }
+    replacements = {
+        "{{TRACE_ID}}": str(trace_id),
+        "{{APP_BASELINE}}": APP_BASELINE,
+        "{{TARGET_PROPERTY}}": property_name,
+        "{{TARGET_BUG}}": bug,
+        "{{FAILING_INPUTS}}": json.dumps(failing_inputs, ensure_ascii=False),
+        "{{RAW_METADATA}}": json.dumps(metadata, ensure_ascii=False, indent=2),
+        "{{ANCHORS}}": _anchor_block(anchors),
+        "{{RAW_STEPS_COUNT}}": str(len(steps_lines)),
+        "{{RAW_STEPS_LOG}}": steps_block,
+        "{{RAW_XML_EXCERPTS}}": xml_excerpts,
+        "{{EVENT_COUNT}}": str(len(rows)),
+        "{{EVENT_TABLE}}": _event_table(rows, anchors),
+    }
+    rendered = template
+    for placeholder, value in replacements.items():
+        rendered = rendered.replace(placeholder, value)
+    leftovers = re.findall(r"\{\{[A-Z_]+\}\}", rendered)
+    if leftovers:
+        raise ReducerError(f"unresolved raw prompt placeholders: {sorted(set(leftovers))}", code="PROMPT_RENDER_ERROR")
+    return rendered
 
 
 def _parse_error(code: str, message: str, **details: Any) -> dict[str, Any]:
@@ -658,12 +1024,22 @@ def validate_candidate(
     candidate: Mapping[str, Any],
     *,
     graph: Mapping[str, Any],
-    graph_sha256: str,
+    graph_sha256: str | None,
     rows: Sequence[Mapping[str, Any]],
     anchors: Sequence[Anchor],
     anchor_source: str = "unknown",
+    raw_mode: bool = False,
+    raw_trace_sha256: str | None = None,
+    expected_trace_id: str | None = None,
 ) -> dict[str, Any]:
-    """Deterministically validate a parsed candidate keep list."""
+    """Deterministically validate a parsed candidate keep list.
+
+    Graph mode binds the candidate to graph_sha256.  Raw-trace ablation mode
+    (``raw_mode=True``) has no graph.json and requires the candidate to carry
+    ``graph_generated=false`` + the matching ``raw_trace_sha256`` instead; all
+    other deterministic guards (trace_id, non-empty, bounds, duplicates, order,
+    anchors, action guard, PBT boundary guard) still run fail-closed.
+    """
 
     rank = {row["event_id"]: index for index, row in enumerate(rows)}
     row_by_id = {row["event_id"]: row for row in rows}
@@ -671,9 +1047,12 @@ def validate_candidate(
     anchor_ids = [anchor.event_id for anchor in anchors]
     unknown_anchor_config = [anchor_id for anchor_id in anchor_ids if anchor_id not in rank]
 
-    expected_trace_id = str(graph.get("trace_id"))
+    expected_trace_id = str(expected_trace_id if expected_trace_id is not None else graph.get("trace_id"))
     candidate_trace_id = candidate.get("trace_id")
     candidate_graph_sha = candidate.get("graph_sha256")
+    candidate_adapter = candidate.get("adapter") if isinstance(candidate.get("adapter"), Mapping) else {}
+    candidate_adapter_kind = str(candidate_adapter.get("kind") or "")
+    candidate_is_k2r = candidate_adapter_kind == "k2r"
     parse_info = candidate.get("parse")
     if not isinstance(parse_info, Mapping):
         parse_info = {"ok": isinstance(candidate.get("keep"), list), "format": "direct", "error": None}
@@ -683,22 +1062,67 @@ def validate_candidate(
     errors: list[dict[str, Any]] = []
     checks: list[dict[str, Any]] = []
 
+    def _raw_context_errors() -> tuple[str, list[dict[str, Any]], list[str]]:
+        desc = "candidate trace_id and raw_trace_sha256 match the raw trace (no graph)"
+        issues: list[dict[str, Any]] = []
+        details: list[str] = []
+        if candidate_trace_id != expected_trace_id:
+            details.append(f"trace_id {candidate_trace_id!r} != {expected_trace_id!r}")
+            issues.append(_parse_error("TRACE_ID_MISMATCH", "candidate trace_id does not match raw trace", expected=expected_trace_id, actual=candidate_trace_id))
+        if candidate_graph_sha is not None:
+            details.append(f"graph_sha256 must be absent in raw-trace ablation (got {candidate_graph_sha!r})")
+            issues.append(_parse_error("RAW_MODE_GRAPH_SHA_PRESENT", "raw-trace ablation candidate must not carry graph_sha256", actual=candidate_graph_sha))
+        if candidate.get("graph_generated") is not False:
+            details.append("graph_generated must be false in raw-trace ablation")
+            issues.append(_parse_error("RAW_MODE_GRAPH_FLAG_INVALID", "raw-trace ablation candidate must declare graph_generated=false", actual=candidate.get("graph_generated")))
+        candidate_raw_sha = candidate.get("raw_trace_sha256")
+        if not raw_trace_sha256 or candidate_raw_sha != raw_trace_sha256:
+            details.append(f"raw_trace_sha256 {candidate_raw_sha!r} != {raw_trace_sha256!r}")
+            issues.append(_parse_error("RAW_TRACE_HASH_MISMATCH", "candidate raw_trace_sha256 does not match the raw trace bytes", expected=raw_trace_sha256, actual=candidate_raw_sha))
+        return desc, issues, details
+
     def finish(keep_block: dict[str, Any] | None, guardrails: dict[str, Any] | None) -> dict[str, Any]:
         anchor_present = [anchor_id for anchor_id in anchor_ids if keep_block and anchor_id in set(keep_block.get("event_ids") or [])]
         anchor_missing_ids = [anchor_id for anchor_id in anchor_ids if anchor_id not in anchor_present]
+        candidate_view = {
+            "schema": candidate.get("schema"),
+            "trace_id": candidate_trace_id,
+            "graph_sha256": candidate_graph_sha,
+            "mock": bool(candidate.get("mock_run", False)),
+            "adapter": candidate.get("adapter"),
+            "prompt_version": candidate.get("prompt_version"),
+            "prompt_sha256": candidate.get("prompt_sha256"),
+        }
+        if raw_mode:
+            candidate_view.update(
+                {
+                    "graph_generated": False,
+                    "raw_trace_sha256": candidate.get("raw_trace_sha256"),
+                    "mode": candidate.get("mode", RAW_MODE_NAME),
+                    "ablation": candidate.get("ablation", RAW_ABLATION_NAME),
+                }
+            )
+        elif candidate_is_k2r:
+            candidate_view.update(
+                {
+                    "graph_generated": True,
+                    "llm_called": False,
+                    "reduction_method": "k2r",
+                }
+            )
+        if raw_mode:
+            scope = RAW_MODEL_SCOPE
+        elif candidate_is_k2r:
+            scope = K2R_SCOPE
+        elif not bool(candidate.get("mock_run", False)):
+            scope = REAL_MODEL_SCOPE
+        else:
+            scope = MOCK_SCOPE
         validation = {
             "schema": VALIDATION_SCHEMA,
             "trace_id": expected_trace_id,
-            "graph_sha256": graph_sha256,
-            "candidate": {
-                "schema": candidate.get("schema"),
-                "trace_id": candidate_trace_id,
-                "graph_sha256": candidate_graph_sha,
-                "mock": bool(candidate.get("mock_run", False)),
-                "adapter": candidate.get("adapter"),
-                "prompt_version": candidate.get("prompt_version"),
-                "prompt_sha256": candidate.get("prompt_sha256"),
-            },
+            "graph_sha256": None if raw_mode else graph_sha256,
+            "candidate": candidate_view,
             "valid": False,
             "status": "FAIL",
             "checks": checks,
@@ -716,8 +1140,25 @@ def validate_candidate(
             "candidate_path": None,
             "prompt_file": None,
             "raw_output_file": None,
-            "scope": REAL_MODEL_SCOPE if not bool(candidate.get("mock_run", False)) else MOCK_SCOPE,
+            "scope": scope,
         }
+        if raw_mode:
+            validation.update(
+                {
+                    "graph_generated": False,
+                    "raw_trace_sha256": raw_trace_sha256,
+                    "mode": RAW_MODE_NAME,
+                    "ablation": RAW_ABLATION_NAME,
+                }
+            )
+        elif candidate_is_k2r:
+            validation.update(
+                {
+                    "graph_generated": True,
+                    "llm_called": False,
+                    "reduction_method": "k2r",
+                }
+            )
         passed = not errors and all(check["status"] == "PASS" for check in checks)
         validation["valid"] = passed
         validation["status"] = "PASS" if passed else "FAIL"
@@ -731,7 +1172,11 @@ def validate_candidate(
             parse_error = _parse_error("MODEL_OUTPUT_SCHEMA", "candidate has no parsed keep list")
         errors.append(dict(parse_error))
         checks.append(_check("parse", "model output parses to a JSON keep list", "FAIL", str(parse_error.get("message", "parse failed"))))
-        if candidate_trace_id != expected_trace_id:
+        if raw_mode:
+            desc, ctx_issues, ctx_details = _raw_context_errors()
+            errors.extend(ctx_issues)
+            checks.append(_check("context", desc, "FAIL" if ctx_issues else "PASS", "; ".join(ctx_details) if ctx_issues else "trace_id and raw_trace_sha256 match; graph_generated=false"))
+        elif candidate_trace_id != expected_trace_id:
             errors.append(_parse_error("TRACE_ID_MISMATCH", "candidate trace_id does not match graph", expected=expected_trace_id, actual=candidate_trace_id))
             checks.append(_check("context", "candidate trace_id and graph hash match the graph", "FAIL", f"trace_id {candidate_trace_id!r} != {expected_trace_id!r}"))
         else:
@@ -767,21 +1212,33 @@ def validate_candidate(
     checks.append(_check("parse", "model output parses to a JSON keep list", "PASS", f"format={parse_info.get('format')}"))
 
     # --- context --------------------------------------------------------- #
-    context_errors: list[str] = []
-    if candidate_trace_id != expected_trace_id:
-        context_errors.append(f"trace_id {candidate_trace_id!r} != {expected_trace_id!r}")
-        errors.append(_parse_error("TRACE_ID_MISMATCH", "candidate trace_id does not match graph", expected=expected_trace_id, actual=candidate_trace_id))
-    if candidate_graph_sha != graph_sha256:
-        context_errors.append(f"graph_sha256 {candidate_graph_sha!r} != {graph_sha256!r}")
-        errors.append(_parse_error("GRAPH_HASH_MISMATCH", "candidate graph_sha256 does not match graph bytes", expected=graph_sha256, actual=candidate_graph_sha))
-    checks.append(
-        _check(
-            "context",
-            "candidate trace_id and graph hash match the graph",
-            "FAIL" if context_errors else "PASS",
-            "; ".join(context_errors) if context_errors else "trace_id and graph_sha256 match",
+    if raw_mode:
+        context_desc, context_issue_errors, context_details = _raw_context_errors()
+        errors.extend(context_issue_errors)
+        checks.append(
+            _check(
+                "context",
+                context_desc,
+                "FAIL" if context_issue_errors else "PASS",
+                "; ".join(context_details) if context_details else "trace_id and raw_trace_sha256 match; graph_generated=false",
+            )
         )
-    )
+    else:
+        context_errors: list[str] = []
+        if candidate_trace_id != expected_trace_id:
+            context_errors.append(f"trace_id {candidate_trace_id!r} != {expected_trace_id!r}")
+            errors.append(_parse_error("TRACE_ID_MISMATCH", "candidate trace_id does not match graph", expected=expected_trace_id, actual=candidate_trace_id))
+        if candidate_graph_sha != graph_sha256:
+            context_errors.append(f"graph_sha256 {candidate_graph_sha!r} != {graph_sha256!r}")
+            errors.append(_parse_error("GRAPH_HASH_MISMATCH", "candidate graph_sha256 does not match graph bytes", expected=graph_sha256, actual=candidate_graph_sha))
+        checks.append(
+            _check(
+                "context",
+                "candidate trace_id and graph hash match the graph",
+                "FAIL" if context_errors else "PASS",
+                "; ".join(context_errors) if context_errors else "trace_id and graph_sha256 match",
+            )
+        )
 
     # --- non-empty ------------------------------------------------------- #
     if not keep:
@@ -964,50 +1421,136 @@ def evaluate_trace(
     graph_sha256: str | None = None,
     contract_schema: Mapping[str, Any] | None = None,
     allow_real_model: bool = False,
+    allow_k2r_reduction: bool = False,
+    raw_trace_mode: bool = False,
+    raw_material: Mapping[str, Any] | None = None,
+    source_map_events: Sequence[Mapping[str, Any]] | None = None,
+    trace_source: Mapping[str, Any] | None = None,
+    trace_id: str | None = None,
 ) -> ReducerEvaluation:
     """Build prompt, call the adapter, parse and deterministically validate.
 
-    Default/mock behavior is unchanged.  A non-mock adapter is only accepted when
-    the caller explicitly passes ``allow_real_model=True`` (LT-WO-16A); otherwise
-    ``ADAPTER_NOT_AUTHORIZED`` is raised before any model call or config read.
+    Default/mock behavior is unchanged.  A non-mock adapter is only accepted
+    when the caller explicitly authorizes its method: ``allow_real_model=True``
+    for real-model/real-model-raw, or ``allow_k2r_reduction=True`` for K2R.
+    Raw-trace ablation (``raw_trace_mode=True``) never reads or builds a graph;
+    it validates against trace_id + raw_trace_sha256 instead of graph_sha256.
     """
 
-    if contract_schema is not None:
-        graph_errors = validate_instance(graph, contract_schema)
-        if graph_errors:
+    if raw_trace_mode:
+        if not isinstance(raw_material, Mapping) or not raw_material.get("raw_trace_sha256"):
+            raise ReducerError("raw-trace ablation requires raw steps.log material", code="RAW_TRACE_MISSING")
+        if not source_map_events:
+            raise ReducerError("raw-trace ablation requires source_map.jsonl entries", code="RAW_TRACE_SOURCE_MAP_MISSING")
+        if adapter is None:
             raise ReducerError(
-                "graph does not conform to graph-1 schema",
-                code="GRAPH_INVALID",
-                details=[str(error) for error in graph_errors[:10]],
-            )
-    rows = build_event_rows(graph, events)
-    resolved_sha = graph_sha256 or sha256_bytes(canonical_json_bytes(graph))
-    resolved_anchors, anchor_source = resolve_anchors(rows, canonical, explicit=anchors)
-
-    if adapter is None:
-        if adapter_name != "mock":
-            raise ReducerError(
-                f"adapter {adapter_name!r} is not authorized without an explicit real-model opt-in; only 'mock' is available by default "
-                "(real model requires --adapter real-model --allow-real-model and an external configuration)",
+                "raw-trace ablation requires a real-model adapter; mock/K2R are not valid raw ablation reducers",
                 code="ADAPTER_NOT_AUTHORIZED",
             )
-        adapter = MockTargetRoundAdapter()
-    metadata = _adapter_metadata(adapter)
-    if not metadata["mock"] and not allow_real_model:
-        raise ReducerError(
-            "real model adapter requires explicit allow_real_model=True (--allow-real-model); default remains mock",
-            code="ADAPTER_NOT_AUTHORIZED",
+        metadata = _adapter_metadata(adapter)
+        if metadata["mock"] or metadata["kind"] != "real-model":
+            raise ReducerError(
+                "raw-trace ablation requires a non-mock real-model adapter",
+                code="RAW_MODE_ADAPTER_INVALID",
+            )
+        if not allow_real_model:
+            raise ReducerError(
+                "real model adapter requires explicit allow_real_model=True (--allow-real-model); default remains mock",
+                code="ADAPTER_NOT_AUTHORIZED",
+            )
+        rows = build_event_rows_raw(events, source_map_events)
+        resolved_trace_id = str(
+            trace_id
+            or (canonical or {}).get("trace_id")
+            or (raw_material.get("package_metadata") or {}).get("trace_id")
+            or ""
         )
+        if not resolved_trace_id:
+            raise ReducerError("raw-trace ablation cannot determine trace_id", code="RAW_TRACE_MISSING")
+        raw_trace_sha256 = str(raw_material["raw_trace_sha256"])
+        resolved_anchors, anchor_source = resolve_anchors(rows, canonical, explicit=anchors)
+        raw_metadata = dict(_adapter_metadata(adapter))
+        raw_metadata.update(
+            {
+                "llm_called": True,
+                "graph_generated": False,
+                "mode": RAW_MODE_NAME,
+                "ablation": RAW_ABLATION_NAME,
+            }
+        )
+        metadata = raw_metadata
+        prompt = render_prompt_raw_trace(
+            rows,
+            resolved_anchors,
+            canonical,
+            trace_id=resolved_trace_id,
+            raw_material=raw_material,
+        )
+        prompt_sha = sha256_bytes(prompt.encode("utf-8"))
+        context: dict[str, Any] = {
+            "trace_id": resolved_trace_id,
+            "anchor_source": anchor_source,
+            "anchors": resolved_anchors,
+            "events": rows,
+            "graph_generated": False,
+            "raw_trace_sha256": raw_trace_sha256,
+            "mode": RAW_MODE_NAME,
+            "ablation": RAW_ABLATION_NAME,
+            "trace_source": dict(trace_source) if isinstance(trace_source, Mapping) else {},
+        }
+    else:
+        if adapter is None:
+            if adapter_name != "mock":
+                raise ReducerError(
+                    f"adapter {adapter_name!r} is not authorized without an explicit opt-in; only 'mock' is available by default "
+                    "(real model requires --adapter real-model --allow-real-model and an external configuration; "
+                    "K2R requires --reduction-adapter k2r --allow-k2r-reduction)",
+                    code="ADAPTER_NOT_AUTHORIZED",
+                )
+            adapter = MockTargetRoundAdapter()
+        metadata = _adapter_metadata(adapter)
+        if not metadata["mock"]:
+            if metadata["kind"] == "k2r":
+                if not allow_k2r_reduction:
+                    raise ReducerError(
+                        "K2R adapter requires explicit allow_k2r_reduction=True (--allow-k2r-reduction); default remains mock",
+                        code="ADAPTER_NOT_AUTHORIZED",
+                    )
+            elif metadata["kind"] == "real-model":
+                if not allow_real_model:
+                    raise ReducerError(
+                        "real model adapter requires explicit allow_real_model=True (--allow-real-model); default remains mock",
+                        code="ADAPTER_NOT_AUTHORIZED",
+                    )
+            else:
+                raise ReducerError(
+                    f"adapter kind {metadata['kind']!r} is not an authorized reduction method",
+                    code="ADAPTER_NOT_AUTHORIZED",
+                )
+        if contract_schema is not None:
+            graph_errors = validate_instance(graph, contract_schema)
+            if graph_errors:
+                raise ReducerError(
+                    "graph does not conform to graph-1 schema",
+                    code="GRAPH_INVALID",
+                    details=[str(error) for error in graph_errors[:10]],
+                )
+        rows = build_event_rows(graph, events)
+        resolved_sha = graph_sha256 or sha256_bytes(canonical_json_bytes(graph))
+        resolved_trace_id = str(graph.get("trace_id"))
+        raw_trace_sha256 = None
+        resolved_anchors, anchor_source = resolve_anchors(rows, canonical, explicit=anchors)
+        prompt = render_prompt(graph, rows, resolved_anchors, canonical)
+        prompt_sha = sha256_bytes(prompt.encode("utf-8"))
+        context = {
+            "trace_id": resolved_trace_id,
+            "anchor_source": anchor_source,
+            "anchors": resolved_anchors,
+            "events": rows,
+            "graph_sha256": resolved_sha,
+            "trace_source": dict(trace_source) if isinstance(trace_source, Mapping) else {},
+        }
 
-    prompt = render_prompt(graph, rows, resolved_anchors, canonical)
-    prompt_sha = sha256_bytes(prompt.encode("utf-8"))
-    context = {
-        "trace_id": graph.get("trace_id"),
-        "anchor_source": anchor_source,
-        "anchors": resolved_anchors,
-        "events": rows,
-        "graph_sha256": resolved_sha,
-    }
     raw_output = adapter.generate(prompt, context=context)
     if not isinstance(raw_output, str):
         raise ReducerError("adapter.generate() must return a string", code="ADAPTER_OUTPUT_INVALID")
@@ -1027,7 +1570,9 @@ def evaluate_trace(
             call_metadata = copy.deepcopy(dict(raw_call))
 
     parsed = parse_model_output(raw_output)
-    if not metadata["mock"] and call_metadata is not None and call_metadata.get("status") == "error" and not raw_output:
+    is_k2r = metadata["kind"] == "k2r"
+    is_real_model = metadata["kind"] == "real-model" and not metadata["mock"]
+    if is_real_model and call_metadata is not None and call_metadata.get("status") == "error" and not raw_output:
         call_error = call_metadata.get("error") if isinstance(call_metadata.get("error"), Mapping) else {}
         call_message = str(call_error.get("message") or "model call failed")
         parsed = ParsedModelOutput(
@@ -1046,9 +1591,9 @@ def evaluate_trace(
 
     candidate: dict[str, Any] = {
         "schema": CANDIDATE_SCHEMA,
-        "trace_id": graph.get("trace_id"),
-        "graph_sha256": resolved_sha,
-        "prompt_version": PROMPT_VERSION,
+        "trace_id": resolved_trace_id,
+        "graph_sha256": None if raw_trace_mode else resolved_sha,
+        "prompt_version": RAW_PROMPT_VERSION if raw_trace_mode else PROMPT_VERSION,
         "prompt_sha256": prompt_sha,
         "adapter": metadata,
         "mock_run": metadata["mock"],
@@ -1058,9 +1603,64 @@ def evaluate_trace(
         "prompt_file": None,
         "raw_output_file": None,
     }
+    if raw_trace_mode:
+        candidate.update(
+            {
+                "graph_generated": False,
+                "raw_trace_sha256": raw_trace_sha256,
+                "mode": RAW_MODE_NAME,
+                "ablation": RAW_ABLATION_NAME,
+                "llm_called": True,
+            }
+        )
+    elif is_k2r:
+        candidate.update(
+            {
+                "graph_generated": True,
+                "llm_called": False,
+                "reduction_method": "k2r",
+                "k2r_run_file": K2R_RUN_ARTIFACT,
+            }
+        )
     if metadata["mock"]:
         candidate["note"] = "Offline mock adapter output; NOT a real model response and NOT a replay/Oracle verdict."
         call_metadata = None
+    elif is_k2r:
+        candidate["note"] = (
+            "Kea2Reducer (K2R) adapter output from the existing replay-adjudicated K2R script; "
+            "no LLM call, NOT a replay/Oracle verdict in this platform stage (see reducer_k2r_run.json)."
+        )
+        call = call_metadata if isinstance(call_metadata, Mapping) else {}
+        candidate["k2r_run"] = {
+            "call_id": call.get("call_id"),
+            "status": call.get("status"),
+            "version": metadata.get("version"),
+            "source_script": metadata.get("source_script"),
+            "source_script_sha256": metadata.get("source_script_sha256"),
+            "kept_count": call.get("kept_count"),
+            "stats_summary": call.get("stats_summary"),
+            "error": call.get("error"),
+            "llm_called": False,
+        }
+    elif raw_trace_mode:
+        candidate["note"] = (
+            "Raw-trace ablation real model output (graph_generated=false, no graph.json); "
+            "model decision, NOT a replay/Oracle verdict (see reducer_model_call.json)."
+        )
+        call = call_metadata if isinstance(call_metadata, Mapping) else {}
+        candidate["model_call_file"] = MODEL_CALL_ARTIFACT
+        candidate["model_call"] = {
+            "call_id": call.get("call_id"),
+            "model": metadata["model"],
+            "config_source": call.get("config_source"),
+            "transport": call.get("transport"),
+            "status": call.get("status"),
+            "http_status": call.get("http_status"),
+            "finish_reason": call.get("finish_reason"),
+            "truncated": call.get("truncated"),
+            "usage": call.get("usage"),
+            "latency_ms": call.get("latency_ms"),
+        }
     else:
         candidate["note"] = "Real model adapter output; model decision, NOT a replay/Oracle verdict (see reducer_model_call.json)."
         call = call_metadata if isinstance(call_metadata, Mapping) else {}
@@ -1080,16 +1680,22 @@ def evaluate_trace(
     validation = validate_candidate(
         candidate,
         graph=graph,
-        graph_sha256=resolved_sha,
+        graph_sha256=None if raw_trace_mode else resolved_sha,
         rows=rows,
         anchors=resolved_anchors,
         anchor_source=anchor_source,
+        raw_mode=raw_trace_mode,
+        raw_trace_sha256=raw_trace_sha256,
+        expected_trace_id=resolved_trace_id,
     )
-    if not metadata["mock"]:
+    if is_k2r:
+        validation["k2r_run_file"] = K2R_RUN_ARTIFACT
+        validation["llm_called"] = False
+    elif not metadata["mock"]:
         validation["model_call_file"] = MODEL_CALL_ARTIFACT
     return ReducerEvaluation(
-        trace_id=str(graph.get("trace_id")),
-        graph_sha256=resolved_sha,
+        trace_id=resolved_trace_id,
+        graph_sha256=None if raw_trace_mode else resolved_sha,
         prompt=prompt,
         prompt_sha256=prompt_sha,
         raw_output=raw_output,
@@ -1099,6 +1705,10 @@ def evaluate_trace(
         anchors=resolved_anchors,
         anchor_source=anchor_source,
         call_metadata=call_metadata,
+        graph_generated=not raw_trace_mode,
+        raw_trace_sha256=raw_trace_sha256,
+        mode=RAW_MODE_NAME if raw_trace_mode else ("k2r" if is_k2r else "graph"),
+        ablation=RAW_ABLATION_NAME if raw_trace_mode else None,
     )
 
 
@@ -1176,6 +1786,7 @@ def run_reducer(
     adapter_name: str = "mock",
     write: bool = True,
     allow_real_model: bool = False,
+    allow_k2r_reduction: bool = False,
     provider: str | None = None,
     providers_config: str | Path | None = None,
     config_source: str = "auto",
@@ -1185,17 +1796,39 @@ def run_reducer(
     timeout_seconds: float | None = None,
     transport: Any = None,
     env: Mapping[str, str] | None = None,
+    ablation: str | None = None,
+    raw_trace_paths: Mapping[str, Any] | None = None,
+    source_map_path: str | Path | None = None,
+    trace_id: str | None = None,
+    k2r_script: str | Path | None = None,
+    k2r_python: str | None = None,
+    k2r_device_serial: str | None = None,
+    k2r_adb_path: str | None = None,
+    k2r_timeout_seconds: float | None = None,
 ) -> ReducerOutcome:
     """Load real artifacts, evaluate the reducer and (optionally) write outputs.
 
     LT-WO-16A: real model calls require ``adapter_name="real-model"`` (or an
     injected non-mock adapter) **and** ``allow_real_model=True``; real calls must
-    be recorded (``write=True``).  The default mock path is unchanged and never
-    imports the network-capable module or reads external configuration.
+    be recorded (``write=True``).  LT-30: K2R requires
+    ``allow_k2r_reduction=True`` (and is not an LLM call); raw-trace ablation
+    (``ablation="raw_trace_no_graph"`` or ``adapter_name="real-model-raw"``)
+    skips graph loading/building entirely and never writes graph.json.  The
+    default mock path is unchanged and never imports the network-capable module
+    or reads external configuration.
     """
 
+    if ablation is not None and ablation != RAW_ABLATION_NAME:
+        raise ReducerError(f"unsupported ablation {ablation!r}", code="INVALID_ABLATION")
+    raw_trace_mode = ablation == RAW_ABLATION_NAME or adapter_name == RAW_MODEL_ADAPTER_NAME
+    if raw_trace_mode and adapter_name == K2R_ADAPTER_NAME:
+        raise ReducerError(
+            "raw-trace ablation is a real-model mode; K2R is not a valid raw ablation reducer",
+            code="RAW_MODE_ADAPTER_INVALID",
+        )
+
     effective_adapter = adapter
-    if effective_adapter is None and adapter_name == REAL_MODEL_ADAPTER_NAME:
+    if effective_adapter is None and adapter_name in (REAL_MODEL_ADAPTER_NAME, RAW_MODEL_ADAPTER_NAME):
         if not allow_real_model:
             raise ReducerError(
                 "real model adapter requires explicit --allow-real-model; default remains mock (no model call)",
@@ -1217,27 +1850,141 @@ def run_reducer(
             transport=transport,
             env=env,
         )
-    if effective_adapter is not None:
-        adapter_is_real = not bool(getattr(effective_adapter, "is_mock", True))
-        if adapter_is_real and not allow_real_model:
+    if effective_adapter is None and adapter_name == K2R_ADAPTER_NAME:
+        if not allow_k2r_reduction:
             raise ReducerError(
-                "real model adapter requires explicit allow_real_model=True (--allow-real-model); default remains mock",
+                "K2R adapter requires explicit --allow-k2r-reduction; default remains mock (no K2R/LLM call)",
                 code="ADAPTER_NOT_AUTHORIZED",
             )
-        if adapter_is_real and not write:
+        if not write:
             raise ReducerError(
-                "real model calls must be recorded; --no-write is not allowed for the real model adapter",
-                code="REAL_MODEL_ARTIFACTS_REQUIRED",
+                "K2R reductions must be recorded; --no-write is not allowed for the K2R adapter",
+                code="K2R_ARTIFACTS_REQUIRED",
             )
+        try:
+            from k2r_reducer import K2RAdapterError, build_k2r_adapter
+        except ImportError:  # pragma: no cover - package-style fallback
+            from .k2r_reducer import K2RAdapterError, build_k2r_adapter
+        try:
+            effective_adapter = build_k2r_adapter(
+                script_path=k2r_script,
+                python_executable=k2r_python,
+                device_serial=k2r_device_serial,
+                adb_path=k2r_adb_path,
+                timeout_seconds=k2r_timeout_seconds,
+            )
+        except K2RAdapterError as exc:
+            raise ReducerError(str(exc), code=exc.code, details=exc.details) from exc
 
-    graph, graph_sha, _ = load_graph_file(graph_path, contract_path=contract_path)
+    if effective_adapter is not None:
+        adapter_meta = _adapter_metadata(effective_adapter)
+        adapter_is_real = not bool(adapter_meta.get("mock", True))
+        adapter_kind = str(adapter_meta.get("kind") or "")
+        if adapter_is_real:
+            if adapter_kind == "k2r":
+                if not allow_k2r_reduction:
+                    raise ReducerError(
+                        "K2R adapter requires explicit allow_k2r_reduction=True (--allow-k2r-reduction); default remains mock",
+                        code="ADAPTER_NOT_AUTHORIZED",
+                    )
+                if not write:
+                    raise ReducerError(
+                        "K2R reductions must be recorded; --no-write is not allowed for the K2R adapter",
+                        code="K2R_ARTIFACTS_REQUIRED",
+                    )
+            else:
+                if not allow_real_model:
+                    raise ReducerError(
+                        "real model adapter requires explicit allow_real_model=True (--allow-real-model); default remains mock",
+                        code="ADAPTER_NOT_AUTHORIZED",
+                    )
+                if not write:
+                    raise ReducerError(
+                        "real model calls must be recorded; --no-write is not allowed for the real model adapter",
+                        code="REAL_MODEL_ARTIFACTS_REQUIRED",
+                    )
+
+    resolved_dir = Path(out_dir) if out_dir is not None else None
+    canonical = _load_canonical(canonical_path)
     try:
         events = read_jsonl(normalized_path)
     except Exception as exc:  # graph_builder.GraphBuildError or OSError
         raise ReducerError(f"cannot read normalized trace {normalized_path}: {exc}", code="TRACE_READ_ERROR") from exc
-    canonical = _load_canonical(canonical_path)
-    contract_raw = Path(contract_path).read_bytes()
-    contract = json.loads(contract_raw.decode("utf-8"))
+
+    graph: Mapping[str, Any] = {}
+    graph_sha: str | None = None
+    contract: Mapping[str, Any] | None = None
+    source_map_events: Sequence[Mapping[str, Any]] | None = None
+    raw_material: Mapping[str, Any] | None = None
+    resolved_source_map = Path(source_map_path) if source_map_path is not None else None
+    if resolved_source_map is None:
+        for candidate in (
+            Path(normalized_path).parent / "source_map.jsonl",
+            Path(normalized_path).parent.parent / "extracted" / "organized" / "source_map.jsonl",
+        ):
+            if candidate.is_file():
+                resolved_source_map = candidate
+                break
+    if raw_trace_mode:
+        if resolved_source_map is None or not resolved_source_map.is_file():
+            raise ReducerError(
+                "raw-trace ablation requires source_map.jsonl",
+                code="RAW_TRACE_SOURCE_MAP_MISSING",
+            )
+        try:
+            source_map_events = read_jsonl(resolved_source_map)
+        except Exception as exc:
+            raise ReducerError(f"cannot read source_map {resolved_source_map}: {exc}", code="TRACE_READ_ERROR") from exc
+        raw_material = discover_raw_trace_material(normalized_path, resolved_source_map, raw_trace_paths)
+    else:
+        graph, graph_sha, _ = load_graph_file(graph_path, contract_path=contract_path)
+        contract_raw = Path(contract_path).read_bytes()
+        contract = json.loads(contract_raw.decode("utf-8"))
+
+    # Trace provenance for adapters that need the raw steps.log/XML (K2R; no graph use).
+    trace_source: dict[str, Any] = {
+        "normalized_path": str(Path(normalized_path).resolve()),
+        "source_map_path": str(resolved_source_map.resolve()) if resolved_source_map and resolved_source_map.is_file() else None,
+        "run_dir": str((resolved_dir if resolved_dir is not None else Path(DEFAULT_OUTPUT_DIR)).resolve()),
+    }
+    if raw_material is not None:
+        trace_source.update(
+            {
+                "steps_log": raw_material.get("steps_log_path"),
+                "xml_dir": raw_material.get("xml_dir"),
+            }
+        )
+    else:
+        try:
+            discovered = discover_raw_trace_material(
+                normalized_path,
+                resolved_source_map if resolved_source_map is not None else Path(DEFAULT_NORMALIZED),
+                raw_trace_paths,
+            )
+            trace_source.update(
+                {
+                    "steps_log": discovered.get("steps_log_path"),
+                    "xml_dir": discovered.get("xml_dir"),
+                }
+            )
+            if raw_trace_paths and isinstance(raw_trace_paths.get("package_metadata"), Mapping):
+                trace_source["package_metadata"] = copy.deepcopy(dict(raw_trace_paths["package_metadata"]))
+        except ReducerError as exc:
+            trace_source["discovery_error"] = {"code": exc.code, "message": str(exc)}
+    target_block = canonical.get("target") if isinstance(canonical, Mapping) and isinstance(canonical.get("target"), Mapping) else {}
+    app_package = target_block.get("app_package")
+    if isinstance(app_package, str) and app_package:
+        trace_source["app_package"] = app_package
+    resolved_trace_id = trace_id or (str(canonical.get("trace_id")) if isinstance(canonical, Mapping) and canonical.get("trace_id") else None)
+    if raw_material is not None and resolved_trace_id:
+        package_meta = raw_material.get("package_metadata")
+        if isinstance(package_meta, dict):
+            package_meta.setdefault("trace_id", resolved_trace_id)
+            if app_package:
+                package_meta.setdefault("app_package", app_package)
+    if trace_id is None and raw_material is not None:
+        resolved_trace_id = str((raw_material.get("package_metadata") or {}).get("trace_id") or "") or None
+
     evaluation = evaluate_trace(
         graph,
         events,
@@ -1248,13 +1995,23 @@ def run_reducer(
         graph_sha256=graph_sha,
         contract_schema=contract,
         allow_real_model=allow_real_model,
+        allow_k2r_reduction=allow_k2r_reduction,
+        raw_trace_mode=raw_trace_mode,
+        raw_material=raw_material,
+        source_map_events=source_map_events,
+        trace_source=trace_source,
+        trace_id=resolved_trace_id,
     )
 
-    resolved_dir = Path(out_dir) if out_dir is not None else None
-    prompt_path = raw_path = candidate_path = validation_path = model_call_path = None
-    candidate_sha = validation_sha = model_call_sha = None
+    prompt_path = raw_path = candidate_path = validation_path = model_call_path = k2r_run_path = None
+    candidate_sha = validation_sha = model_call_sha = k2r_run_sha = None
     call_record: dict[str, Any] | None = None
-    is_real_run = not bool((evaluation.candidate.get("adapter") or {}).get("mock", True))
+    k2r_record: dict[str, Any] | None = None
+    adapter_info = evaluation.candidate.get("adapter") if isinstance(evaluation.candidate.get("adapter"), Mapping) else {}
+    adapter_is_mock = bool(adapter_info.get("mock", True))
+    adapter_kind = str(adapter_info.get("kind") or "")
+    is_k2r_run = (not adapter_is_mock) and adapter_kind == "k2r"
+    is_real_run = (not adapter_is_mock) and not is_k2r_run
     if write:
         if resolved_dir is None:
             resolved_dir = DEFAULT_OUTPUT_DIR
@@ -1278,11 +2035,16 @@ def run_reducer(
             call_record.setdefault("schema", "llm-tr-reducer-model-call-1")
             call_record["trace_id"] = evaluation.trace_id
             call_record["graph_sha256"] = evaluation.graph_sha256
-            call_record["prompt_version"] = PROMPT_VERSION
+            call_record["prompt_version"] = evaluation.candidate.get("prompt_version") or PROMPT_VERSION
             call_record["prompt_sha256"] = evaluation.prompt_sha256
             call_record["prompt_bytes"] = len(evaluation.prompt.encode("utf-8"))
             call_record["raw_output_sha256"] = sha256_bytes(evaluation.raw_output.encode("utf-8"))
             call_record["raw_output_bytes"] = len(evaluation.raw_output.encode("utf-8"))
+            if not evaluation.graph_generated:
+                call_record["graph_generated"] = False
+                call_record["raw_trace_sha256"] = evaluation.raw_trace_sha256
+                call_record["mode"] = evaluation.mode
+                call_record["ablation"] = evaluation.ablation
             call_record["artifacts"] = {
                 "prompt": PROMPT_ARTIFACT,
                 "raw_response": RAW_RESPONSE_ARTIFACT,
@@ -1298,6 +2060,38 @@ def run_reducer(
             }
             evaluation.candidate["model_call_file"] = MODEL_CALL_ARTIFACT
             evaluation.validation["model_call_file"] = MODEL_CALL_ARTIFACT
+        elif is_k2r_run:
+            raw_call = evaluation.call_metadata
+            if not isinstance(raw_call, Mapping) or not raw_call:
+                raise ReducerError(
+                    "K2R adapter did not expose run metadata; refusing an unrecorded K2R reduction",
+                    code="K2R_CALL_METADATA_MISSING",
+                )
+            k2r_record = copy.deepcopy(dict(raw_call))
+            k2r_record.setdefault("schema", K2R_RUN_SCHEMA)
+            k2r_record["trace_id"] = evaluation.trace_id
+            k2r_record["graph_sha256"] = evaluation.graph_sha256
+            k2r_record["prompt_version"] = evaluation.candidate.get("prompt_version") or PROMPT_VERSION
+            k2r_record["prompt_sha256"] = evaluation.prompt_sha256
+            k2r_record["prompt_bytes"] = len(evaluation.prompt.encode("utf-8"))
+            k2r_record["raw_output_sha256"] = sha256_bytes(evaluation.raw_output.encode("utf-8"))
+            k2r_record["raw_output_bytes"] = len(evaluation.raw_output.encode("utf-8"))
+            k2r_record["artifacts"] = {
+                "prompt": PROMPT_ARTIFACT,
+                "raw_response": RAW_RESPONSE_ARTIFACT,
+                "candidate": CANDIDATE_ARTIFACT,
+                "validation": VALIDATION_ARTIFACT,
+            }
+            k2r_record["outcome"] = {
+                "parse_ok": bool((evaluation.candidate.get("parse") or {}).get("ok")),
+                "validation_valid": bool(evaluation.validation.get("valid")),
+                "validation_status": evaluation.validation.get("status"),
+                "error_codes": [error.get("code") for error in evaluation.validation.get("errors", [])],
+                "keep_count": (evaluation.validation.get("keep") or {}).get("count"),
+                "llm_called": False,
+            }
+            evaluation.candidate["k2r_run_file"] = K2R_RUN_ARTIFACT
+            evaluation.validation["k2r_run_file"] = K2R_RUN_ARTIFACT
         _write_text(prompt_path, evaluation.prompt)
         _write_text(raw_path, evaluation.raw_output)
         candidate_sha = _write_json(candidate_path, evaluation.candidate)
@@ -1310,6 +2104,14 @@ def run_reducer(
             model_call_path = resolved_dir / MODEL_CALL_ARTIFACT
             model_call_sha = _write_json(model_call_path, call_record)
             evaluation.call_metadata = call_record
+        elif is_k2r_run and k2r_record is not None:
+            k2r_record["candidate_sha256"] = candidate_sha
+            k2r_record["candidate_bytes"] = candidate_path.stat().st_size
+            k2r_record["validation_sha256"] = validation_sha
+            k2r_record["validation_bytes"] = validation_path.stat().st_size
+            k2r_run_path = resolved_dir / K2R_RUN_ARTIFACT
+            k2r_run_sha = _write_json(k2r_run_path, k2r_record)
+            evaluation.call_metadata = k2r_record
     return ReducerOutcome(
         evaluation=evaluation,
         out_dir=resolved_dir if write else None,
@@ -1321,7 +2123,9 @@ def run_reducer(
         validation_sha256=validation_sha,
         model_call_path=model_call_path,
         model_call_sha256=model_call_sha,
-        call_metadata=call_record,
+        call_metadata=k2r_record if is_k2r_run else call_record,
+        k2r_run_path=k2r_run_path,
+        k2r_run_sha256=k2r_run_sha,
     )
 
 
@@ -1337,17 +2141,29 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
             "Reducer: prompt + model adapter + deterministic candidate validation. Default adapter is the offline mock; "
-            "real-model requires explicit --adapter real-model --allow-real-model plus external provider configuration."
+            "real-model requires explicit --adapter real-model --allow-real-model plus external provider configuration; "
+            "K2R requires --adapter k2r --allow-k2r-reduction; raw-trace ablation uses "
+            "--adapter real-model-raw (or --ablation raw_trace_no_graph) with --allow-real-model."
         )
     )
-    parser.add_argument("--graph", default=str(DEFAULT_GRAPH), help="graph.json path produced by the graph builder")
+    parser.add_argument("--graph", default=str(DEFAULT_GRAPH), help="graph.json path produced by the graph builder (ignored in raw-trace ablation mode)")
     parser.add_argument("--normalized", default=str(DEFAULT_NORMALIZED), help="normalized.jsonl path")
+    parser.add_argument("--source-map", default=None, help="source_map.jsonl path (required for raw-trace ablation/K2R; auto-discovered if omitted)")
     parser.add_argument("--canonical", default=str(DEFAULT_CANONICAL), help="canonical.json path (anchor derivation)")
     parser.add_argument("--contract", default=str(DEFAULT_CONTRACT), help="graph-1 schema path")
     parser.add_argument("--out-dir", default=str(DEFAULT_OUTPUT_DIR), help="directory for prompt/raw/candidate/validation artifacts")
     parser.add_argument("--anchors", default=None, help="comma-separated explicit anchor event IDs (default: derived from canonical target round)")
-    parser.add_argument("--adapter", choices=["mock", REAL_MODEL_ADAPTER_NAME], default="mock", help="'mock' (default) or explicit 'real-model' (also requires --allow-real-model)")
-    parser.add_argument("--allow-real-model", action="store_true", help="explicit opt-in for a real model call; default off (fail-closed, no config read/network)")
+    parser.add_argument(
+        "--adapter",
+        choices=["mock", REAL_MODEL_ADAPTER_NAME, K2R_ADAPTER_NAME, RAW_MODEL_ADAPTER_NAME],
+        default="mock",
+        help="'mock' (default), 'real-model', 'k2r' (existing Kea2Reducer script, no LLM) or 'real-model-raw' (raw-trace no-graph ablation)",
+    )
+    parser.add_argument("--ablation", choices=[RAW_ABLATION_NAME], default=None, help="explicit ablation mode; raw_trace_no_graph feeds raw steps.log/XML directly and never builds graph.json")
+    parser.add_argument("--steps-log", default=None, help="raw steps.log path for raw-trace ablation / K2R (auto-discovered from package if omitted)")
+    parser.add_argument("--xml-dir", default=None, help="raw XML snapshot directory for raw-trace ablation / K2R (auto-discovered if omitted)")
+    parser.add_argument("--allow-real-model", action="store_true", help="explicit opt-in for a real model call (real-model / real-model-raw); default off (fail-closed, no config read/network)")
+    parser.add_argument("--allow-k2r-reduction", action="store_true", help="explicit opt-in for the existing K2R reducer (no LLM call); default off (fail-closed)")
     parser.add_argument("--provider", default=None, help="provider entry label to select from the external providers file (label is never printed or recorded)")
     parser.add_argument("--providers-config", default=None, help="external providers.json path outside the repository (default: %%USERPROFILE%%\\.llm_probe\\providers.json)")
     parser.add_argument("--config-source", choices=["auto", "providers-file", "env"], default="auto", help="real-model config source: auto (env if present else file), providers-file, or env")
@@ -1355,7 +2171,12 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--temperature", type=float, default=None, help="optional temperature override")
     parser.add_argument("--max-tokens", type=int, default=None, help="optional max_tokens override")
     parser.add_argument("--timeout-seconds", type=float, default=None, help="optional HTTP timeout override")
-    parser.add_argument("--no-write", action="store_true", help="validate only; do not write artifacts (not allowed for real-model)")
+    parser.add_argument("--k2r-script", default=None, help="path to the existing K2R implementation script (default: Kea2 Reducer_kea/version_9.0/pruneStepsLog_v8.py)")
+    parser.add_argument("--k2r-python", default=None, help="python executable used to run the K2R script")
+    parser.add_argument("--k2r-device-serial", default=None, help="device serial for K2R replay (5554/emulator-5554 is forbidden; default emulator-5556)")
+    parser.add_argument("--k2r-adb-path", default=None, help="optional adb executable path passed to K2R via KEA_ADB_PATH")
+    parser.add_argument("--k2r-timeout-seconds", type=float, default=None, help="K2R subprocess timeout in seconds")
+    parser.add_argument("--no-write", action="store_true", help="validate only; do not write artifacts (not allowed for real-model/real-model-raw/K2R)")
     return parser
 
 
@@ -1384,6 +2205,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             adapter_name=args.adapter,
             write=not args.no_write,
             allow_real_model=bool(args.allow_real_model),
+            allow_k2r_reduction=bool(args.allow_k2r_reduction),
             provider=args.provider,
             providers_config=args.providers_config,
             config_source=args.config_source,
@@ -1391,9 +2213,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             temperature=args.temperature,
             max_tokens=args.max_tokens,
             timeout_seconds=args.timeout_seconds,
+            ablation=args.ablation,
+            raw_trace_paths={"steps_log": args.steps_log, "xml_dir": args.xml_dir},
+            source_map_path=args.source_map,
+            k2r_script=args.k2r_script,
+            k2r_python=args.k2r_python,
+            k2r_device_serial=args.k2r_device_serial,
+            k2r_adb_path=args.k2r_adb_path,
+            k2r_timeout_seconds=args.k2r_timeout_seconds,
         )
     except ReducerError as exc:
-        message = _redact_cli_error(str(exc), real_model=args.adapter == REAL_MODEL_ADAPTER_NAME)
+        message = _redact_cli_error(str(exc), real_model=args.adapter in (REAL_MODEL_ADAPTER_NAME, RAW_MODEL_ADAPTER_NAME))
         print(json.dumps({"status": "FAIL", "code": exc.code, "message": message}, ensure_ascii=False, indent=2), file=sys.stderr)
         return 2
     evaluation = outcome.evaluation
@@ -1407,6 +2237,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         "prompt_version": evaluation.candidate["prompt_version"],
         "prompt_sha256": evaluation.prompt_sha256,
         "graph_sha256": evaluation.graph_sha256,
+        "graph_generated": evaluation.graph_generated,
+        "raw_trace_sha256": evaluation.raw_trace_sha256,
+        "mode": evaluation.mode,
+        "ablation": evaluation.ablation,
         "anchor_source": evaluation.anchor_source,
         "anchors": [anchor.to_dict() for anchor in evaluation.anchors],
         "keep": evaluation.candidate.get("keep"),
@@ -1432,6 +2266,17 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "model_call_path": str(outcome.model_call_path),
                 "model_call_sha256": outcome.model_call_sha256,
                 "outcome": call.get("outcome"),
+            }
+        )
+    if outcome.k2r_run_path is not None:
+        call = outcome.call_metadata or {}
+        payload.update(
+            {
+                "call_status": call.get("status"),
+                "k2r_run_path": str(outcome.k2r_run_path),
+                "k2r_run_sha256": outcome.k2r_run_sha256,
+                "outcome": call.get("outcome"),
+                "llm_called": False,
             }
         )
     print(json.dumps(payload, ensure_ascii=False, indent=2))

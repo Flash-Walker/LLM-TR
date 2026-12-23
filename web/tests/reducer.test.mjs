@@ -104,3 +104,79 @@ test('buildRunReductionPayload sends explicit per-run choice; unknown values def
   assert.deepEqual(buildRunReductionPayload('mock'), { reduction_adapter: 'mock' })
   assert.deepEqual(buildRunReductionPayload('anything-else'), { reduction_adapter: 'mock' })
 })
+
+test('healthReducerView: LT-30 exposes k2r and raw-trace ablation availability without breaking legacy options', () => {
+  const k2r = healthReducerView({
+    reduction_mode_default: 'mock',
+    reduction_modes_available: ['mock', 'k2r'],
+    reduction_real_model_enabled: false,
+    allow_real_reduction: false,
+    allow_k2r_reduction: true,
+    reduction_k2r_available: true,
+    reduction_adapter: { kind: 'k2r', mock: false },
+    reduction_adapter_model: 'Kea2Reducer-v9.0',
+  })
+  assert.equal(k2r.k2rAvailable, true)
+  assert.equal(k2r.rawAvailable, false)
+  assert.equal(k2r.realAvailable, false)
+  assert.ok(k2r.options.includes('k2r'))
+  assert.equal(k2r.mode, 'k2r')
+
+  const realRaw = healthReducerView({
+    reduction_modes_available: ['mock', 'real-model'],
+    reduction_ablation_modes_available: ['real-model-raw'],
+    reduction_real_model_available: true,
+    reduction_real_model_enabled: true,
+    allow_real_reduction: true,
+    reduction_adapter_model: 'deepseek-chat',
+  })
+  assert.equal(realRaw.rawAvailable, true)
+  assert.equal(realRaw.k2rAvailable, false)
+  assert.ok(realRaw.options.includes('real-model-raw'))
+  assert.equal(realRaw.rawMode, 'real-model-raw')
+  assert.equal(realRaw.rawAblation, 'raw_trace_no_graph')
+})
+
+test('runReducerView: LT-30 k2r and raw-trace runs carry explicit method/graph/LLM flags', () => {
+  const k2r = runReducerView({
+    mock: false,
+    real_model_called: false,
+    reduction: {
+      requested: 'k2r', effective: 'k2r', selection: 'explicit', mock: false,
+      model: 'Kea2Reducer-v9.0', label: 'k2r · Kea2Reducer-v9.0 (no LLM)', kind: 'k2r',
+      method: 'k2r', mode: 'k2r', graph_generated: true, llm_called: false,
+    },
+  })
+  assert.equal(k2r.mock, false)
+  assert.equal(k2r.method, 'k2r')
+  assert.equal(k2r.graphGenerated, true)
+  assert.equal(k2r.llmCalled, false)
+
+  const raw = runReducerView({
+    mock: false,
+    real_model_called: true,
+    graph_generated: false,
+    raw_trace_sha256: 'abc123',
+    reduction: {
+      requested: 'real-model-raw', effective: 'real-model-raw', selection: 'explicit', mock: false,
+      model: 'deepseek-chat', label: '消融：无图直喂 (raw-trace, deepseek-chat)',
+      kind: 'real-model', method: 'real-model-raw', mode: 'raw-trace',
+      ablation: 'raw_trace_no_graph', graph_generated: false, llm_called: true,
+    },
+  })
+  assert.equal(raw.mock, false)
+  assert.equal(raw.method, 'real-model-raw')
+  assert.equal(raw.mode, 'raw-trace')
+  assert.equal(raw.ablation, 'raw_trace_no_graph')
+  assert.equal(raw.graphGenerated, false)
+  assert.equal(raw.llmCalled, true)
+  assert.equal(raw.rawTraceSha256, 'abc123')
+  assert.ok(raw.label.includes('消融：无图直喂'))
+})
+
+test('buildRunReductionPayload: LT-30 k2r and raw-trace payloads are explicit and fail-closed', () => {
+  assert.deepEqual(buildRunReductionPayload('k2r'), { reduction_adapter: 'k2r' })
+  assert.deepEqual(buildRunReductionPayload('real-model-raw'), {
+    reduction_adapter: 'real-model-raw', ablation: 'raw_trace_no_graph',
+  })
+})

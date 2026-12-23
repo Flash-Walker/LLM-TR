@@ -576,8 +576,14 @@ class MockAndArtifactTests(unittest.TestCase):
         # tests inject fake transports or use a local loopback fake HTTP server.
         forbidden_imports = {"requests", "httpx", "urllib", "urllib3", "socket", "http", "aiohttp", "openai", "anthropic", "dotenv", "subprocess", "google"}
         forbidden_substrings = ("os.environ", "getenv", "load_dotenv", "API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "Authorization", "Bearer ")
-        subprocess_allowed = {"platform/backend/local_replay_adapter.py"}
-        environ_allowed = {"platform/backend/local_replay_adapter.py", "platform/backend/llm_model_adapter.py"}
+        # LT-30B: platform/backend/k2r_reducer.py spawns the existing
+        # Kea2Reducer (Reducer_kea/version_9.0/pruneStepsLog_v8.py) via
+        # subprocess for the explicitly opt-in --reduction-adapter k2r
+        # --allow-k2r-reduction path.  It never imports/calls an LLM or reads
+        # provider credentials; only the device serial/app env vars are set
+        # (5554 is explicitly refused).
+        subprocess_allowed = {"platform/backend/local_replay_adapter.py", "platform/backend/k2r_reducer.py"}
+        environ_allowed = {"platform/backend/local_replay_adapter.py", "platform/backend/llm_model_adapter.py", "platform/backend/k2r_reducer.py"}
         network_allowed = {"platform/backend/llm_model_adapter.py"}
         secret_tokens_allowed = {"platform/backend/llm_model_adapter.py"}
         backend_files = sorted((ROOT / "platform" / "backend").glob("*.py"))

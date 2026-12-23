@@ -203,6 +203,7 @@ class CreateRunInput:
     note: Optional[str] = None
     package_id: Optional[str] = None
     reduction_adapter: Optional[str] = None
+    ablation: Optional[str] = None
 
 
 def utc_now() -> str:
@@ -291,20 +292,31 @@ def reduction_view_from_manifest(manifest: Mapping[str, Any]) -> dict[str, Any]:
         real = (
             manifest.get("mock") is False
             or adapter.get("mock") is False
-            or str(adapter.get("kind") or "") == "real-model"
+            or str(adapter.get("kind") or "") in ("real-model", "k2r")
             or bool(manifest.get("real_model_called"))
         )
-        effective = "real-model" if real else "mock"
+        effective = "k2r" if str(adapter.get("kind") or "") == "k2r" else ("real-model" if real else "mock")
         requested = effective
         selection = "legacy"
         model = candidate.get("model") or adapter.get("model")
     is_mock = effective == "mock"
+    is_k2r = effective == "k2r" or str(adapter.get("kind") or "") == "k2r"
+    is_raw = (
+        effective == "real-model-raw"
+        or (isinstance(recorded, Mapping) and recorded.get("ablation") == "raw_trace_no_graph")
+        or manifest.get("graph_generated") is False
+    )
     if not is_mock and not model:
         model = adapter.get("model")
     if is_mock:
         model = None
-    label = "mock" if is_mock else ("real-model · %s" % model if model else "real-model")
-    return {
+    if is_k2r:
+        label = "k2r · %s (no LLM)" % (model or "Kea2Reducer")
+    elif is_raw:
+        label = "消融：无图直喂 (raw-trace, %s)" % (model or "real-model")
+    else:
+        label = "mock" if is_mock else ("real-model · %s" % model if model else "real-model")
+    base = {
         "requested": requested,
         "effective": effective,
         "selection": selection,
@@ -312,6 +324,37 @@ def reduction_view_from_manifest(manifest: Mapping[str, Any]) -> dict[str, Any]:
         "model": model,
         "label": label,
     }
+    # Preserve the legacy six-key shape for mock / graph real-model runs.
+    if is_mock or (effective == "real-model" and not is_k2r and not is_raw):
+        return base
+    recorded_map = recorded if isinstance(recorded, Mapping) else {}
+    if is_k2r:
+        base.update(
+            {
+                "kind": "k2r",
+                "method": "k2r",
+                "mode": "k2r",
+                "ablation": None,
+                "graph_generated": True,
+                "llm_called": False,
+                "version": recorded_map.get("version") or (adapter.get("version") if isinstance(adapter, Mapping) else None),
+                "source_script": recorded_map.get("source_script") or (adapter.get("source_script") if isinstance(adapter, Mapping) else None),
+                "source_script_sha256": recorded_map.get("source_script_sha256") or (adapter.get("source_script_sha256") if isinstance(adapter, Mapping) else None),
+            }
+        )
+    elif is_raw:
+        base.update(
+            {
+                "kind": "real-model",
+                "method": "real-model-raw",
+                "mode": "raw-trace",
+                "ablation": "raw_trace_no_graph",
+                "graph_generated": False,
+                "llm_called": True,
+                "raw_trace_sha256": manifest.get("raw_trace_sha256") or (recorded_map.get("raw_trace_sha256") if isinstance(recorded_map, Mapping) else None),
+            }
+        )
+    return base
 
 
 class RunService:
@@ -337,6 +380,7 @@ class RunService:
         auto_recover_replay: bool = True,
         read_only: bool = False,
         allow_real_reduction: bool = False,
+        allow_k2r_reduction: bool = False,
     ) -> None:
         self.repo_root = Path(repo_root).resolve() if repo_root is not None else ROOT.resolve()
         self.runs_root = Path(runs_root).resolve() if runs_root is not None else self.repo_root / "runs"
@@ -354,6 +398,7 @@ class RunService:
         # LT-WO-16A: a non-mock reducer adapter requires an explicit opt-in;
         # the default path remains the deterministic mock (no config/network).
         self.allow_real_reduction = bool(allow_real_reduction) and not self.read_only
+        self.allow_k2r_reduction = bool(allow_k2r_reduction) and not self.read_only
         self.normalized_path = Path(normalized_path) if normalized_path is not None else graph_builder.DEFAULT_NORMALIZED
         self.source_map_path = Path(source_map_path) if source_map_path is not None else graph_builder.DEFAULT_SOURCE_MAP
         self.canonical_path = Path(canonical_path) if canonical_path is not None else graph_builder.DEFAULT_CANONICAL
@@ -1036,16 +1081,36 @@ class RunService:
         red_adapter = self._reduction_adapter
         red_is_mock = True if red_adapter is None else bool(getattr(red_adapter, "is_mock", True))
         red_is_real = red_adapter is not None and not red_is_mock
+        red_kind = str(getattr(red_adapter, "kind", "mock")) if red_adapter is not None else "mock"
+        red_is_real_model = bool(red_is_real and red_kind == "real-model")
+        red_is_k2r = bool(red_is_real and red_kind == "k2r")
         red_model = getattr(red_adapter, "model", None) if red_adapter is not None else None
         red_info: Optional[dict[str, Any]] = None
         if red_adapter is not None:
             red_info = {
                 "name": str(getattr(red_adapter, "name", type(red_adapter).__name__)),
-                "kind": str(getattr(red_adapter, "kind", "mock")),
+                "kind": red_kind,
                 "provider": str(getattr(red_adapter, "provider", "offline")),
                 "model": str(red_model) if red_model is not None else None,
                 "mock": red_is_mock,
             }
+            if red_is_k2r:
+                info_getter = getattr(red_adapter, "info", None)
+                info = info_getter() if callable(info_getter) else {}
+                if isinstance(info, Mapping):
+                    for key in (
+                        "version",
+                        "algorithm",
+                        "source_script",
+                        "source_script_sha256",
+                        "source_workspace",
+                        "device_serial",
+                    ):
+                        if key in info:
+                            red_info[key] = info[key]
+                red_info["llm_called"] = False
+        real_model_available = bool(red_is_real_model and self.allow_real_reduction)
+        k2r_available = bool(red_is_k2r and self.allow_k2r_reduction)
         real_device_enabled = bool(adapter is not None and getattr(adapter, "allow_real_device", False) is True)
         device_adapter_configured = bool(adapter_non_mock and adapter_kind == "device-subprocess")
         oracle_enabled = bool(self.allow_oracle_verdict and adapter_non_mock)
@@ -1105,22 +1170,38 @@ class RunService:
             "reduction_adapter_configured": red_adapter is not None,
             "reduction_adapter": red_info,
             "reduction_adapter_is_mock": None if red_adapter is None else red_is_mock,
-            "reduction_real_model_enabled": red_is_real,
+            "reduction_adapter_kind": red_kind,
+            "reduction_real_model_enabled": red_is_real_model,
             "reduction_adapter_model": red_model,
             "allow_real_reduction": self.allow_real_reduction,
+            "allow_k2r_reduction": self.allow_k2r_reduction,
             "reduction_adapter_default": (
                 "deterministic offline mock reducer by default; explicit CLI opt-in "
-                "--reduction-adapter real-model --allow-real-reduction with an external configuration"
+                "--reduction-adapter real-model --allow-real-reduction with an external configuration, "
+                "--reduction-adapter k2r --allow-k2r-reduction (existing Kea2Reducer script, no LLM), or "
+                "real-model-raw raw-trace ablation (requires --reduction-adapter real-model --allow-real-reduction)"
             ),
             "reduction_mode_default": "mock",
-            "reduction_real_model_available": bool(red_is_real and self.allow_real_reduction),
-            "reduction_modes_available": ["mock", "real-model"] if (red_is_real and self.allow_real_reduction) else ["mock"],
+            "reduction_real_model_available": real_model_available,
+            "reduction_k2r_available": k2r_available,
+            "reduction_modes_available": (
+                ["mock", "k2r"] if k2r_available else (["mock", "real-model"] if real_model_available else ["mock"])
+            ),
+            "reduction_ablation_modes_available": ["real-model-raw"] if real_model_available else [],
+            "reduction_ablation_modes_policy": (
+                "raw-trace ablation ('real-model-raw' or ablation='raw_trace_no_graph') requires an explicitly opted-in "
+                "real-model backend; it skips graph building/graph.json entirely and validates with raw_trace_sha256"
+            ),
+            "reduction_k2r_info": red_info if red_is_k2r else None,
             "reduction_per_run_selectable": True,
             "reduction_selection_policy": (
                 "per-run POST /api/runs reduction_adapter: omitted => mock (default); 'mock' => offline mock; "
                 "'real-model' => allowed only when the backend was explicitly opted in (--reduction-adapter real-model "
                 "--allow-real-reduction), otherwise 400 REAL_REDUCTION_NOT_AUTHORIZED fail-closed with no run directory; "
-                "a selected real-model run never silently falls back to mock"
+                "'real-model-raw' / ablation='raw_trace_no_graph' => raw-trace no-graph ablation on the same real-model opt-in; "
+                "'k2r' => existing Kea2Reducer script (no LLM) only when opted in with --reduction-adapter k2r "
+                "--allow-k2r-reduction, otherwise 400 K2R_REDUCTION_NOT_AUTHORIZED fail-closed with no run directory; "
+                "a selected non-mock run never silently falls back to mock"
             ),
             "oracle_verdict_capability": oracle_enabled,
             "oracle_verdict_enabled": oracle_enabled,
@@ -2295,6 +2376,13 @@ class RunService:
             state = manifest.get("state")
             block = manifest.get("replay") if isinstance(manifest.get("replay"), Mapping) else {}
             if state == "VALIDATED":
+                if manifest.get("graph_generated") is False:
+                    raise RunServiceError(
+                        "raw-trace ablation runs have no graph.json; device replay is fail-closed for this ablation mode",
+                        code="RAW_TRACE_REPLAY_UNSUPPORTED",
+                        status_code=409,
+                        run_id=run_id,
+                    )
                 if self.replay_adapter is None:
                     raise RunServiceError(
                         "no replay adapter is configured; LT-WO-11A never performs device operations implicitly and requires a replay adapter (LT-WO-11B hook)",
@@ -2431,42 +2519,89 @@ class RunService:
 
         self._reject_write("create run")
         configured_adapter = self._reduction_adapter
+        configured_kind = str(getattr(configured_adapter, "kind", "mock")) if configured_adapter is not None else "mock"
         configured_real = configured_adapter is not None and not bool(getattr(configured_adapter, "is_mock", True))
-        real_available = bool(configured_real and self.allow_real_reduction)
+        real_available = bool(configured_real and configured_kind == "real-model" and self.allow_real_reduction)
+        k2r_available = bool(configured_real and configured_kind == "k2r" and self.allow_k2r_reduction)
         requested_raw = payload.reduction_adapter
-        reduction_selection = "explicit" if requested_raw is not None else "default"
+        ablation_raw = payload.ablation
+        ablation_requested = ablation_raw is not None
+        if ablation_requested:
+            ablation_norm = str(ablation_raw).strip().lower()
+            if ablation_norm != reducer.RAW_ABLATION_NAME:
+                raise RunServiceError(
+                    f"ablation must be {reducer.RAW_ABLATION_NAME!r} when provided",
+                    code="INVALID_ABLATION",
+                    status_code=400,
+                    details={"allowed_ablations": [reducer.RAW_ABLATION_NAME]},
+                )
+        reduction_selection = "explicit" if (requested_raw is not None or ablation_requested) else "default"
         requested_reduction = str(requested_raw).strip().lower() if requested_raw is not None else "mock"
-        if requested_reduction not in ("mock", "real-model"):
+        allowed_reduction_adapters = ["mock", "real-model", "k2r", "real-model-raw"]
+        if ablation_requested:
+            if requested_raw is not None and requested_reduction not in ("real-model", "real-model-raw"):
+                raise RunServiceError(
+                    "ablation='raw_trace_no_graph' requires reduction_adapter 'real-model' or 'real-model-raw'",
+                    code="INVALID_ABLATION",
+                    status_code=400,
+                    details={"ablation": reducer.RAW_ABLATION_NAME, "requested_reduction_adapter": requested_reduction},
+                )
+            requested_reduction = "real-model-raw"
+        if requested_reduction not in allowed_reduction_adapters:
             raise RunServiceError(
-                "reduction_adapter must be 'mock' or 'real-model' when provided",
+                "reduction_adapter must be one of 'mock', 'real-model', 'k2r' or 'real-model-raw' when provided",
                 code="INVALID_REDUCTION_ADAPTER",
                 status_code=400,
-                details={"allowed": ["mock", "real-model"], "default_reduction_adapter": "mock"},
+                details={"allowed": allowed_reduction_adapters, "default_reduction_adapter": "mock"},
             )
-        real_reduction = requested_reduction == "real-model"
+        real_reduction = requested_reduction in ("real-model", "real-model-raw")
+        raw_ablation = requested_reduction == "real-model-raw"
+        k2r_reduction = requested_reduction == "k2r"
         if real_reduction and not real_available:
-            # LT-22: per-run real-model selection is fail-closed unless the backend
-            # was explicitly opted in; refused before any run directory/artifact exists.
+            # LT-22/LT-30: per-run real-model or raw-trace ablation selection is
+            # fail-closed unless the backend was explicitly opted in; refused before
+            # any run directory/artifact exists.
             raise RunServiceError(
                 "real-model reduction requested but this backend is not opted in for real-model reduction; refusing (fail-closed, default remains mock)",
                 code="REAL_REDUCTION_NOT_AUTHORIZED",
                 status_code=400,
                 details={
-                    "requested_reduction_adapter": "real-model",
+                    "requested_reduction_adapter": requested_reduction,
+                    "ablation": reducer.RAW_ABLATION_NAME if raw_ablation else None,
                     "real_reduction_available": False,
                     "default_reduction_adapter": "mock",
                     "hint": "start backend with explicit --reduction-adapter real-model --allow-real-reduction, or request reduction_adapter='mock'",
                 },
             )
+        if k2r_reduction and not k2r_available:
+            raise RunServiceError(
+                "K2R reduction requested but this backend is not opted in for the K2R reducer; refusing (fail-closed, default remains mock)",
+                code="K2R_REDUCTION_NOT_AUTHORIZED",
+                status_code=400,
+                details={
+                    "requested_reduction_adapter": "k2r",
+                    "k2r_available": False,
+                    "default_reduction_adapter": "mock",
+                    "hint": "start backend with explicit --reduction-adapter k2r --allow-k2r-reduction (existing Kea2Reducer script, no LLM), or request reduction_adapter='mock'",
+                },
+            )
         if real_reduction:
+            reduction_adapter = configured_adapter
+        elif k2r_reduction:
             reduction_adapter = configured_adapter
         elif configured_adapter is not None and bool(getattr(configured_adapter, "is_mock", True)):
             # An explicitly injected mock adapter (test/offline stub) serves mock runs;
-            # a real adapter configured on the backend is never used for a mock run.
+            # a real/K2R adapter configured on the backend is never used for a mock run.
             reduction_adapter = configured_adapter
         else:
             reduction_adapter = None
-        reduction_model = getattr(configured_adapter, "model", None) if real_reduction else None
+        reduction_model = getattr(configured_adapter, "model", None) if (real_reduction or k2r_reduction) else None
+        k2r_info: Optional[dict[str, Any]] = None
+        if k2r_reduction and configured_adapter is not None:
+            info_getter = getattr(configured_adapter, "info", None)
+            raw_info = info_getter() if callable(info_getter) else {}
+            if isinstance(raw_info, Mapping):
+                k2r_info = {key: raw_info.get(key) for key in ("name", "kind", "provider", "model", "version", "algorithm", "source_script", "source_script_sha256", "device_serial")}
         with self._lock:
             note = payload.note.strip() if isinstance(payload.note, str) and payload.note.strip() else None
             run_id = self._resolve_run_id(payload.run_id)
@@ -2523,6 +2658,7 @@ class RunService:
                 "anchors": anchors,
                 "note": note,
                 "reduction_adapter": requested_reduction,
+                "ablation": reducer.RAW_ABLATION_NAME if raw_ablation else None,
                 "server_resolved": {
                     "source": source,
                     "package_id": config["package_id"],
@@ -2536,11 +2672,16 @@ class RunService:
                     "contract": _display_path(self.contract_path),
                     "source_package": str(config["source_package"] or ""),
                     "organized_dir": config["organized_dir"],
-                    "adapter": "real-model" if real_reduction else "mock",
+                    "adapter": (
+                        "k2r" if k2r_reduction else ("real-model-raw" if raw_ablation else ("real-model" if real_reduction else "mock"))
+                    ),
                     "reduction_adapter": requested_reduction,
                     "reduction_selection": reduction_selection,
                     "reduction_default": "mock",
                     "reduction_model": reduction_model,
+                    "ablation": reducer.RAW_ABLATION_NAME if raw_ablation else None,
+                    "graph_generated": not raw_ablation,
+                    "llm_called": bool(real_reduction),
                     "offline_only": True,
                     "device_adapter": False,
                     "real_model": bool(real_reduction),
@@ -2550,12 +2691,30 @@ class RunService:
             manifest = self._new_manifest(run_id, trace_id, created_at)
             manifest["reduction"] = {
                 "requested": requested_reduction,
-                "effective": "real-model" if real_reduction else "mock",
+                "effective": requested_reduction,
                 "selection": reduction_selection,
                 "default": "mock",
                 "model": reduction_model,
+                "mock": not (real_reduction or k2r_reduction),
                 "real_reduction_available": real_available,
+                "k2r_available": k2r_available,
+                "ablation": reducer.RAW_ABLATION_NAME if raw_ablation else None,
+                "mode": "raw-trace" if raw_ablation else ("k2r" if k2r_reduction else "graph"),
+                "graph_generated": not raw_ablation,
+                "llm_called": bool(real_reduction),
+                "real_model_called": bool(real_reduction),
             }
+            if k2r_reduction and k2r_info:
+                manifest["reduction"].update(
+                    {
+                        "kind": "k2r",
+                        "version": k2r_info.get("version"),
+                        "algorithm": k2r_info.get("algorithm"),
+                        "source_script": k2r_info.get("source_script"),
+                        "source_script_sha256": k2r_info.get("source_script_sha256"),
+                        "device_serial": k2r_info.get("device_serial"),
+                    }
+                )
             manifest["replay"] = self._replay_block()
             manifest.update(provenance)
             manifest["package"] = {
@@ -2576,47 +2735,109 @@ class RunService:
                 manifest["request"] = {"file": "request.json", "sha256": sha256_file(run_dir / "request.json"), "bytes": (run_dir / "request.json").stat().st_size}
                 self._write_manifest(run_dir, manifest)
 
-                # ---- NORMALIZED: offline graph builder -------------------- #
+                # ---- NORMALIZED: offline graph builder (skipped in raw-trace ablation) ---- #
                 stage = "NORMALIZED"
-                graph_kwargs: dict[str, Any] = {
-                    "normalized_path": config["normalized_path"],
-                    "source_map_path": config["source_map_path"],
-                    "canonical_path": config["canonical_path"],
-                    "contract_path": self.contract_path,
-                    "output_path": run_dir / "graph.json",
-                    "report_path": run_dir / "graph_build_report.json",
-                    "trace_id": trace_id,
-                    "write": True,
+                raw_base: Optional[Path] = None
+                if config.get("extracted_dir"):
+                    raw_base = Path(str(config["extracted_dir"]))
+                elif config.get("source_package"):
+                    raw_base = Path(str(config["source_package"]))
+                steps_log_candidate = (raw_base / "steps.log") if raw_base is not None else None
+                xml_dir_candidate = (raw_base / "xml") if raw_base is not None else None
+                canonical_obj: dict[str, Any] = {}
+                try:
+                    loaded_canonical = _read_json(Path(config["canonical_path"]))
+                    if isinstance(loaded_canonical, dict):
+                        canonical_obj = loaded_canonical
+                except (OSError, json.JSONDecodeError):
+                    canonical_obj = {}
+                canonical_target = canonical_obj.get("target") if isinstance(canonical_obj.get("target"), Mapping) else {}
+                raw_trace_paths = {
+                    "steps_log": str(steps_log_candidate) if steps_log_candidate is not None and steps_log_candidate.is_file() else None,
+                    "xml_dir": str(xml_dir_candidate) if xml_dir_candidate is not None and xml_dir_candidate.is_dir() else None,
+                    "package_metadata": {
+                        "trace_id": trace_id,
+                        "source": source,
+                        "package_id": config["package_id"],
+                        "app_package": canonical_target.get("app_package"),
+                        "bug_id": canonical_target.get("bug_id"),
+                    },
                 }
-                if source == "uploaded_package":
-                    # Explicitly use the extracted upload directory; never reuse canonical.package.directory.
-                    graph_kwargs["source_package"] = config["source_package"]
-                graph_outcome = graph_builder.build_from_paths(**graph_kwargs)
-                graph_report = graph_outcome.report
-                summary = graph_report["summary"]
-                manifest["inputs"] = graph_report.get("inputs", {})
-                report_source_package = (manifest["inputs"].get("source_package") or {}).get("path")
-                if report_source_package:
-                    manifest["source_package"] = report_source_package
-                    manifest["package"]["source_package"] = report_source_package
-                manifest["graph"] = {
-                    "sha256": graph_outcome.graph_sha256,
-                    "report_sha256": graph_outcome.report_sha256,
-                    "schema_valid": bool(graph_report["schema_validation"]["valid"]),
-                    "business_assertions_total": len(graph_report["business_assertions"]),
-                    "business_assertions_passed": sum(1 for item in graph_report["business_assertions"] if item["status"] == "PASS"),
-                    "summary": summary,
-                }
-                self._advance(
-                    manifest,
-                    "NORMALIZED",
-                    f"graph.json + graph_build_report.json built: {summary['node_count']} nodes, {summary['edge_count']} edges, "
-                    f"{summary['self_loop_count']} self-loops, coverage {summary['coverage']['all_events']}; "
-                    f"{manifest['graph']['business_assertions_passed']}/{manifest['graph']['business_assertions_total']} business assertions passed",
-                )
-                self._write_manifest(run_dir, manifest)
+                if raw_ablation:
+                    manifest["inputs"] = {
+                        "normalized_trace": {
+                            "path": _display_path(Path(config["normalized_path"])),
+                            "sha256": config["normalized_sha256"],
+                        },
+                        "source_map": {
+                            "path": _display_path(Path(config["source_map_path"])),
+                            "sha256": config["source_map_sha256"],
+                        },
+                        "canonical": {
+                            "path": _display_path(Path(config["canonical_path"])),
+                            "sha256": sha256_file(Path(config["canonical_path"])),
+                        },
+                        "source_package": {"path": str(config["source_package"] or "")},
+                    }
+                    manifest["graph"] = {
+                        "generated": False,
+                        "mode": "raw-trace",
+                        "ablation": reducer.RAW_ABLATION_NAME,
+                        "sha256": None,
+                        "report_sha256": None,
+                        "schema_valid": None,
+                        "business_assertions_total": None,
+                        "business_assertions_passed": None,
+                        "summary": None,
+                    }
+                    manifest["graph_generated"] = False
+                    self._advance(
+                        manifest,
+                        "NORMALIZED",
+                        "raw-trace ablation (raw_trace_no_graph): graph builder skipped; graph.json and graph_build_report.json NOT generated",
+                    )
+                    self._write_manifest(run_dir, manifest)
+                else:
+                    graph_kwargs: dict[str, Any] = {
+                        "normalized_path": config["normalized_path"],
+                        "source_map_path": config["source_map_path"],
+                        "canonical_path": config["canonical_path"],
+                        "contract_path": self.contract_path,
+                        "output_path": run_dir / "graph.json",
+                        "report_path": run_dir / "graph_build_report.json",
+                        "trace_id": trace_id,
+                        "write": True,
+                    }
+                    if source == "uploaded_package":
+                        # Explicitly use the extracted upload directory; never reuse canonical.package.directory.
+                        graph_kwargs["source_package"] = config["source_package"]
+                    graph_outcome = graph_builder.build_from_paths(**graph_kwargs)
+                    graph_report = graph_outcome.report
+                    summary = graph_report["summary"]
+                    manifest["inputs"] = graph_report.get("inputs", {})
+                    report_source_package = (manifest["inputs"].get("source_package") or {}).get("path")
+                    if report_source_package:
+                        manifest["source_package"] = report_source_package
+                        manifest["package"]["source_package"] = report_source_package
+                    manifest["graph"] = {
+                        "sha256": graph_outcome.graph_sha256,
+                        "report_sha256": graph_outcome.report_sha256,
+                        "schema_valid": bool(graph_report["schema_validation"]["valid"]),
+                        "business_assertions_total": len(graph_report["business_assertions"]),
+                        "business_assertions_passed": sum(1 for item in graph_report["business_assertions"] if item["status"] == "PASS"),
+                        "summary": summary,
+                    }
+                    manifest["graph_generated"] = True
+                    self._advance(
+                        manifest,
+                        "NORMALIZED",
+                        f"graph.json + graph_build_report.json built: {summary['node_count']} nodes, {summary['edge_count']} edges, "
+                        f"{summary['self_loop_count']} self-loops, coverage {summary['coverage']['all_events']}; "
+                        f"{manifest['graph']['business_assertions_passed']}/{manifest['graph']['business_assertions_total']} business assertions passed",
+                    )
+                    self._write_manifest(run_dir, manifest)
 
-                # ---- REDUCED: reducer (default mock; explicit real-model opt-in) + deterministic validation #
+                # ---- REDUCED: reducer (mock / real-model / K2R / raw-trace ablation) + deterministic validation #
                 stage = "REDUCED"
                 reducer_outcome = reducer.run_reducer(
                     graph_path=run_dir / "graph.json",
@@ -2626,22 +2847,54 @@ class RunService:
                     out_dir=run_dir,
                     anchors=anchors,
                     adapter=reduction_adapter,
-                    adapter_name="real-model" if real_reduction else "mock",
+                    adapter_name=(
+                        "real-model-raw" if raw_ablation else ("k2r" if k2r_reduction else ("real-model" if real_reduction else "mock"))
+                    ),
                     write=True,
                     allow_real_model=bool(real_reduction),
+                    allow_k2r_reduction=bool(k2r_reduction),
+                    ablation=reducer.RAW_ABLATION_NAME if raw_ablation else None,
+                    raw_trace_paths=raw_trace_paths,
+                    source_map_path=config["source_map_path"],
+                    trace_id=trace_id,
                 )
                 evaluation = reducer_outcome.evaluation
                 candidate = evaluation.candidate
                 validation = evaluation.validation
                 keep_ids = list(candidate.get("keep") or [])
                 adapter_meta = candidate.get("adapter") or {}
-                is_real_reduction = not bool(adapter_meta.get("mock", True))
+                adapter_kind = str(adapter_meta.get("kind") or "")
+                is_non_mock_reduction = not bool(adapter_meta.get("mock", True))
+                is_real_reduction = bool(is_non_mock_reduction and adapter_kind == "real-model")
+                is_k2r_reduction = bool(is_non_mock_reduction and adapter_kind == "k2r")
                 call_meta = evaluation.call_metadata if isinstance(evaluation.call_metadata, Mapping) else {}
-                manifest["mock"] = not is_real_reduction
-                if is_real_reduction:
-                    # LT-WO-16A: the real call is recorded even when parsing or
-                    # deterministic validation fails (fail-closed REDUCED, call trace kept).
-                    manifest["real_model_called"] = True
+                manifest["mock"] = not (is_real_reduction or is_k2r_reduction)
+                manifest["real_model_called"] = bool(is_real_reduction)
+                manifest["llm_called"] = bool(is_real_reduction)
+                manifest["graph_generated"] = not raw_ablation
+                if raw_ablation:
+                    manifest["raw_trace_sha256"] = evaluation.raw_trace_sha256
+                    manifest["ablation"] = reducer.RAW_ABLATION_NAME
+                    manifest["mode"] = "raw-trace"
+                elif is_k2r_reduction:
+                    manifest["k2r"] = {
+                        "call_status": call_meta.get("status"),
+                        "version": adapter_meta.get("version"),
+                        "source_script": adapter_meta.get("source_script"),
+                        "source_script_sha256": adapter_meta.get("source_script_sha256"),
+                        "kept_count": call_meta.get("kept_count"),
+                        "stats_summary": call_meta.get("stats_summary"),
+                        "error": call_meta.get("error"),
+                        "llm_called": False,
+                    }
+                if is_real_reduction and raw_ablation:
+                    # LT-30C: the real call is recorded even when parsing or
+                    # deterministic validation fails (fail-closed REDUCED, call trace kept, no graph.json).
+                    manifest["reduction"]["effective"] = "real-model-raw"
+                    manifest["reduction"]["mode"] = "raw-trace"
+                    manifest["reduction"]["ablation"] = reducer.RAW_ABLATION_NAME
+                    manifest["reduction"]["graph_generated"] = False
+                    manifest["reduction"]["raw_trace_sha256"] = evaluation.raw_trace_sha256
                 manifest["candidate"] = {
                     "mock": bool(candidate.get("mock_run", True)),
                     "adapter": candidate.get("adapter"),
@@ -2653,6 +2906,8 @@ class RunService:
                     "rationale": candidate.get("rationale"),
                     "note": candidate.get("note"),
                     "file": "candidate_keep.json",
+                    "graph_generated": bool(evaluation.graph_generated),
+                    "llm_called": bool(is_real_reduction),
                 }
                 if is_real_reduction:
                     manifest["candidate"].update(
@@ -2667,6 +2922,28 @@ class RunService:
                             "call_sha256": reducer_outcome.model_call_sha256,
                         }
                     )
+                    if raw_ablation:
+                        manifest["candidate"].update(
+                            {
+                                "raw_trace_sha256": evaluation.raw_trace_sha256,
+                                "mode": "raw-trace",
+                                "ablation": reducer.RAW_ABLATION_NAME,
+                            }
+                        )
+                elif is_k2r_reduction:
+                    manifest["candidate"].update(
+                        {
+                            "reduction_method": "k2r",
+                            "k2r_run_file": candidate.get("k2r_run_file"),
+                            "k2r_run": candidate.get("k2r_run"),
+                            "version": adapter_meta.get("version"),
+                            "source_script": adapter_meta.get("source_script"),
+                            "source_script_sha256": adapter_meta.get("source_script_sha256"),
+                            "call_status": call_meta.get("status"),
+                            "latency_ms": call_meta.get("latency_ms"),
+                            "call_sha256": reducer_outcome.k2r_run_sha256,
+                        }
+                    )
                 manifest["validation"] = {
                     "valid": bool(validation["valid"]),
                     "status": validation["status"],
@@ -2676,10 +2953,41 @@ class RunService:
                     "anchors": [anchor.to_dict() for anchor in evaluation.anchors],
                     "keep_count": (validation.get("keep") or {}).get("count"),
                     "file": "validation.json",
+                    "graph_generated": bool(evaluation.graph_generated),
+                    "llm_called": bool(is_real_reduction),
                 }
+                if raw_ablation:
+                    manifest["validation"].update(
+                        {
+                            "raw_trace_sha256": evaluation.raw_trace_sha256,
+                            "mode": "raw-trace",
+                            "ablation": reducer.RAW_ABLATION_NAME,
+                        }
+                    )
                 if is_real_reduction:
                     manifest["validation"]["model_call_file"] = validation.get("model_call_file")
-                if is_real_reduction:
+                if is_k2r_reduction:
+                    manifest["validation"]["k2r_run_file"] = validation.get("k2r_run_file")
+                if raw_ablation:
+                    self._advance(
+                        manifest,
+                        "REDUCED",
+                        "raw-trace ablation reducer produced reducer_prompt.txt, reducer_raw_response.txt, reducer_model_call.json, "
+                        f"candidate_keep.json, validation.json (graph_generated=false, ablation={reducer.RAW_ABLATION_NAME}, "
+                        f"raw_trace_sha256={evaluation.raw_trace_sha256}, keep={len(keep_ids)}, mock=false, llm_called=true, "
+                        f"model={adapter_meta.get('model')}, call_status={call_meta.get('status')}, usage={call_meta.get('usage')}, "
+                        f"latency_ms={call_meta.get('latency_ms')})",
+                    )
+                elif is_k2r_reduction:
+                    self._advance(
+                        manifest,
+                        "REDUCED",
+                        "K2R reducer produced reducer_prompt.txt, reducer_raw_response.txt, reducer_k2r_run.json, candidate_keep.json, "
+                        f"validation.json (keep={len(keep_ids)}, mock=false, llm_called=false, method=k2r, "
+                        f"version={adapter_meta.get('version')}, source_sha256={adapter_meta.get('source_script_sha256')}, "
+                        f"call_status={call_meta.get('status')})",
+                    )
+                elif is_real_reduction:
                     self._advance(
                         manifest,
                         "REDUCED",
@@ -2712,7 +3020,20 @@ class RunService:
                             "details": {"error_codes": [error["code"] for error in validation["errors"]]},
                         }
                     )
-                if is_real_reduction:
+                if raw_ablation:
+                    manifest["notes"] = [
+                        "Raw-trace ablation (raw_trace_no_graph): no graph.json/graph_build_report.json was generated and no graph summary was given to the model.",
+                        "Real-model reducer received raw steps.log + raw XML/package metadata directly (real_model_called=true; see reducer_model_call.json; candidate mock=false, graph_generated=false).",
+                        "Deterministic validation ran without graph_sha256 using raw_trace_sha256 plus trace_id/context/bounds/order/anchors/action/PBT-boundary guards.",
+                        "Replay is not started by the offline pipeline; QUEUED / REPLAYING / VERDICT are only entered by accepted replay jobs.",
+                    ]
+                elif is_k2r_reduction:
+                    manifest["notes"] = [
+                        "K2R (Kea2Reducer) reduction used the existing Kea2Reducer script; no LLM call was made (llm_called=false; see reducer_k2r_run.json).",
+                        "Candidate keep list was mapped from K2R's verified step_result.log/stats.json and then deterministically validated by the platform.",
+                        "Replay is not started by the offline pipeline; QUEUED / REPLAYING / VERDICT are only entered by accepted replay jobs.",
+                    ]
+                elif is_real_reduction:
                     manifest["notes"] = [
                         "Offline graph build + real-model reducer + deterministic keep-list validation only.",
                         "A real model reducer call was recorded (real_model_called=true; see reducer_model_call.json; candidate mock=false).",
@@ -2859,6 +3180,15 @@ class RunService:
         source = self._manifest_source(manifest)
         manifest_package = manifest.get("package") if isinstance(manifest.get("package"), dict) else {}
         view = self._replay_view(run_dir, manifest, run_id)
+        reduction_view = reduction_view_from_manifest(manifest)
+        detail_notes = self._result_notes(flags, view)
+        if manifest.get("graph_generated") is False or reduction_view.get("graph_generated") is False:
+            detail_notes.insert(
+                0,
+                "消融：无图直喂 (raw_trace_no_graph) — graph.json 未生成（graph_generated=false）；模型直接读取原始 steps.log/XML。",
+            )
+        if reduction_view.get("method") == "k2r":
+            detail_notes.insert(0, "K2R (Kea2Reducer) 外部脚本缩减：未调用 LLM（llm_called=false，见 reducer_k2r_run.json）。")
         return {
             "schema": RUN_DETAIL_SCHEMA,
             "run_id": manifest.get("run_id"),
@@ -2884,7 +3214,8 @@ class RunService:
             "graph": manifest.get("graph"),
             "candidate": manifest.get("candidate"),
             "validation": manifest.get("validation"),
-            "reduction": reduction_view_from_manifest(manifest),
+            "reduction": reduction_view,
+            "graph_generated": bool(manifest.get("graph_generated", True)),
             "replay": view["summary"],
             "replay_status": view["summary"].get("status"),
             "is_replay_result": view["is_replay_result"],
@@ -2894,7 +3225,7 @@ class RunService:
             "errors": manifest.get("errors", []),
             "artifacts": artifacts,
             "artifacts_file_count": len(artifacts),
-            "notes": self._result_notes(flags, view),
+            "notes": detail_notes,
             "links": self._links(str(manifest.get("run_id"))),
         }
 

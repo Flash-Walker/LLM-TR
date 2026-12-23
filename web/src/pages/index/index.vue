@@ -150,6 +150,18 @@
                   :disabled="!healthReducer.realAvailable"
                   @click="reductionMode = 'real-model'"
                 >real-model{{ healthReducer.model ? ' · ' + healthReducer.model : '' }}（真实模型）</button>
+                <button
+                  class="btn btn--small"
+                  :class="reductionMode === 'real-model-raw' ? 'btn--dark' : 'btn--ghost'"
+                  :disabled="!healthReducer.rawAvailable"
+                  @click="reductionMode = 'real-model-raw'"
+                >消融：无图直喂（raw-trace / 不生成 graph.json）</button>
+                <button
+                  class="btn btn--small"
+                  :class="reductionMode === 'k2r' ? 'btn--dark' : 'btn--ghost'"
+                  :disabled="!healthReducer.k2rAvailable"
+                  @click="reductionMode = 'k2r'"
+                >k2r · Kea2Reducer（无 LLM）</button>
               </view>
               <text class="field-help">{{ reducerModeHelp }}</text>
             </view>
@@ -467,16 +479,28 @@ const reductionMode = ref('mock')
 
 const healthReducer = computed(() => healthReducerView(health.value))
 const reducerModeHelp = computed(() => {
-  if (!healthReducer.value.available) {
+  const view = healthReducer.value
+  if (!view.available) {
     return 'API 健康信息尚未就绪：当前仅默认 mock；后端未 opt-in 时请求 real-model 会被 fail-closed 拒绝。'
   }
-  if (!healthReducer.value.realAvailable) {
+  const extras = []
+  if (view.k2rAvailable) extras.push('k2r 为现有 Kea2Reducer 脚本（不调用 LLM，需后端 --allow-k2r-reduction）')
+  if (view.rawAvailable) extras.push('消融“无图直喂”跳过 graph.json，将原始 steps.log/XML 直接喂给真实模型')
+  if (!view.realAvailable && !view.k2rAvailable && !view.rawAvailable) {
     return '当前后端未显式 opt-in 真实模型：real-model 选项禁用，本次只能使用默认 mock。'
   }
-  return '默认 mock；可在后端已 opt-in 时显式选择 real-model；真实调用失败不会静默回退 mock；凭据与 provider 条目名不会进入前端与 runs。'
+  if (!view.realAvailable) {
+    return `当前后端未显式 opt-in 真实模型：real-model 选项禁用，本次只能使用默认 mock。${extras.length ? ' 可选：' + extras.join('；') + '。' : ''}`
+  }
+  if (!extras.length) {
+    return '默认 mock；可在后端已 opt-in 时显式选择 real-model；真实调用失败不会静默回退 mock；凭据与 provider 条目名不会进入前端与 runs。'
+  }
+  return `默认 mock；可在后端已 opt-in 时显式选择 real-model；${extras.join('；')}；真实调用失败不会静默回退 mock；凭据与 provider 条目名不会进入前端与 runs。`
 })
 watch(healthReducer, (view) => {
-  if (!view.realAvailable && reductionMode.value === 'real-model') reductionMode.value = 'mock'
+  if (reductionMode.value === 'real-model' && !view.realAvailable) reductionMode.value = 'mock'
+  if (reductionMode.value === 'real-model-raw' && !view.rawAvailable) reductionMode.value = 'mock'
+  if (reductionMode.value === 'k2r' && !view.k2rAvailable) reductionMode.value = 'mock'
 })
 
 const debugOpen = ref(false)

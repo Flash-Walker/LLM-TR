@@ -1,10 +1,10 @@
-# Runtime / large artifacts
-runs/
-uploads/
-packages/
-experiments/
-.test-tmp/
-tmp_*/
+# Runtime / large artifacts (anchored: keep web/src/pages/runs/*.vue source tracked)
+/runs/
+/uploads/
+/packages/
+/experiments/
+/.test-tmp/
+/tmp_*/
 *.lock
 *.log
 *.tmp

@@ -197,7 +197,7 @@ class Lt15eWebTests(unittest.TestCase):
         self.assertEqual(sha256_file(DOCS / "lt17b_file_hashes.json"), LT17B_HISTORICAL_SHA256)
         current = read_json(CURRENT_HASH_MANIFEST)
         self.assertEqual(current["schema"], "llm-tr-lt25-file-hashes-1")
-        self.assertEqual(current.get("revision"), 8)
+        self.assertEqual(current.get("revision"), 9)
         mismatches = []
         for entry in current["entries"]:
             path = REPO_ROOT / entry["path"]
@@ -274,7 +274,7 @@ class Lt15eWebTests(unittest.TestCase):
         self.assertTrue(CURRENT_HASH_MANIFEST.is_file(), "current Web baseline missing")
         current = read_json(CURRENT_HASH_MANIFEST)
         self.assertEqual(current["schema"], "llm-tr-lt25-file-hashes-1")
-        self.assertEqual(current.get("revision"), 8)
+        self.assertEqual(current.get("revision"), 9)
         mismatches = []
         for entry in current["entries"]:
             path = REPO_ROOT / entry["path"]
