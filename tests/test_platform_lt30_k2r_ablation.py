@@ -457,7 +457,6 @@ class LT30APITests(unittest.TestCase):
         for kwargs in (
             {"reduction_adapter": "k2r", "allow_k2r_reduction": False},
             {"reduction_adapter": "mock", "allow_k2r_reduction": True},
-            {"reduction_adapter": "real-model", "allow_real_reduction": True, "allow_k2r_reduction": True},
             {"reduction_adapter": "k2r", "allow_k2r_reduction": True, "read_only": True},
         ):
             with self.subTest(kwargs=kwargs):
@@ -467,6 +466,37 @@ class LT30APITests(unittest.TestCase):
                         runs_root=self.tmp / "bad-runs",
                         uploads_root=self.tmp / "bad-uploads",
                     )
+
+    def test_real_backend_with_k2r_opt_in_exposes_all_modes_side_by_side(self) -> None:
+        if not REAL_K2R_SCRIPT.is_file():
+            self.skipTest("existing K2R script not present in this environment")
+        provider = LocalFakeProvider(lambda _record: (200, openai_response(keep_json(SYNTH_KEEP))))
+        provider.__enter__()
+        self.addCleanup(provider.__exit__)
+        cfg = self._write_provider_config(provider.base_url)
+        app = api_module.build_app_from_args(
+            make_namespace(
+                reduction_adapter="real-model",
+                allow_real_reduction=True,
+                reduction_provider=FAKE_PROVIDER_LABEL,
+                reduction_providers_config=str(cfg),
+                reduction_config_source="providers-file",
+                reduction_model=FAKE_MODEL,
+                allow_k2r_reduction=True,
+            ),
+            runs_root=self.runs_root,
+            uploads_root=self.uploads_root,
+        )
+        self.addCleanup(app.state.service.close)
+        health = TestClient(app).get("/api/health").json()
+        self.assertTrue(health["reduction_real_model_available"])
+        self.assertTrue(health["reduction_k2r_available"])
+        self.assertEqual(health["reduction_modes_available"], ["mock", "real-model", "k2r"])
+        self.assertEqual(health["reduction_ablation_modes_available"], ["real-model-raw"])
+        self.assertEqual(health["reduction_adapter_kind"], "real-model")
+        self.assertEqual(health["reduction_k2r_info"]["kind"], "k2r")
+        self.assertFalse(health["reduction_k2r_info"]["llm_called"])
+        self.assertTrue(health["launch_options"]["allow_k2r_reduction"])
 
     def test_k2r_api_run_with_injected_adapter_marks_all_artifacts(self) -> None:
         adapter = FakeK2RAdapter()

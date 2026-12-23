@@ -89,7 +89,7 @@ REQUIRED_SCREENSHOTS = [
 # (--reduction-adapter k2r/--allow-k2r-reduction) and raw-trace ablation selector. The current Web
 # baseline is formally re-baselined to the LT-30 api.py hash; the LT-22 baseline stays recorded in
 # the immutable historical manifests (lt14_file_hashes.json / lt15e_file_hashes.json).
-LT15E_API_BASELINE_SHA256 = "01612e23d42fa7f189e718ffc41f43f275d3374834f942631ea9439c05b37c2c"
+LT15E_API_BASELINE_SHA256 = "58a445ee64aea8291b76f09cb9259b91f76dba686cd2dc9cd77fb888876530de"
 # LT-WO-15E B segment (authorized, offline): device task-label parameterization
 # changed device_replay.py and the normalization tightening changed replay_gates.py.
 # LT-22 revision 4: the LT-20/LT-20C 5556 adaptation (authorized earlier; see

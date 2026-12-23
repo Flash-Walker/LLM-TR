@@ -279,6 +279,7 @@ def create_app(
     reduction_adapter: Optional[Any] = None,
     allow_real_reduction: bool = False,
     allow_k2r_reduction: bool = False,
+    k2r_adapter: Optional[Any] = None,
 ) -> FastAPI:
     """Create the FastAPI application (tests inject temporary roots and a replay adapter).
 
@@ -316,6 +317,7 @@ def create_app(
         reduction_adapter=reduction_adapter,
         allow_real_reduction=allow_real_reduction,
         allow_k2r_reduction=allow_k2r_reduction,
+        k2r_adapter=k2r_adapter,
     )
     effective_read_only = bool(getattr(resolved_service, "read_only", read_only))
     if read_only and not effective_read_only:
@@ -703,8 +705,8 @@ def _validate_launch_options(
         return "--allow-real-reduction requires --reduction-adapter real-model"
     if reduction_adapter_name == "k2r" and not allow_k2r_reduction:
         return "--reduction-adapter k2r requires --allow-k2r-reduction (explicit K2R reducer opt-in, no LLM call)"
-    if allow_k2r_reduction and reduction_adapter_name != "k2r":
-        return "--allow-k2r-reduction requires --reduction-adapter k2r"
+    if allow_k2r_reduction and reduction_adapter_name not in ("k2r", "real-model", "real-model-raw"):
+        return "--allow-k2r-reduction requires --reduction-adapter real-model, real-model-raw or k2r"
     return None
 
 
@@ -805,14 +807,19 @@ def build_app_from_args(
         else (LocalReplayAdapter(allow_real_device=allow_real_device) if replay_adapter_name == "local-device" else None)
     )
     reduction_adapter: Any = None
+    k2r_adapter: Any = None
     if reduction_adapter_name in ("real-model", "real-model-raw"):
         # Explicit opt-in only: the real reducer adapter is constructed here;
         # any construction failure propagates as a startup failure (no mock
         # fallback).
         reduction_adapter = _build_real_reduction_adapter(args)
+        if allow_k2r_reduction:
+            # LT-30: expose K2R side by side with real-model (no LLM call).
+            k2r_adapter = _build_k2r_reduction_adapter(args)
     elif reduction_adapter_name == "k2r":
         # Explicit opt-in only: wraps the existing K2R script (no LLM call).
         reduction_adapter = _build_k2r_reduction_adapter(args)
+        k2r_adapter = reduction_adapter
     application = create_app(
         runs_root=effective_runs_root,
         web_dist=web_dist,
@@ -824,6 +831,7 @@ def build_app_from_args(
         reduction_adapter=reduction_adapter,
         allow_real_reduction=allow_real_reduction,
         allow_k2r_reduction=allow_k2r_reduction,
+        k2r_adapter=k2r_adapter,
     )
     application.state.launch_options = {
         "replay_adapter": replay_adapter_name,

@@ -381,6 +381,7 @@ class RunService:
         read_only: bool = False,
         allow_real_reduction: bool = False,
         allow_k2r_reduction: bool = False,
+        k2r_adapter: Optional[Any] = None,
     ) -> None:
         self.repo_root = Path(repo_root).resolve() if repo_root is not None else ROOT.resolve()
         self.runs_root = Path(runs_root).resolve() if runs_root is not None else self.repo_root / "runs"
@@ -418,6 +419,9 @@ class RunService:
         # A real-model adapter (LT-WO-16A) is only accepted when constructed with
         # allow_real_reduction=True; default runs never read external config/call a model.
         self._reduction_adapter = reduction_adapter
+        # LT-30: an optional separate K2R adapter lets a real-model backend expose
+        # mock / real-model / k2r side by side; never active in read-only mode.
+        self._k2r_adapter = None if self.read_only else k2r_adapter
         # Replay adapter boundary (LT-WO-11A): default None -> replay requests are
         # refused with REPLAY_ADAPTER_NOT_CONFIGURED; tests / LT-WO-11B inject one.
         self.replay_adapter: Optional[ReplayAdapter] = (
@@ -1084,6 +1088,24 @@ class RunService:
         red_kind = str(getattr(red_adapter, "kind", "mock")) if red_adapter is not None else "mock"
         red_is_real_model = bool(red_is_real and red_kind == "real-model")
         red_is_k2r = bool(red_is_real and red_kind == "k2r")
+        k2r_adapter = self._k2r_adapter if self._k2r_adapter is not None else (red_adapter if red_is_k2r else None)
+        k2r_is_real = bool(k2r_adapter is not None and not bool(getattr(k2r_adapter, "is_mock", True)) and str(getattr(k2r_adapter, "kind", "")) == "k2r")
+        k2r_info: Optional[dict[str, Any]] = None
+        if k2r_is_real:
+            info_getter = getattr(k2r_adapter, "info", None)
+            info = info_getter() if callable(info_getter) else {}
+            k2r_info = {
+                "name": str(getattr(k2r_adapter, "name", type(k2r_adapter).__name__)),
+                "kind": "k2r",
+                "provider": str(getattr(k2r_adapter, "provider", "local-k2r")),
+                "model": str(getattr(k2r_adapter, "model", "")) or None,
+                "mock": False,
+                "llm_called": False,
+            }
+            if isinstance(info, Mapping):
+                for key in ("version", "algorithm", "source_script", "source_script_sha256", "source_workspace", "device_serial"):
+                    if key in info:
+                        k2r_info[key] = info[key]
         red_model = getattr(red_adapter, "model", None) if red_adapter is not None else None
         red_info: Optional[dict[str, Any]] = None
         if red_adapter is not None:
@@ -1110,7 +1132,7 @@ class RunService:
                             red_info[key] = info[key]
                 red_info["llm_called"] = False
         real_model_available = bool(red_is_real_model and self.allow_real_reduction)
-        k2r_available = bool(red_is_k2r and self.allow_k2r_reduction)
+        k2r_available = bool(k2r_is_real and self.allow_k2r_reduction)
         real_device_enabled = bool(adapter is not None and getattr(adapter, "allow_real_device", False) is True)
         device_adapter_configured = bool(adapter_non_mock and adapter_kind == "device-subprocess")
         oracle_enabled = bool(self.allow_oracle_verdict and adapter_non_mock)
@@ -1185,14 +1207,14 @@ class RunService:
             "reduction_real_model_available": real_model_available,
             "reduction_k2r_available": k2r_available,
             "reduction_modes_available": (
-                ["mock", "k2r"] if k2r_available else (["mock", "real-model"] if real_model_available else ["mock"])
+                ["mock"] + (["real-model"] if real_model_available else []) + (["k2r"] if k2r_available else [])
             ),
             "reduction_ablation_modes_available": ["real-model-raw"] if real_model_available else [],
             "reduction_ablation_modes_policy": (
                 "raw-trace ablation ('real-model-raw' or ablation='raw_trace_no_graph') requires an explicitly opted-in "
                 "real-model backend; it skips graph building/graph.json entirely and validates with raw_trace_sha256"
             ),
-            "reduction_k2r_info": red_info if red_is_k2r else None,
+            "reduction_k2r_info": k2r_info,
             "reduction_per_run_selectable": True,
             "reduction_selection_policy": (
                 "per-run POST /api/runs reduction_adapter: omitted => mock (default); 'mock' => offline mock; "
@@ -2519,10 +2541,18 @@ class RunService:
 
         self._reject_write("create run")
         configured_adapter = self._reduction_adapter
+        configured_k2r = self._k2r_adapter
+        if configured_k2r is None and configured_adapter is not None and str(getattr(configured_adapter, "kind", "")) == "k2r":
+            configured_k2r = configured_adapter
         configured_kind = str(getattr(configured_adapter, "kind", "mock")) if configured_adapter is not None else "mock"
         configured_real = configured_adapter is not None and not bool(getattr(configured_adapter, "is_mock", True))
         real_available = bool(configured_real and configured_kind == "real-model" and self.allow_real_reduction)
-        k2r_available = bool(configured_real and configured_kind == "k2r" and self.allow_k2r_reduction)
+        k2r_available = bool(
+            configured_k2r is not None
+            and not bool(getattr(configured_k2r, "is_mock", True))
+            and str(getattr(configured_k2r, "kind", "")) == "k2r"
+            and self.allow_k2r_reduction
+        )
         requested_raw = payload.reduction_adapter
         ablation_raw = payload.ablation
         ablation_requested = ablation_raw is not None
@@ -2588,17 +2618,17 @@ class RunService:
         if real_reduction:
             reduction_adapter = configured_adapter
         elif k2r_reduction:
-            reduction_adapter = configured_adapter
+            reduction_adapter = configured_k2r
         elif configured_adapter is not None and bool(getattr(configured_adapter, "is_mock", True)):
             # An explicitly injected mock adapter (test/offline stub) serves mock runs;
             # a real/K2R adapter configured on the backend is never used for a mock run.
             reduction_adapter = configured_adapter
         else:
             reduction_adapter = None
-        reduction_model = getattr(configured_adapter, "model", None) if (real_reduction or k2r_reduction) else None
+        reduction_model = getattr(reduction_adapter, "model", None) if (real_reduction or k2r_reduction) and reduction_adapter is not None else None
         k2r_info: Optional[dict[str, Any]] = None
-        if k2r_reduction and configured_adapter is not None:
-            info_getter = getattr(configured_adapter, "info", None)
+        if k2r_reduction and reduction_adapter is not None:
+            info_getter = getattr(reduction_adapter, "info", None)
             raw_info = info_getter() if callable(info_getter) else {}
             if isinstance(raw_info, Mapping):
                 k2r_info = {key: raw_info.get(key) for key in ("name", "kind", "provider", "model", "version", "algorithm", "source_script", "source_script_sha256", "device_serial")}

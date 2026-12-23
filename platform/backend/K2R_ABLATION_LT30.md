@@ -18,9 +18,11 @@
   `stats.reduce.monkey_prune.events`, and every kept raw line maps in order to
   a normalized `event_id` (otherwise `K2R_OUTPUT_UNMAPPABLE`).
 - Opt-in only: backend must be launched with `--reduction-adapter k2r
-  --allow-k2r-reduction` (or `--allow-k2r-reduction` with a `k2r` adapter).
-  Without it any `reduction_adapter: "k2r"` request is rejected with HTTP 400
-  `K2R_REDUCTION_NOT_AUTHORIZED` before a run directory is created. Default
+  --allow-k2r-reduction` (standalone K2R mode), or with
+  `--reduction-adapter real-model --allow-real-reduction --allow-k2r-reduction`
+  to expose `mock` / `real-model` / `real-model-raw` / `k2r` side by side.
+  Without opt-in any `reduction_adapter: "k2r"` request is rejected with HTTP
+  400 `K2R_REDUCTION_NOT_AUTHORIZED` before a run directory is created. Default
   `mock` and legacy `real-model` paths are unchanged.
 - Markers: health exposes `reduction_k2r_available`, `reduction_k2r_info`,
   `reduction_adapter_kind`, `allow_k2r_reduction`; run artifacts write
