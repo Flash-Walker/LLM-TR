@@ -1,6 +1,8 @@
-# LLM-TR backend（离线图构建 + mock reducer 骨架 + 本地 FastAPI）
+# LLM-TR backend（离线图构建 + 真实模型 / K2R reducer + 本地 FastAPI）
 
-本目录为 LT-WO-05（graph builder）、LT-WO-06A（离线 reducer 骨架与确定性校验器）、LT-WO-08（本地 FastAPI 主程序 / 运行状态机）、**LT-WO-08B**（真实 Trace 包上传/校验/运行闭环 + Python 3.9 运行时统一）、**LT-WO-11A**（本地回放任务编排 + 状态机 + replay-result-1 入口）、**LT-WO-11B**（LocalReplayAdapter / 稳定 profile 口径 / Oracle 门禁）、**LT-WO-11C 阶段 A**（root/child request 分离绑定、staging 启动清理、CLI 显式 opt-in、真实 LT-12B v2 产物离线摄入）、**LT-WO-15C**（共享 `runs_root` 进程级 OS 文件锁单写保护、`--runs-root` 隔离、`--read-only` 只读观察者）与 **LT-WO-16A**（真实 LLM reducer adapter 的离线实现：默认 mock 不变，真实 adapter 仅显式 opt-in + 外部配置，调用全量留痕/脱敏；本单不读取真实 provider 配置、不发真实网络请求）的交付物。图/缩减/校验模块只依赖 Python 标准库；API 层依赖本机 `py -3.9` 已安装的 FastAPI/uvicorn。**默认 mock 与既有测试均不访问设备、网络或真实模型；LT-WO-16A 的真实联网调用留待 LT-WO-16B 获明确模型授权后执行。**
+> **LT-31 当前契约（2026-12-24，mock 已从平台方法移除）**：`POST /api/runs` 必须显式选择 `reduction_adapter`：`real-model`（图引导真实模型）、`real-model-raw`（无图 raw-trace 消融，跳过 `graph.json`）、`k2r`（真实 Kea2Reducer，不调用 LLM）。**不提供 `mock` 方法，也没有默认 mock 回退**：省略方法 → 400 `REDUCTION_METHOD_REQUIRED`（不创建 run 目录）；显式 `reduction_adapter="mock"` → 422 schema 拒绝；未 opt-in 的 `real-model`/`real-model-raw` → 400 `REAL_REDUCTION_NOT_AUTHORIZED`；未 opt-in 的 `k2r` → 400 `K2R_REDUCTION_NOT_AUTHORIZED`。CLI `--reduction-adapter` 默认 `none`，choices 仅为 `none/real-model/k2r/real-model-raw`；`/api/health` 的 `reduction_mode_default=null`、`reduction_modes_available` 不再包含 `mock`、`reduction_adapter_default` 明示无 reducer/fail-closed。`MockTargetRoundAdapter` 仅保留为**测试专用依赖注入 stub**（`RunService(reduction_adapter=MockTargetRoundAdapter())` 且仅在直接注入时以 `selection="legacy_test_stub"` 运行）；历史 mock run 仍可由 `/api/runs`、`/api/runs/{id}` 只读显示，前端明确标注“历史 MOCK RUN（非实验方法）/ 历史模拟（MOCK · 非实验）/ 历史离线 mock（非实验方法）”，不计入实验方法。以下 §6 及 LT-21/LT-22 历史段落中出现的“默认 mock”均指 LT-31 之前的旧契约，以本段为准。
+
+本目录为 LT-WO-05（graph builder）、LT-WO-06A（离线 reducer 骨架与确定性校验器）、LT-WO-08（本地 FastAPI 主程序 / 运行状态机）、**LT-WO-08B**（真实 Trace 包上传/校验/运行闭环 + Python 3.9 运行时统一）、**LT-WO-11A**（本地回放任务编排 + 状态机 + replay-result-1 入口）、**LT-WO-11B**（LocalReplayAdapter / 稳定 profile 口径 / Oracle 门禁）、**LT-WO-11C 阶段 A**（root/child request 分离绑定、staging 启动清理、CLI 显式 opt-in、真实 LT-12B v2 产物离线摄入）、**LT-WO-15C**（共享 `runs_root` 进程级 OS 文件锁单写保护、`--runs-root` 隔离、`--read-only` 只读观察者）与 **LT-WO-16A**（真实 LLM reducer adapter 的离线实现：默认 mock 不变，真实 adapter 仅显式 opt-in + 外部配置，调用全量留痕/脱敏；本单不读取真实 provider 配置、不发真实网络请求）的交付物。图/缩减/校验模块只依赖 Python 标准库；API 层依赖本机 `py -3.9` 已安装的 FastAPI/uvicorn。**当前平台默认不配置 reducer，创建运行必须显式选择 real-model/real-model-raw/k2r；mock 仅测试注入 stub，历史 mock run 只读保留。**
 
 > **LT-WO-08B 增量速览**：`POST /api/packages`（multipart `file`）安全解压并校验上传包；`POST /api/runs` 支持 `package_id`（`organize_trace` + 显式 `source_package` + mock reducer + 校验）；运行 flags 改为从 manifest 读取；`agentic_replayer/errors.py` 加 `from __future__ import annotations` 后 py3.9 全量测试统一。详见 [§8](#8-真实-trace-包上传闭环lt-wo-08b)。
 >
@@ -125,6 +127,7 @@ py -3.9 -m unittest discover -s tests                    # 3.9：318 run, OK (sk
 - `tests/test_platform_local_replay_adapter.py`（17 个用例 = 9 pure + 8 HTTP；LT-WO-11B 新增）：LT-WO-07B 稳定哈希规则（20 字段；逐一篡改 20 字段、缺/多字段、坏 JSON、坏/缺冻结 hash；LT-10 live 自存 `b7edd35b…`/v90 `38f1249f…` 与 baseline 均通过）；实际 `runs/lt10_replay_v81_v1`、`runs/lt12_oracle_audit_v81_v1` 只读校验；`LocalReplayAdapter` + fake runner E2E：LT-10 COMPLETED+NOT_EVALUABLE、LT-12 audit EXECUTION_UNRESOLVED+NOT_EVALUABLE、TARGET_VIOLATION 门禁正反、10 类非法 child 结果、子进程失败/超时/缺结果/子目录已存在/profile 预检失败/真实设备门禁、串行调用、合成包推导无硬编码。9 pure 在 3.12 也运行，8 HTTP 在 3.12 显式 skip。
 - `tests/test_platform_lt11c.py`（18 个用例 = 11 pure + 7 HTTP；LT-WO-11C 阶段 A 新增）：root/child request 分离绑定（根请求篡改、子请求篡改、记录不一致/缺失、adapter-backed `evidence.request` 指向别处拒绝、无 evidence.request 的 LT-10 兼容、legacy stub 显式兼容、raw child run 无后端记录兼容）；启动 staging 清理（精确命名、foreign/malformed 保留、文件/符号链接/内部符号链接拒绝、记录结果、恢复前清理）；CLI opt-in/health/默认 503/非法组合拒绝/loopback；真实 LT-12B v2 产物经 fake runner 离线摄入（默认拒绝、显式允许、violation 字段/44 证据文件/哈希/root-child 分离绑定、root/child 篡改读侧 fail-closed 与恢复、evidence.request 路径拒绝、入队前根篡改 409）。11 pure 在 3.12 也运行，7 HTTP 在 3.12 显式 skip。
 - `tests/test_platform_lt15c_lock_readonly.py`（11 个用例 = 6 pure + 5 HTTP/CLI；LT-WO-15C 新增）：`RunsRootSingleWriterTests`（6 pure）— 第二个可写 `RunService`/API 同 `runs_root` 失败 `RUNS_ROOT_LOCKED` 且 QUEUED/REPLAYING manifest 逐字节不变、staging 未被清理/无 `REPLAY_INTERRUPTED`；只读观察者同 root 共存、不取锁/不清 staging/不恢复/不启 worker、直接写调用 403 `READ_ONLY`；真实重启（关闭旧实例、遗留锁文件/PID 文本不阻塞）后 QUEUED/REPLAYING 恢复为 `INTERRUPTED`（REPLAYING=`INFRA_ERROR`）且 staging 清理正常；独立 `runs_root` 互不可见/互不影响；legacy 陈旧锁文件不阻塞；子进程存活时阻止、异常 kill/正常退出后 OS 自动释放锁。`ReadOnlyObserverHttpAndCliTests`（5 HTTP/CLI）— 第二个可写 app 失败 + 只读观察者 health（`read_only=true`/`auto_recover_replay=false`/`runs_root`）、GET/HEAD 可读、POST/PUT/PATCH/DELETE/OPTIONS 统一 403 `READ_ONLY`、活跃 run 与 staging/manifest 逐字节无副作用；`--read-only --runs-root` 不创建锁文件且不恢复/不清理；独立 `--runs-root` 服务不可见/不影响首 root；`--read-only` 与 local-device/allow-real-device/allow-oracle-verdict 互斥（`run_server` exit 2 `READ_ONLY_OPTIONS_CONFLICT`、`main` exit 2）；第二个可写 CLI 启动 `run_server` 返回 3 + `RUNS_ROOT_LOCKED` 且无端口绑定/无 run 改动。6 pure 在无 FastAPI 解释器也运行，5 HTTP/CLI 自动 skip。
+- `tests/test_platform_lt31_mock_removed.py`（5 个用例；LT-31 新增）：CLI reducer 默认 `none` 且 choices 不含 `mock`；服务层省略方法 → `REDUCTION_METHOD_REQUIRED`、显式 `mock` → `INVALID_REDUCTION_ADAPTER` 且均不创建 run 目录；显式测试 stub 注入标记 `legacy_test_stub`；默认 backend health `reduction_mode_default=null`/`reduction_modes_available=[]`；HTTP `mock` 422 / 省略 400；重启后历史 mock run 只读可列出/可读详情，且不能新建 mock run。
 - **py3.9 运行时统一**：LT-WO-08B 仅修改 `agentic_replayer/errors.py`（首行加 `from __future__ import annotations`；备份 `agentic_replayer/errors.py.bak_20261217_py39`）；LT-WO-11B 修改 `tests/test_platform_reducer.py` 的“后端模块不触网/不读 provider key”守卫，仅对 `local_replay_adapter.py` 放行 `subprocess`/`os.environ`（仍禁止任何网络/provider 模块与 token；备份 `tests/test_platform_reducer.py.bak_lt11b_pre_20261217_reducer_test`）；并修改 `tests/test_platform_replay_jobs.py` 仅添加旧 11A stub 的显式 `require_device_profile=False` 兼容参数（20 项不变；备份 `tests/test_platform_replay_jobs.py.bak_lt11b_pre_20261217_replay_tests`）。**LT-WO-11C** 修改 `replay_validation.py`/`run_service.py`/`api.py`/`README.md`/`tests/test_platform_replay_jobs.py`（前 5 份备份 `*.bak_lt11c_pre_20261217_*`，见 [LT-WO-11C_STAGE_A_REMEDIATION.md](<LLM-TR/platform/backend/LT-WO-11C_STAGE_A_REMEDIATION.md>)）；新增 `tests/test_platform_lt11c.py` 与整改记录。P0/kea2 23 测试与全量 318 测试现可在 py3.9 通过（仅 4 个条件 skip）；3.12 对照为 318 run OK (skipped=60)。测试数随队友新增测试会变化，重跑以实际输出为准。
 
 ## 6. 本地 FastAPI API（LT-WO-08）
@@ -145,7 +148,7 @@ py -3.9 -m unittest discover -s tests                    # 3.9：318 run, OK (sk
 
 ```powershell
 cd D:\KEA\LLM-TR
-# 默认：无 replay adapter（POST /replay → 503），仅离线 pipeline + mock reducer
+# 默认（LT-31 起）：无 replay adapter（POST /replay → 503），无 reducer adapter（POST /api/runs 省略方法 → 400 REDUCTION_METHOD_REQUIRED，fail-closed）
 py -3.9 platform\backend\api.py
 # 或显式：
 & 'C:\Users\Lenovo\AppData\Local\Programs\Python\Python39\python.exe' -X utf8 platform\backend\api.py
@@ -155,10 +158,11 @@ py -3.9 platform\backend\api.py --replay-adapter local-device
 py -3.9 platform\backend\api.py --replay-adapter local-device --allow-real-device
 py -3.9 platform\backend\api.py --replay-adapter local-device --allow-real-device --allow-oracle-verdict
 
-# LT-WO-21 reducer 显式 opt-in（默认仍为离线 mock reducer；provider 条目名/凭据/endpoint 不进 health/产物/日志/错误）：
+# LT-31 reducer 显式 opt-in（无默认 reducer；mock 已移除；provider 条目名/凭据/endpoint 不进 health/产物/日志/错误）：
 py -3.9 platform\backend\api.py --reduction-adapter real-model --allow-real-reduction \
   --reduction-provider <ENTRY> --reduction-providers-config <PATH-outside-repo> \
   --reduction-config-source providers-file --reduction-model <MODEL>
+# 或 K2R（无 LLM）：--reduction-adapter k2r --allow-k2r-reduction；或 --reduction-adapter real-model --allow-real-reduction 后按 run 选择 real-model-raw 消融
 ```
 
 - 监听地址固定为 **`127.0.0.1:8000`**（`BIND_HOST`/`BIND_PORT` 常量；启动器没有 `--host` 参数，传 `--host 0.0.0.0` 会被 argparse 拒绝；`run_server()` 也不接受自定义 host）。仅 `--port` 可改（默认 8000），地址始终回环。
@@ -171,7 +175,7 @@ py -3.9 platform\backend\api.py --reduction-adapter real-model --allow-real-redu
   - `--allow-real-device`：必须与 `--replay-adapter local-device` 同时给出，否则 `LAUNCH_OPTIONS_INVALID`（exit 2）；开启后 `replay_real_device_enabled=true`、`offline_only=false`；仅构造/health 不会启动设备，真实执行仍只在 replay 入队后发生。**本阶段未做真实设备联调**。
   - `--allow-oracle-verdict`：必须同时 `--replay-adapter local-device` + `--allow-real-device`（否则拒绝）；开启后 `oracle_verdict_capability=true`；`mock_accepts_oracle_verdict` 恒为 `false`；mock/stub 永不接受 Oracle。测试通过注入 fake runner 验证门禁正反；生产 CLI 不提供 mock 选项。
   - 启动时清理 runs root 下孤立 `.replay_staging_*.tmp`（见 §11.3）；结果记录于 `service.staging_cleanup_result` 与 `/api/health` 的 `replay_staging_cleanup`。
-  - **LT-WO-21 reducer 选项**（默认 `--reduction-adapter mock`，fail-closed）：`--reduction-adapter real-model` 必须与 `--allow-real-reduction` 成对出现；`--allow-real-reduction` 也要求 `--reduction-adapter real-model`；二者均与 `--read-only` 互斥。`--reduction-provider`/`--reduction-model`/`--reduction-providers-config`/`--reduction-config-source {auto,providers-file,env}` 仅为命令行选择：provider 条目名、凭据、endpoint 绝不写入 health、`launch_options`、产物、日志或错误消息；health 只暴露布尔门禁、泛化 adapter 信息与模型名。真实 reducer adapter 仅在显式 real-model + allow 路径惰性构造，构造失败即启动失败（不回退 mock）。
+  - **LT-31 reducer 选项**（默认 `--reduction-adapter none`，fail-closed；mock 已从平台方法移除）：`--reduction-adapter` 可选 `none`/`real-model`/`k2r`/`real-model-raw`；`real-model` 必须与 `--allow-real-reduction` 成对出现；`--allow-real-reduction` 也要求 `--reduction-adapter real-model` 且 `--read-only` 互斥；K2R 需 `--reduction-adapter k2r --allow-k2r-reduction`。`--reduction-provider`/`--reduction-model`/`--reduction-providers-config`/`--reduction-config-source {auto,providers-file,env}` 仅为命令行选择：provider 条目名、凭据、endpoint 绝不写入 health、`launch_options`、产物、日志或错误消息；health 只暴露布尔门禁、泛化 adapter 信息与模型名。真实 reducer adapter 仅在显式 real-model + allow 路径惰性构造，构造失败即启动失败（不回退 mock）。`MockTargetRoundAdapter` 只允许测试代码直接注入 `RunService`/`create_app`，CLI/默认 `create_app` 均不构造。历史 mock run 保持只读可显示。
 
 ### 6.3 端点
 
@@ -180,7 +184,7 @@ py -3.9 platform\backend\api.py --reduction-adapter real-model --allow-real-redu
 | GET | `/api/health` | 状态、版本（Python/FastAPI/Pydantic/Starlette/uvicorn）、绑定策略、支持 trace（server sample + 已上传包）、状态机/转移表、replay 能力（`replay_supported`、`replay_adapter_configured`、`replay_adapter` 元数据、`replay_adapter_is_mock`、`replay_device_adapter_configured`、`replay_real_device_enabled`、`replay_real_device_policy`、`replay_device_profile_required`、`replay_root_request_binding`/`_policy`、`replay_staging_cleanup`、`oracle_verdict_capability`/`oracle_verdict_enabled`/`oracle_verdict_policy`、`mock_accepts_oracle_verdict`、reducer 侧 `reduction_adapter_configured`/`reduction_adapter`/`reduction_adapter_is_mock`/`reduction_real_model_enabled`/`reduction_adapter_model`/`allow_real_reduction`/`reduction_adapter_default`、`launch_options`）、offline/mock/real-model 能力标志、`uploads_root`/限制、`web_dist_mounted`。**11C 起 `oracle_verdict_capability` 表示真实可接受能力**（`allow_oracle_verdict=True` **且** 已配置非 mock adapter）；mock/stub 即使传 `allow_oracle_verdict=True` 也为 `false` |
 | POST | `/api/packages` | **multipart/form-data**，字段 `file` 为 `.zip`；安全解压+校验+`organize_trace` 缓存；201 + `package_id`/`trace_id`/`sha256`/`bytes`/`validation`/`package`/`links`；`Location`/`X-Package-Id`/`X-Package-Trace-Id`；详见 §8 |
 | GET | `/api/packages/{package_id}` | 返回 `uploads/<package_id>/package.json`（含校验结果、文件统计、organized 哈希）；未知/非法 id → 404 `PACKAGE_NOT_FOUND` |
-| POST | `/api/runs` | 创建运行并**同步串行**执行 graph builder → mock reducer → 确定性校验；201 + 运行详情；`Location`/`X-Run-State`/`X-Run-Status` 响应头。支持 `package_id`（`source=uploaded_package`）或省略（固定样本 `source=server_sample`） |
+| POST | `/api/runs` | 创建运行并**同步串行**执行 graph builder → 显式选择的 reducer（`real-model`/`real-model-raw`/`k2r`）→ 确定性校验；201 + 运行详情；`Location`/`X-Run-State`/`X-Run-Status` 响应头。支持 `package_id`（`source=uploaded_package`）或省略（固定样本 `source=server_sample`）。**LT-31：`reduction_adapter` 必填**；省略 → 400 `REDUCTION_METHOD_REQUIRED`；`mock` → 422（不创建 run 目录） |
 | GET | `/api/runs` | 运行列表（扫描 `runs_root` 中带 `llm-tr-run-manifest-1` 的运行目录；按创建时间倒序）；含 summary/count/states/flags/source/provenance |
 | GET | `/api/runs/{run_id}` | 运行详情：状态机历史、图/候选/校验摘要、artifact 列表（含 sha256/bytes/url）、**replay 摘要**（status/execution_status/oracle_status/target_reproduced/verdict/adapter/progress/errors/validation、`root_request_sha256`、`request_binding`（记录值）、`request_binding_current`（读侧当前根/子请求哈希））、`is_replay_result`、`replay_result_path/sha256`、source/package 溯源 |
 | GET | `/api/runs/{run_id}/result` | 离线结果（`llm-tr-offline-run-result-1`），并带 replay 摘要；`is_replay_result` 仅在 manifest 指向的 `replay-result-1.json` 存在且通过完整校验时为 true（`result_kind=replay-result`）；flags 从 manifest 读取；`target_reproduced`/`oracle_status` 来自真实 replay-result-1（离线/未完成时为 `null`/`NOT_EVALUABLE`）；含完整 candidate/validation 与图摘要 |
@@ -190,11 +194,14 @@ py -3.9 platform\backend\api.py --reduction-adapter real-model --allow-real-redu
 | GET | `/api/docs`、`/api/openapi.json` | OpenAPI 文档 |
 | GET | `/` 及静态路径 | 只读挂载 `web/dist`（`StaticFiles(html=True)`）；缺失时 `GET /` 返回 503 `WEB_DIST_MISSING`；`/api/*` 不被静态挂载遮蔽；未知 `/api/*` 返回 JSON 404 `API_NOT_FOUND` |
 
-**POST /api/runs 请求体**（最小 JSON，允许 `{}`；`package_id` 使用已上传包，否则使用服务端固定样本；不接受客户端文件路径）：
+**POST /api/runs 请求体**（最小 JSON；LT-31 起 `reduction_adapter` 必填；`package_id` 使用已上传包，否则使用服务端固定样本；不接受客户端文件路径）：
 
 ```json
-{"run_id": "pkg-run-001", "package_id": "pkg_6e452bb662ae4264", "trace_id": "wiki_rename102_v2", "anchors": ["...optional event ids..."], "note": "optional note"}
+{"run_id": "pkg-run-001", "package_id": "pkg_6e452bb662ae4264", "trace_id": "wiki_rename102_v2", "reduction_adapter": "real-model", "anchors": ["...optional event ids..."], "note": "optional note"}
 ```
+
+- `reduction_adapter` 仅允许 `real-model` / `real-model-raw` / `k2r`；省略 → 400 `REDUCTION_METHOD_REQUIRED`；`mock` → 422；其他值 → 422/400 `INVALID_REDUCTION_ADAPTER`；未获对应 opt-in → 400 `REAL_REDUCTION_NOT_AUTHORIZED` / `K2R_REDUCTION_NOT_AUTHORIZED`。任何失败都不创建 run 目录，也不静默回退。
+- 历史 mock run 保持只读：`GET /api/runs` 与 `GET /api/runs/{id}` 仍返回 `mock=true` 与 `reduction.effective="mock"`，前端显示为历史 MOCK（非实验方法）。
 
 - `run_id` 可省略（自动生成 `run-<UTC>-<6hex>`）；须匹配 `^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$`；另拒绝尾部 `.` 与 Windows 设备别名（`NUL`、`CON`、`COM1`…及其 `NUL.txt`/`con.tar.gz` 形式）→ 422 `INVALID_RUN_ID`。
 - `package_id` 省略 → `source=server_sample`（服务端固定样本）；提供 → `source=uploaded_package`，从 `uploads/<package_id>/extracted` + `organized` 读取；非法格式 → 422 `INVALID_PACKAGE_ID`；不存在 → 404 `PACKAGE_NOT_FOUND`；缓存损坏 → 409 `PACKAGE_CACHE_CORRUPT`。

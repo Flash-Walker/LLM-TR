@@ -161,7 +161,7 @@ class Lt17bWebTests(unittest.TestCase):
         self.assertTrue(CURRENT_MANIFEST.is_file())
         manifest = read_json(CURRENT_MANIFEST)
         self.assertEqual(manifest["schema"], "llm-tr-lt25-file-hashes-1")
-        self.assertEqual(manifest.get("revision"), 9)
+        self.assertEqual(manifest.get("revision"), 10)
         self.assertEqual(manifest["supersedes"], "web/docs/verify/lt22_file_hashes.json (revision 4; preserved immutable)")
         mismatches = []
         for entry in manifest["entries"]:

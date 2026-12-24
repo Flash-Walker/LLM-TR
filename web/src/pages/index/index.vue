@@ -8,7 +8,7 @@
           <text class="eyebrow">LT-WO-14 · 上传 → 离线校验 → 回放与判定</text>
           <text class="display-title"><text class="title-line">上传 Trace 包，</text><text class="title-line">创建离线运行。</text></text>
           <text class="title-en">Upload Trace Package · Create Offline Run</text>
-          <text class="lead">默认主流程：拖入或选择 .zip → <text class="mono">POST /api/packages</text> 校验包 → <text class="mono">POST /api/runs</text> 用 package_id 创建运行。创建运行只执行离线构图、Mock reducer 与确定性校验，不调用真实模型、不启动设备、不自动回放。进入详情页后，可按状态显式触发回放与 Oracle 判定；默认只读后端返回 <text class="mono">503 REPLAY_ADAPTER_NOT_CONFIGURED，</text>仅 VALIDATED 可触发，且需显式配置 adapter。</text>
+          <text class="lead">主流程：拖入或选择 .zip → <text class="mono">POST /api/packages</text> 校验包 → 显式选择 reducer 方法 → <text class="mono">POST /api/runs</text> 用 package_id 创建运行。创建运行执行构图（无图消融除外）、所选 reducer（real-model / real-model-raw / k2r）与确定性校验，不启动设备、不自动回放；mock 已从平台方法移除。进入详情页后，可按状态显式触发回放与 Oracle 判定。</text>
         </view>
 
         <view class="api-card">
@@ -137,13 +137,8 @@
             </view>
 
             <view class="field-block reducer-block">
-              <text class="field-label">Reducer 模式（本次运行）</text>
+              <text class="field-label">Reducer 方法（必须显式选择）</text>
               <view class="reducer-options">
-                <button
-                  class="btn btn--small"
-                  :class="reductionMode === 'mock' ? 'btn--dark' : 'btn--ghost'"
-                  @click="reductionMode = 'mock'"
-                >Mock（模拟，默认离线）</button>
                 <button
                   class="btn btn--small"
                   :class="reductionMode === 'real-model' ? 'btn--dark' : 'btn--ghost'"
@@ -169,8 +164,8 @@
             <view class="intake-actions">
               <button
                 class="btn btn--amber"
-                :class="{ 'is-disabled': busy }"
-                :disabled="busy"
+                :class="{ 'is-disabled': busy || !reductionMode }"
+                :disabled="busy || !reductionMode"
                 @click="submitPackageFlow"
               >
                 {{ primaryLabel }}
@@ -288,8 +283,8 @@
               </view>
               <view class="pill-row">
                 <text class="pill" :class="stateTone(createdRun.state)">{{ formatValue(createdRun.state) }}</text>
-                <text v-if="createdRun.mock" class="pill pill--warn">模拟</text>
-                <text v-else class="pill pill--ok">真实模型</text>
+                <text v-if="createdRun.mock" class="pill pill--warn">历史 MOCK（非实验方法）</text>
+                <text v-else class="pill pill--ok">{{ createdReductionBadge }}</text>
                 <text class="pill" :class="statusTone(createdRun.status)">状态（status） {{ formatValue(createdRun.status) }}</text>
               </view>
             </view>
@@ -366,7 +361,7 @@
               <text class="pipeline-step__no">02</text>
               <view class="pipeline-step__body">
                 <text class="pipeline-step__name">POST /api/runs</text>
-                <text class="pipeline-step__desc">package_id → 图 + Mock reducer + 确定性校验，运行落盘。</text>
+                <text class="pipeline-step__desc">package_id + 显式 reducer 方法 → 构图（消融除外）+ 所选 reducer + 确定性校验，运行落盘。</text>
               </view>
               <text class="pill pill--ok">自动</text>
             </view>
@@ -386,13 +381,13 @@
               </view>
               <text class="pill pill--outline">详情页触发</text>
             </view>
-            <text class="side-card__note">创建运行阶段真实模型调用 0、设备启动 0；回放/判定仅在详情页由后端按启动授权执行（默认只读后端返回 503、不启动设备）；默认候选来自离线 Mock adapter。</text>
+            <text class="side-card__note">创建运行阶段不会自动启动设备或回放；回放/判定仅在详情页由后端按启动授权执行。必须显式选择 reducer 方法：real-model、real-model-raw（无图消融）或 k2r；mock 已从平台方法移除，调用失败不会静默回退。</text>
           </view>
 
           <view class="card principle">
             <text class="card__label">05 / 边界</text>
             <text class="principle__line">上传的是包，不是判定。</text>
-            <text class="principle__line">候选来自 Mock adapter。</text>
+            <text class="principle__line">候选只来自显式选择的 reducer 方法；mock 仅作历史只读标记。</text>
             <text class="principle__line">VC 仅哈希，不执行。</text>
             <text class="principle__note">包校验与运行校验都不是回放或 Oracle；回放/判定已在详情页接入，但创建运行本身不自动执行。页面只展示 API 实际返回内容；失败时列出真实错误码、HTTP 状态与消息，未回放运行明确标为未执行。</text>
           </view>
@@ -423,7 +418,7 @@
                   <text class="derived-row__v mono">{{ debugTraceId || '—' }}</text>
                 </view>
               </view>
-              <button class="btn btn--ghost btn--small debug-submit" :disabled="busy" @click="submitServerSample">
+              <button class="btn btn--ghost btn--small debug-submit" :disabled="busy || !reductionMode" @click="submitServerSample">
                 {{ creating ? '创建中…' : '用服务端样本创建运行' }}
               </button>
             </template>
@@ -475,32 +470,27 @@ const submitError = ref(null)
 const dragActive = ref(false)
 const runIdInput = ref('')
 const noteInput = ref('')
-const reductionMode = ref('mock')
+const reductionMode = ref('')
 
 const healthReducer = computed(() => healthReducerView(health.value))
 const reducerModeHelp = computed(() => {
   const view = healthReducer.value
   if (!view.available) {
-    return 'API 健康信息尚未就绪：当前仅默认 mock；后端未 opt-in 时请求 real-model 会被 fail-closed 拒绝。'
+    return 'API 健康信息尚未就绪：必须等后端明确 opt-in 后才能选择 reducer 方法；不会默认使用 mock，也不会静默回退。'
   }
   const extras = []
   if (view.k2rAvailable) extras.push('k2r 为现有 Kea2Reducer 脚本（不调用 LLM，需后端 --allow-k2r-reduction）')
   if (view.rawAvailable) extras.push('消融“无图直喂”跳过 graph.json，将原始 steps.log/XML 直接喂给真实模型')
   if (!view.realAvailable && !view.k2rAvailable && !view.rawAvailable) {
-    return '当前后端未显式 opt-in 真实模型：real-model 选项禁用，本次只能使用默认 mock。'
+    return '当前后端没有可用 reducer 方法（mock 已移除）：请以 --reduction-adapter real-model --allow-real-reduction 或 --reduction-adapter k2r --allow-k2r-reduction 启动后端。'
   }
-  if (!view.realAvailable) {
-    return `当前后端未显式 opt-in 真实模型：real-model 选项禁用，本次只能使用默认 mock。${extras.length ? ' 可选：' + extras.join('；') + '。' : ''}`
-  }
-  if (!extras.length) {
-    return '默认 mock；可在后端已 opt-in 时显式选择 real-model；真实调用失败不会静默回退 mock；凭据与 provider 条目名不会进入前端与 runs。'
-  }
-  return `默认 mock；可在后端已 opt-in 时显式选择 real-model；${extras.join('；')}；真实调用失败不会静默回退 mock；凭据与 provider 条目名不会进入前端与 runs。`
+  const available = [view.realAvailable ? 'real-model' : '', view.rawAvailable ? 'real-model-raw' : '', view.k2rAvailable ? 'k2r' : ''].filter(Boolean)
+  return `必须显式选择下列可用方法之一：${available.join(' / ')}；未选择时提交按钮禁用；${extras.length ? extras.join('；') + '；' : ''}调用失败不会静默回退；凭据与 provider 条目名不会进入前端与 runs。`
 })
 watch(healthReducer, (view) => {
-  if (reductionMode.value === 'real-model' && !view.realAvailable) reductionMode.value = 'mock'
-  if (reductionMode.value === 'real-model-raw' && !view.rawAvailable) reductionMode.value = 'mock'
-  if (reductionMode.value === 'k2r' && !view.k2rAvailable) reductionMode.value = 'mock'
+  if (reductionMode.value === 'real-model' && !view.realAvailable) reductionMode.value = ''
+  if (reductionMode.value === 'real-model-raw' && !view.rawAvailable) reductionMode.value = ''
+  if (reductionMode.value === 'k2r' && !view.k2rAvailable) reductionMode.value = ''
 })
 
 const debugOpen = ref(false)
@@ -590,6 +580,14 @@ const createdReducerLabel = computed(() => {
   if (!run) return '—'
   if (run.reduction && run.reduction.label) return run.reduction.label
   return createdCandidateLabel.value
+})
+
+const createdReductionBadge = computed(() => {
+  const reduction = createdRun.value && createdRun.value.reduction
+  if (!reduction) return '所选 reducer'
+  if (reduction.effective === 'k2r') return 'K2R（无 LLM）'
+  if (reduction.effective === 'real-model-raw') return '真实模型 · 无图消融'
+  return '真实模型'
 })
 
 const createdValidationLabel = computed(() => {
@@ -815,7 +813,11 @@ function unbindDropzoneEvents() {
 }
 
 function buildRunPayload(extra) {
-  const payload = { ...extra, ...buildRunReductionPayload(reductionMode.value) }
+  const reductionPayload = buildRunReductionPayload(reductionMode.value)
+  if (!reductionPayload) {
+    return null
+  }
+  const payload = { ...extra, ...reductionPayload }
   const runId = runIdInput.value.trim()
   const note = noteInput.value.trim()
   if (runId) payload.run_id = runId
@@ -826,6 +828,10 @@ function buildRunPayload(extra) {
 async function submitPackageFlow() {
   if (busy.value) return
   submitError.value = null
+  if (!buildRunReductionPayload(reductionMode.value)) {
+    submitError.value = localError('REDUCTION_METHOD_REQUIRED', '请先显式选择 reducer 方法：real-model、real-model-raw 或 k2r（mock 已从平台移除）。')
+    return
+  }
   if (!uploadedPackage.value && !selectedFile.value) {
     submitError.value = localError('PACKAGE_FILE_MISSING', '请先选择或拖入一个 .zip 格式的 Trace 包。')
     return
@@ -857,6 +863,10 @@ async function submitPackageFlow() {
 async function submitServerSample() {
   if (busy.value) return
   submitError.value = null
+  if (!buildRunReductionPayload(reductionMode.value)) {
+    submitError.value = localError('REDUCTION_METHOD_REQUIRED', '请先显式选择 reducer 方法：real-model、real-model-raw 或 k2r（mock 已从平台移除）。')
+    return
+  }
   if (!debugTraceId.value) {
     submitError.value = localError('MISSING_TRACE_ID', '请输入服务端登记样本路径（路径末段会作为 trace_id 提交）。')
     return
@@ -864,7 +874,9 @@ async function submitServerSample() {
   createdRun.value = null
   try {
     creating.value = true
-    const created = await createRun(buildRunPayload({ trace_id: debugTraceId.value }))
+    const payload = buildRunPayload({ trace_id: debugTraceId.value })
+    if (!payload) return
+    const created = await createRun(payload)
     createdRun.value = created
     healthOnline.value = true
     uni.showToast({ title: `已创建运行 ${created.run_id}`, icon: 'none' })

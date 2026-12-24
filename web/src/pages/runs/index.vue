@@ -106,7 +106,7 @@
                 <text class="run-row__title">{{ run.run_id }}</text>
                 <text class="pill" :class="stateTone(run.state)">{{ formatValue(run.state) }}</text>
                 <text v-if="run.source === 'uploaded_package'" class="pill pill--outline">已上传包（UPLOADED PACKAGE）</text>
-                <text v-if="run.mock" class="pill pill--warn">模拟候选</text>
+                <text v-if="run.mock" class="pill pill--warn">历史模拟（MOCK · 非实验）</text>
                 <text v-if="rowModel(run).isNotExecuted" class="pill pill--pending">回放未执行</text>
                 <text v-else-if="rowModel(run).isActive" class="pill pill--warn">{{ rowModel(run).verdictPill.label }}</text>
                 <text v-else-if="run.verdict && run.verdict.kind" class="pill" :class="'pill--' + rowModel(run).verdictPill.tone">{{ rowModel(run).verdictPill.label }}</text>

@@ -406,21 +406,30 @@ class LT30APITests(unittest.TestCase):
         self.assertEqual(resp.status_code, 201, resp.text)
         return resp.json()["package_id"]
 
-    def test_default_backend_keeps_mock_and_rejects_k2r_and_raw_ablation(self) -> None:
+    def test_default_backend_has_no_reducer_and_rejects_k2r_raw_and_mock(self) -> None:
         app = api_module.build_app_from_args(make_namespace(), runs_root=self.runs_root, uploads_root=self.uploads_root)
         self.addCleanup(app.state.service.close)
         client = TestClient(app)
         health = client.get("/api/health").json()
-        self.assertEqual(health["reduction_modes_available"], ["mock"])
+        self.assertEqual(health["reduction_modes_available"], [])
         self.assertFalse(health["reduction_k2r_available"])
         self.assertEqual(health["reduction_ablation_modes_available"], [])
         self.assertFalse(health["allow_k2r_reduction"])
+        omitted = client.post("/api/runs", json={"run_id": "lt30-denied-omitted"})
+        self.assertEqual(omitted.status_code, 400, omitted.text)
+        self.assertEqual(omitted.json()["detail"]["code"], "REDUCTION_METHOD_REQUIRED")
+        self.assertFalse((self.runs_root / "lt30-denied-omitted").exists())
+        mock_rejected = client.post(
+            "/api/runs", json={"run_id": "lt30-denied-mock", "reduction_adapter": "mock"}
+        )
+        self.assertEqual(mock_rejected.status_code, 422, mock_rejected.text)
+        self.assertFalse((self.runs_root / "lt30-denied-mock").exists())
         for body, expected_code in (
             ({"run_id": "lt30-denied-k2r", "reduction_adapter": "k2r"}, "K2R_REDUCTION_NOT_AUTHORIZED"),
             ({"run_id": "lt30-denied-raw", "reduction_adapter": "real-model-raw"}, "REAL_REDUCTION_NOT_AUTHORIZED"),
             (
-                {"run_id": "lt30-denied-abl", "reduction_adapter": "mock", "ablation": "raw_trace_no_graph"},
-                "INVALID_ABLATION",
+                {"run_id": "lt30-denied-abl", "reduction_adapter": "real-model", "ablation": "raw_trace_no_graph"},
+                "REAL_REDUCTION_NOT_AUTHORIZED",
             ),
         ):
             resp = client.post("/api/runs", json=body)
@@ -443,7 +452,7 @@ class LT30APITests(unittest.TestCase):
         self.assertTrue(health["reduction_k2r_available"])
         self.assertFalse(health["reduction_real_model_enabled"])
         self.assertFalse(health["reduction_real_model_available"])
-        self.assertEqual(health["reduction_modes_available"], ["mock", "k2r"])
+        self.assertEqual(health["reduction_modes_available"], ["k2r"])
         self.assertEqual(health["reduction_ablation_modes_available"], [])
         self.assertEqual(health["reduction_adapter_kind"], "k2r")
         self.assertEqual(health["reduction_adapter"]["kind"], "k2r")
@@ -491,7 +500,7 @@ class LT30APITests(unittest.TestCase):
         health = TestClient(app).get("/api/health").json()
         self.assertTrue(health["reduction_real_model_available"])
         self.assertTrue(health["reduction_k2r_available"])
-        self.assertEqual(health["reduction_modes_available"], ["mock", "real-model", "k2r"])
+        self.assertEqual(health["reduction_modes_available"], ["real-model", "k2r"])
         self.assertEqual(health["reduction_ablation_modes_available"], ["real-model-raw"])
         self.assertEqual(health["reduction_adapter_kind"], "real-model")
         self.assertEqual(health["reduction_k2r_info"]["kind"], "k2r")

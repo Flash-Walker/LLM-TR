@@ -31,7 +31,7 @@
           <text class="pill" :class="statusTone(run.status)">状态（status） {{ formatValue(run.status) }}</text>
           <text v-if="run.offline_only" class="pill pill--ok">离线（OFFLINE）</text>
           <text v-if="run.source === 'uploaded_package'" class="pill pill--outline">已上传包（UPLOADED PACKAGE）</text>
-          <text v-if="run.mock" class="pill pill--warn">模拟运行（MOCK RUN）</text>
+          <text v-if="run.mock" class="pill pill--warn">历史模拟运行（MOCK · 不计入实验）</text>
           <text class="pill" :class="runReducer.mock ? 'pill--warn' : 'pill--ok'">Reducer · {{ runReducer.label }}</text>
           <text v-if="run.state === 'VERDICT'" class="pill" :class="replayModel.verdictPill.tone ? 'pill--' + replayModel.verdictPill.tone : 'pill--pending'">{{ replayModel.verdictPill.label }}</text>
         </view>
@@ -154,7 +154,7 @@
                 <view class="flag"><text class="flag__k">请求模式（reducer.requested）</text><text class="flag__v">{{ formatValue(runReducer.requested) }}</text></view>
                 <view class="flag"><text class="flag__k">选择策略（reducer.selection）</text><text class="flag__v">{{ formatValue(runReducer.selection) }}</text></view>
                 <view class="flag"><text class="flag__k">模型（reducer.model）</text><text class="flag__v">{{ formatValue(runReducer.model) }}</text></view>
-                <view class="flag"><text class="flag__k">模拟（mock）</text><text class="flag__v">{{ formatValue(run.mock) }}</text></view>
+                <view class="flag"><text class="flag__k">模拟（历史 mock）</text><text class="flag__v">{{ formatValue(run.mock) }}</text></view>
                 <view class="flag"><text class="flag__k">真实模型调用（real_model_called）</text><text class="flag__v">{{ formatValue(run.real_model_called) }}</text></view>
                 <view class="flag"><text class="flag__k">设备已启动（device_started）</text><text class="flag__v">{{ formatValue(run.device_started) }}</text></view>
                 <view class="flag"><text class="flag__k">回放已启动（replay_started）</text><text class="flag__v">{{ formatValue(run.replay_started) }}</text></view>
@@ -280,7 +280,7 @@
 
           <template v-if="candidateView.available">
             <view class="mock-banner" :class="{ 'mock-banner--real': !candidateView.mock }">
-              <text class="pill" :class="candidateView.mock ? 'pill--warn' : 'pill--ok'">{{ runReducer.method === 'real-model-raw' ? '消融：无图直喂（RAW-TRACE）' : (runReducer.method === 'k2r' ? 'K2R · 无 LLM（NON-LLM）' : (candidateView.mock ? '模拟运行（MOCK RUN）' : '非模拟（NON-MOCK）')) }}</text>
+              <text class="pill" :class="candidateView.mock ? 'pill--warn' : 'pill--ok'">{{ runReducer.method === 'real-model-raw' ? '消融：无图直喂（RAW-TRACE）' : (runReducer.method === 'k2r' ? 'K2R · 无 LLM（NON-LLM）' : (candidateView.mock ? '历史 MOCK RUN（非实验方法）' : '非模拟（NON-MOCK）')) }}</text>
               <text>{{ candidateSourceNote }}</text>
             </view>
 
@@ -288,7 +288,7 @@
               <view class="fact"><text class="fact__k">保留数量（Keep count）</text><text class="fact__v">{{ formatValue(candidateView.keepCount) }}</text></view>
               <view class="fact"><text class="fact__k">适配器（Adapter）</text><text class="fact__v">{{ formatValue(candidateView.adapterName) }}</text></view>
               <view class="fact"><text class="fact__k">模型（Model）</text><text class="fact__v">{{ formatValue(candidateView.adapterModel) }}</text></view>
-              <view class="fact"><text class="fact__k">模拟运行（mock_run）</text><text class="fact__v">{{ formatValue(candidateView.mock) }}</text></view>
+              <view class="fact"><text class="fact__k">模拟运行（历史 mock_run）</text><text class="fact__v">{{ formatValue(candidateView.mock) }}</text></view>
             </view>
 
             <view class="candidate-body">
@@ -304,7 +304,7 @@
               <view class="raw-panel">
                 <view class="raw-panel__head">
                   <text class="mini-label">原始输出</text>
-                  <text class="pill" :class="candidateView.mock ? 'pill--warn' : 'pill--ok'">{{ runReducer.method === 'real-model-raw' ? '真实模型 · 消融无图直喂（RAW-TRACE）' : (runReducer.method === 'k2r' ? 'K2R（NO LLM）' : (candidateView.mock ? '模拟（MOCK）' : '真实模型（REAL-MODEL）')) }}</text>
+                  <text class="pill" :class="candidateView.mock ? 'pill--warn' : 'pill--ok'">{{ runReducer.method === 'real-model-raw' ? '真实模型 · 消融无图直喂（RAW-TRACE）' : (runReducer.method === 'k2r' ? 'K2R（NO LLM）' : (candidateView.mock ? '历史 MOCK RUN（非实验方法）' : '真实模型（REAL-MODEL）')) }}</text>
                 </view>
                 <text v-if="rawResponseText" class="code-panel raw-panel__code">{{ rawResponseText }}</text>
                 <view v-else class="raw-empty">
@@ -1115,7 +1115,7 @@ const candidateView = computed(() => {
 const candidateSourceNote = computed(() => {
   if (!candidateView.value.available) return ''
   if (candidateView.value.mock) {
-    return '该候选来自离线 mock adapter，不是真实模型输出；回放/Oracle 判定由 05 区按落盘 replay-result 独立展示，不以候选 mock 标记替代。'
+    return '该候选来自历史离线 mock 运行（平台已移除 mock 方法，不计入实验对比）；回放/Oracle 判定由 05 区按落盘 replay-result 独立展示，不以候选 mock 标记替代。'
   }
   if (runReducer.value && runReducer.value.method === 'real-model-raw') {
     return '消融：无图直喂（raw_trace_no_graph）——未生成 graph.json，真实模型直接读取原始 steps.log/XML/包元数据/锚点；调用记录见 reducer_model_call.json，图区域显示未生成。'
@@ -1317,8 +1317,8 @@ const timingMetrics = computed(() => {
   let modelDetail = '未记录（缺少 reducer_model_call.json 或 latency_ms，不估算）'
 
   if (isMock) {
-    modelText = '规则基线（mock）'
-    modelDetail = '无模型调用（未调用真实模型，不伪造耗时）'
+    modelText = '历史离线 mock（非实验方法）'
+    modelDetail = '无模型调用（历史 mock 未调用真实模型，不伪造耗时）'
   } else {
     const call = reducerModelCall.value && typeof reducerModelCall.value === 'object'
       ? reducerModelCall.value

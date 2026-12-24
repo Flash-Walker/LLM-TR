@@ -5,10 +5,10 @@ import here so it also works under the bundled Python 3.12 runtime):
 
 * persist runs under ``runs/<run_id>/`` (request, manifest, graph, reducer and
   validation artifacts);
-* execute the offline pipeline serially: graph builder -> reducer (default
-  deterministic mock; LT-WO-16A real model only via explicit programmatic
-  injection + ``allow_real_reduction=True``, with prompt/raw/call/candidate/
-  validation artifacts recorded) -> deterministic validation;
+* execute the offline pipeline serially: graph builder (skipped for the
+  raw-trace no-graph ablation) -> explicitly selected reducer (real-model /
+  real-model-raw / K2R, LT-WO-16A/21/30/31; no default method) -> deterministic
+  validation;
 * advance the state machine strictly through
   ``UPLOADED -> NORMALIZED -> REDUCED -> VALIDATED`` and, only for replay
   jobs accepted after VALIDATED, ``VALIDATED -> QUEUED -> REPLAYING -> VERDICT``;
@@ -22,9 +22,12 @@ import here so it also works under the bundled Python 3.12 runtime):
 * serve run listings/details/results/replay results and resolve artifact paths
   safely inside the run directory.
 
-Default runs are offline mock runs: no real model, device or network access
-happens.  LT-WO-16A adds an explicit programmatic real-reducer opt-in; its
-call artifacts are retained fail-closed when parsing or validation fails.
+Default runs have no reducer configured and fail closed with
+``REDUCTION_METHOD_REQUIRED``; callers must explicitly select real-model,
+real-model-raw or K2R.  The legacy offline mock implementation is test-only
+and historical mock manifests remain read-only displayable.  LT-WO-16A adds an
+explicit programmatic real-reducer opt-in; its call artifacts are retained
+fail-closed when parsing or validation fails.
 """
 
 from __future__ import annotations
@@ -396,8 +399,7 @@ class RunService:
                 details={"read_only": True, "replay_adapter": replay_adapter is not None, "allow_oracle_verdict": bool(allow_oracle_verdict)},
             )
         self.auto_recover_replay = bool(auto_recover_replay) and not self.read_only
-        # LT-WO-16A: a non-mock reducer adapter requires an explicit opt-in;
-        # the default path remains the deterministic mock (no config/network).
+        # LT-WO-16A / LT-31: reducer adapters are never configured by default.
         self.allow_real_reduction = bool(allow_real_reduction) and not self.read_only
         self.allow_k2r_reduction = bool(allow_k2r_reduction) and not self.read_only
         self.normalized_path = Path(normalized_path) if normalized_path is not None else graph_builder.DEFAULT_NORMALIZED
@@ -415,12 +417,13 @@ class RunService:
         self._clock = clock or utc_now
         self._lock = threading.Lock()
         self._canonical_cache: Optional[dict[str, Any]] = None
-        # Reduction adapter injection point.  Default None -> deterministic mock.
-        # A real-model adapter (LT-WO-16A) is only accepted when constructed with
-        # allow_real_reduction=True; default runs never read external config/call a model.
+        # Reduction adapter injection point.  Default None -> no reducer configured
+        # (fail-closed).  A real-model adapter (LT-WO-16A) is only accepted when
+        # constructed with allow_real_reduction=True; mock is test-only and never
+        # selectable through the platform API/UI.
         self._reduction_adapter = reduction_adapter
-        # LT-30: an optional separate K2R adapter lets a real-model backend expose
-        # mock / real-model / k2r side by side; never active in read-only mode.
+        # LT-30: an optional separate K2R adapter lets a hybrid backend expose
+        # real-model / real-model-raw / k2r side by side; never active in read-only mode.
         self._k2r_adapter = None if self.read_only else k2r_adapter
         # Replay adapter boundary (LT-WO-11A): default None -> replay requests are
         # refused with REPLAY_ADAPTER_NOT_CONFIGURED; tests / LT-WO-11B inject one.
@@ -926,7 +929,7 @@ class RunService:
             "state": None,
             "status": "running",
             "offline_only": True,
-            "mock": True,
+            "mock": False,
             "real_model_called": False,
             "device_started": False,
             "replay_started": False,
@@ -945,8 +948,8 @@ class RunService:
             "replay": None,
             "errors": [],
             "notes": [
-                "Offline graph build + offline mock reducer + deterministic keep-list validation only.",
-                "No real LLM/model call, no device, no replay and no Oracle verdict; candidate_keep.json is mock output.",
+                "Offline precondition: graph build (unless raw-trace ablation) + explicitly selected reducer + deterministic keep-list validation only.",
+                "No device, no replay and no Oracle verdict are started by run creation; candidate_keep.json is a reducer output, not a replay verdict.",
                 "Replay is not started by the offline pipeline; QUEUED / REPLAYING / VERDICT are only entered by accepted replay jobs.",
             ],
         }
@@ -1083,9 +1086,9 @@ class RunService:
         # LT-WO-21 reducer side: expose only generic booleans + the model name.
         # The provider entry label, credential and endpoint are never reported.
         red_adapter = self._reduction_adapter
-        red_is_mock = True if red_adapter is None else bool(getattr(red_adapter, "is_mock", True))
+        red_is_mock = None if red_adapter is None else bool(getattr(red_adapter, "is_mock", False))
         red_is_real = red_adapter is not None and not red_is_mock
-        red_kind = str(getattr(red_adapter, "kind", "mock")) if red_adapter is not None else "mock"
+        red_kind = str(getattr(red_adapter, "kind", "none")) if red_adapter is not None else "none"
         red_is_real_model = bool(red_is_real and red_kind == "real-model")
         red_is_k2r = bool(red_is_real and red_kind == "k2r")
         k2r_adapter = self._k2r_adapter if self._k2r_adapter is not None else (red_adapter if red_is_k2r else None)
@@ -1198,16 +1201,17 @@ class RunService:
             "allow_real_reduction": self.allow_real_reduction,
             "allow_k2r_reduction": self.allow_k2r_reduction,
             "reduction_adapter_default": (
-                "deterministic offline mock reducer by default; explicit CLI opt-in "
+                "none (no reducer configured by default; fail-closed); explicit CLI opt-in "
                 "--reduction-adapter real-model --allow-real-reduction with an external configuration, "
                 "--reduction-adapter k2r --allow-k2r-reduction (existing Kea2Reducer script, no LLM), or "
-                "real-model-raw raw-trace ablation (requires --reduction-adapter real-model --allow-real-reduction)"
+                "real-model-raw raw-trace ablation (requires --reduction-adapter real-model --allow-real-reduction); "
+                "'mock' is removed from platform methods and remains test-only"
             ),
-            "reduction_mode_default": "mock",
+            "reduction_mode_default": None,
             "reduction_real_model_available": real_model_available,
             "reduction_k2r_available": k2r_available,
             "reduction_modes_available": (
-                ["mock"] + (["real-model"] if real_model_available else []) + (["k2r"] if k2r_available else [])
+                (["real-model"] if real_model_available else []) + (["k2r"] if k2r_available else [])
             ),
             "reduction_ablation_modes_available": ["real-model-raw"] if real_model_available else [],
             "reduction_ablation_modes_policy": (
@@ -1217,13 +1221,15 @@ class RunService:
             "reduction_k2r_info": k2r_info,
             "reduction_per_run_selectable": True,
             "reduction_selection_policy": (
-                "per-run POST /api/runs reduction_adapter: omitted => mock (default); 'mock' => offline mock; "
+                "per-run POST /api/runs reduction_adapter is REQUIRED and explicit: allowed values are "
+                "'real-model', 'real-model-raw' and 'k2r'; omitted => 400 REDUCTION_METHOD_REQUIRED; "
+                "'mock' is not a platform method and is rejected; "
                 "'real-model' => allowed only when the backend was explicitly opted in (--reduction-adapter real-model "
                 "--allow-real-reduction), otherwise 400 REAL_REDUCTION_NOT_AUTHORIZED fail-closed with no run directory; "
                 "'real-model-raw' / ablation='raw_trace_no_graph' => raw-trace no-graph ablation on the same real-model opt-in; "
                 "'k2r' => existing Kea2Reducer script (no LLM) only when opted in with --reduction-adapter k2r "
                 "--allow-k2r-reduction, otherwise 400 K2R_REDUCTION_NOT_AUTHORIZED fail-closed with no run directory; "
-                "a selected non-mock run never silently falls back to mock"
+                "no method ever silently falls back to another method or mock"
             ),
             "oracle_verdict_capability": oracle_enabled,
             "oracle_verdict_enabled": oracle_enabled,
@@ -2544,7 +2550,7 @@ class RunService:
         configured_k2r = self._k2r_adapter
         if configured_k2r is None and configured_adapter is not None and str(getattr(configured_adapter, "kind", "")) == "k2r":
             configured_k2r = configured_adapter
-        configured_kind = str(getattr(configured_adapter, "kind", "mock")) if configured_adapter is not None else "mock"
+        configured_kind = str(getattr(configured_adapter, "kind", "none")) if configured_adapter is not None else "none"
         configured_real = configured_adapter is not None and not bool(getattr(configured_adapter, "is_mock", True))
         real_available = bool(configured_real and configured_kind == "real-model" and self.allow_real_reduction)
         k2r_available = bool(
@@ -2553,85 +2559,17 @@ class RunService:
             and str(getattr(configured_k2r, "kind", "")) == "k2r"
             and self.allow_k2r_reduction
         )
-        requested_raw = payload.reduction_adapter
-        ablation_raw = payload.ablation
-        ablation_requested = ablation_raw is not None
-        if ablation_requested:
-            ablation_norm = str(ablation_raw).strip().lower()
-            if ablation_norm != reducer.RAW_ABLATION_NAME:
-                raise RunServiceError(
-                    f"ablation must be {reducer.RAW_ABLATION_NAME!r} when provided",
-                    code="INVALID_ABLATION",
-                    status_code=400,
-                    details={"allowed_ablations": [reducer.RAW_ABLATION_NAME]},
-                )
-        reduction_selection = "explicit" if (requested_raw is not None or ablation_requested) else "default"
-        requested_reduction = str(requested_raw).strip().lower() if requested_raw is not None else "mock"
-        allowed_reduction_adapters = ["mock", "real-model", "k2r", "real-model-raw"]
-        if ablation_requested:
-            if requested_raw is not None and requested_reduction not in ("real-model", "real-model-raw"):
-                raise RunServiceError(
-                    "ablation='raw_trace_no_graph' requires reduction_adapter 'real-model' or 'real-model-raw'",
-                    code="INVALID_ABLATION",
-                    status_code=400,
-                    details={"ablation": reducer.RAW_ABLATION_NAME, "requested_reduction_adapter": requested_reduction},
-                )
-            requested_reduction = "real-model-raw"
-        if requested_reduction not in allowed_reduction_adapters:
-            raise RunServiceError(
-                "reduction_adapter must be one of 'mock', 'real-model', 'k2r' or 'real-model-raw' when provided",
-                code="INVALID_REDUCTION_ADAPTER",
-                status_code=400,
-                details={"allowed": allowed_reduction_adapters, "default_reduction_adapter": "mock"},
-            )
-        real_reduction = requested_reduction in ("real-model", "real-model-raw")
-        raw_ablation = requested_reduction == "real-model-raw"
-        k2r_reduction = requested_reduction == "k2r"
-        if real_reduction and not real_available:
-            # LT-22/LT-30: per-run real-model or raw-trace ablation selection is
-            # fail-closed unless the backend was explicitly opted in; refused before
-            # any run directory/artifact exists.
-            raise RunServiceError(
-                "real-model reduction requested but this backend is not opted in for real-model reduction; refusing (fail-closed, default remains mock)",
-                code="REAL_REDUCTION_NOT_AUTHORIZED",
-                status_code=400,
-                details={
-                    "requested_reduction_adapter": requested_reduction,
-                    "ablation": reducer.RAW_ABLATION_NAME if raw_ablation else None,
-                    "real_reduction_available": False,
-                    "default_reduction_adapter": "mock",
-                    "hint": "start backend with explicit --reduction-adapter real-model --allow-real-reduction, or request reduction_adapter='mock'",
-                },
-            )
-        if k2r_reduction and not k2r_available:
-            raise RunServiceError(
-                "K2R reduction requested but this backend is not opted in for the K2R reducer; refusing (fail-closed, default remains mock)",
-                code="K2R_REDUCTION_NOT_AUTHORIZED",
-                status_code=400,
-                details={
-                    "requested_reduction_adapter": "k2r",
-                    "k2r_available": False,
-                    "default_reduction_adapter": "mock",
-                    "hint": "start backend with explicit --reduction-adapter k2r --allow-k2r-reduction (existing Kea2Reducer script, no LLM), or request reduction_adapter='mock'",
-                },
-            )
-        if real_reduction:
-            reduction_adapter = configured_adapter
-        elif k2r_reduction:
-            reduction_adapter = configured_k2r
-        elif configured_adapter is not None and bool(getattr(configured_adapter, "is_mock", True)):
-            # An explicitly injected mock adapter (test/offline stub) serves mock runs;
-            # a real/K2R adapter configured on the backend is never used for a mock run.
-            reduction_adapter = configured_adapter
-        else:
-            reduction_adapter = None
-        reduction_model = getattr(reduction_adapter, "model", None) if (real_reduction or k2r_reduction) and reduction_adapter is not None else None
-        k2r_info: Optional[dict[str, Any]] = None
-        if k2r_reduction and reduction_adapter is not None:
-            info_getter = getattr(reduction_adapter, "info", None)
-            raw_info = info_getter() if callable(info_getter) else {}
-            if isinstance(raw_info, Mapping):
-                k2r_info = {key: raw_info.get(key) for key in ("name", "kind", "provider", "model", "version", "algorithm", "source_script", "source_script_sha256", "device_serial")}
+        # Test-only dependency injection compatibility: a mock/stub adapter
+        # injected directly into RunService can serve direct-service callers that
+        # omit reduction_adapter (legacy tests).  It is never reachable through
+        # the platform API/CLI/UI: those reject omitted/mock methods before a run
+        # is created, and a production app injects no mock adapter.
+        legacy_test_mock_injected = bool(
+            configured_adapter is not None
+            and bool(getattr(configured_adapter, "is_mock", False)) is True
+            and not self.allow_real_reduction
+            and not self.allow_k2r_reduction
+        )
         with self._lock:
             note = payload.note.strip() if isinstance(payload.note, str) and payload.note.strip() else None
             run_id = self._resolve_run_id(payload.run_id)
@@ -2652,6 +2590,110 @@ class RunService:
                 anchors = self._normalize_anchors(payload.anchors)
             trace_id = config["trace_id"]
             source = config["source"]
+
+            requested_raw = payload.reduction_adapter
+            ablation_raw = payload.ablation
+            ablation_requested = ablation_raw is not None
+            if ablation_requested:
+                ablation_norm = str(ablation_raw).strip().lower()
+                if ablation_norm != reducer.RAW_ABLATION_NAME:
+                    raise RunServiceError(
+                        f"ablation must be {reducer.RAW_ABLATION_NAME!r} when provided",
+                        code="INVALID_ABLATION",
+                        status_code=400,
+                        details={"allowed_ablations": [reducer.RAW_ABLATION_NAME]},
+                    )
+            allowed_reduction_adapters = ["real-model", "k2r", "real-model-raw"]
+            reduction_selection = "explicit"
+            if requested_raw is None and not ablation_requested:
+                if legacy_test_mock_injected:
+                    requested_raw = "mock"
+                    reduction_selection = "legacy_test_stub"
+                else:
+                    raise RunServiceError(
+                        "reduction_adapter is required for every run; select 'real-model', 'real-model-raw' or 'k2r' explicitly (mock is removed from platform methods)",
+                        code="REDUCTION_METHOD_REQUIRED",
+                        status_code=400,
+                        details={
+                            "allowed": allowed_reduction_adapters,
+                            "default_reduction_adapter": None,
+                            "mock_removed": True,
+                        },
+                    )
+            requested_reduction = str(requested_raw).strip().lower() if requested_raw is not None else "real-model-raw"
+            if requested_reduction == "mock":
+                if legacy_test_mock_injected and payload.reduction_adapter is None:
+                    pass
+                else:
+                    raise RunServiceError(
+                        "reduction_adapter='mock' has been removed from platform methods; use 'real-model', 'real-model-raw' or 'k2r'",
+                        code="INVALID_REDUCTION_ADAPTER",
+                        status_code=400,
+                        details={
+                            "allowed": allowed_reduction_adapters,
+                            "default_reduction_adapter": None,
+                            "mock_removed": True,
+                        },
+                    )
+            if ablation_requested:
+                if requested_raw is not None and requested_reduction not in ("real-model", "real-model-raw"):
+                    raise RunServiceError(
+                        "ablation='raw_trace_no_graph' requires reduction_adapter 'real-model' or 'real-model-raw'",
+                        code="INVALID_ABLATION",
+                        status_code=400,
+                        details={"ablation": reducer.RAW_ABLATION_NAME, "requested_reduction_adapter": requested_reduction},
+                    )
+                requested_reduction = "real-model-raw"
+            if requested_reduction not in allowed_reduction_adapters and requested_reduction != "mock":
+                raise RunServiceError(
+                    "reduction_adapter must be one of 'real-model', 'k2r' or 'real-model-raw'",
+                    code="INVALID_REDUCTION_ADAPTER",
+                    status_code=400,
+                    details={"allowed": allowed_reduction_adapters, "default_reduction_adapter": None},
+                )
+            real_reduction = requested_reduction in ("real-model", "real-model-raw")
+            raw_ablation = requested_reduction == "real-model-raw"
+            k2r_reduction = requested_reduction == "k2r"
+            legacy_mock_reduction = requested_reduction == "mock"
+            if real_reduction and not real_available:
+                # LT-22/LT-30/LT-31: per-run real-model or raw-trace ablation selection
+                # is fail-closed unless the backend was explicitly opted in; refused
+                # before any run directory/artifact exists.
+                raise RunServiceError(
+                    "real-model reduction requested but this backend is not opted in for real-model reduction; refusing (fail-closed, no fallback)",
+                    code="REAL_REDUCTION_NOT_AUTHORIZED",
+                    status_code=400,
+                    details={
+                        "requested_reduction_adapter": requested_reduction,
+                        "ablation": reducer.RAW_ABLATION_NAME if raw_ablation else None,
+                        "real_reduction_available": False,
+                        "default_reduction_adapter": None,
+                        "hint": "start backend with explicit --reduction-adapter real-model --allow-real-reduction",
+                    },
+                )
+            if k2r_reduction and not k2r_available:
+                raise RunServiceError(
+                    "K2R reduction requested but this backend is not opted in for the K2R reducer; refusing (fail-closed, no fallback)",
+                    code="K2R_REDUCTION_NOT_AUTHORIZED",
+                    status_code=400,
+                    details={
+                        "requested_reduction_adapter": "k2r",
+                        "k2r_available": False,
+                        "default_reduction_adapter": None,
+                        "hint": "start backend with explicit --reduction-adapter k2r --allow-k2r-reduction (existing Kea2Reducer script, no LLM)",
+                    },
+                )
+            reduction_adapter = (
+                configured_adapter if (real_reduction or legacy_mock_reduction) else configured_k2r
+            )
+            reduction_model = getattr(reduction_adapter, "model", None) if reduction_adapter is not None else None
+            k2r_info: Optional[dict[str, Any]] = None
+            if k2r_reduction and reduction_adapter is not None:
+                info_getter = getattr(reduction_adapter, "info", None)
+                raw_info = info_getter() if callable(info_getter) else {}
+                if isinstance(raw_info, Mapping):
+                    k2r_info = {key: raw_info.get(key) for key in ("name", "kind", "provider", "model", "version", "algorithm", "source_script", "source_script_sha256", "device_serial")}
+
             provenance = {
                 "source": source,
                 "package_id": config["package_id"],
@@ -2707,7 +2749,7 @@ class RunService:
                     ),
                     "reduction_adapter": requested_reduction,
                     "reduction_selection": reduction_selection,
-                    "reduction_default": "mock",
+                    "reduction_default": None,
                     "reduction_model": reduction_model,
                     "ablation": reducer.RAW_ABLATION_NAME if raw_ablation else None,
                     "graph_generated": not raw_ablation,
@@ -2723,9 +2765,9 @@ class RunService:
                 "requested": requested_reduction,
                 "effective": requested_reduction,
                 "selection": reduction_selection,
-                "default": "mock",
+                "default": None,
                 "model": reduction_model,
-                "mock": not (real_reduction or k2r_reduction),
+                "mock": bool(legacy_mock_reduction),
                 "real_reduction_available": real_available,
                 "k2r_available": k2r_available,
                 "ablation": reducer.RAW_ABLATION_NAME if raw_ablation else None,
@@ -2867,7 +2909,7 @@ class RunService:
                     )
                     self._write_manifest(run_dir, manifest)
 
-                # ---- REDUCED: reducer (mock / real-model / K2R / raw-trace ablation) + deterministic validation #
+                # ---- REDUCED: reducer (real-model / K2R / raw-trace ablation) + deterministic validation #
                 stage = "REDUCED"
                 reducer_outcome = reducer.run_reducer(
                     graph_path=run_dir / "graph.json",
@@ -2877,9 +2919,7 @@ class RunService:
                     out_dir=run_dir,
                     anchors=anchors,
                     adapter=reduction_adapter,
-                    adapter_name=(
-                        "real-model-raw" if raw_ablation else ("k2r" if k2r_reduction else ("real-model" if real_reduction else "mock"))
-                    ),
+                    adapter_name=requested_reduction,
                     write=True,
                     allow_real_model=bool(real_reduction),
                     allow_k2r_reduction=bool(k2r_reduction),
@@ -2898,7 +2938,7 @@ class RunService:
                 is_real_reduction = bool(is_non_mock_reduction and adapter_kind == "real-model")
                 is_k2r_reduction = bool(is_non_mock_reduction and adapter_kind == "k2r")
                 call_meta = evaluation.call_metadata if isinstance(evaluation.call_metadata, Mapping) else {}
-                manifest["mock"] = not (is_real_reduction or is_k2r_reduction)
+                manifest["mock"] = bool(not (is_real_reduction or is_k2r_reduction) and adapter_meta.get("mock") is True)
                 manifest["real_model_called"] = bool(is_real_reduction)
                 manifest["llm_called"] = bool(is_real_reduction)
                 manifest["graph_generated"] = not raw_ablation
@@ -3029,8 +3069,8 @@ class RunService:
                     self._advance(
                         manifest,
                         "REDUCED",
-                        "mock reducer produced reducer_prompt.txt, reducer_raw_response.txt, candidate_keep.json, validation.json "
-                        f"(keep={len(keep_ids)}, mock=true)",
+                        "legacy test-stub reducer produced reducer_prompt.txt, reducer_raw_response.txt, candidate_keep.json, validation.json "
+                        f"(keep={len(keep_ids)}, mock=true; test-only path, never selected by platform methods)",
                     )
 
                 if validation["valid"]:
@@ -3266,7 +3306,7 @@ class RunService:
         is_replay_result = bool(view["is_replay_result"])
         notes = ["Result generated by the local LLM-TR run pipeline; the offline reduction stage is always present."]
         if flags.get("mock"):
-            notes.append("candidate_keep.json was produced by the offline mock adapter, not by a real LLM.")
+            notes.append("candidate_keep.json was produced by a legacy offline mock/test stub (historical run), not by a real LLM.")
         if not flags.get("real_model_called"):
             notes.append("No real model was called (real_model_called=false).")
         else:

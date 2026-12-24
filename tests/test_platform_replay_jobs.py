@@ -33,7 +33,7 @@ if str(BACKEND) not in sys.path:
 import contract_validation  # noqa: E402
 import replay_validation  # noqa: E402
 import run_service  # noqa: E402
-from reducer import StubAdapter  # noqa: E402
+from reducer import MockTargetRoundAdapter, StubAdapter  # noqa: E402
 from replay_adapter import REPLAY_RESULT_FILENAME, ReplayAdapterResult, ReplayRequest  # noqa: E402
 from run_service import RunService, RunServiceError  # noqa: E402
 
@@ -743,6 +743,7 @@ class ReplayHttpTests(unittest.TestCase):
             uploads_root=cls.uploads_root,
             web_dist=cls.web_snapshot,
             replay_adapter=cls.adapter,
+            reduction_adapter=MockTargetRoundAdapter(),
         )
         cls.service: RunService = cls.app.state.service
         cls.client = TestClient(cls.app)
@@ -774,7 +775,12 @@ class ReplayHttpTests(unittest.TestCase):
         for service in getattr(self, "_lt15c_fresh_services", []):
             service.close(timeout=2.0)
         self.service.release_runs_root_lock()
-        kwargs: dict[str, Any] = {"web_dist": self.web_snapshot, "uploads_root": self.uploads_root, "runs_root": self.runs_root}
+        kwargs: dict[str, Any] = {
+            "web_dist": self.web_snapshot,
+            "uploads_root": self.uploads_root,
+            "runs_root": self.runs_root,
+            "reduction_adapter": MockTargetRoundAdapter(),
+        }
         if use_adapter:
             kwargs["replay_adapter"] = replay_adapter if replay_adapter is not None else StubReplayAdapter()
         if allow_oracle_verdict:

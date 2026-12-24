@@ -3,9 +3,10 @@
 This module implements the reducer flow:
 
 * prompt template rendering (``prompts/reducer_prompt_v1.txt``),
-* a pluggable model-adapter protocol plus a deterministic offline mock adapter
-  (the default), and an explicit, lazily-imported real-model adapter
-  (LT-WO-16A; ``--adapter real-model --allow-real-model`` + external config),
+* a pluggable model-adapter protocol plus a legacy deterministic offline stub
+  (retained test-only; not a platform-selectable method after LT-31), and an
+  explicit, lazily-imported real-model adapter (LT-WO-16A; ``--adapter
+  real-model --allow-real-model`` + external config),
 * strict JSON keep-list parsing,
 * deterministic validation: out-of-bounds IDs, duplicates, out-of-order IDs,
   lost anchors, plus two guardrails (must keep an action event; any kept PBT
@@ -14,11 +15,10 @@ This module implements the reducer flow:
   rendered prompt / raw response for audit); real calls additionally write
   ``reducer_model_call.json``.
 
-The default remains the offline mock: it never imports the network-capable
-adapter module, reads external configuration or calls a model.  LT-WO-16A does
-not perform any real model/network call; real calls require explicit
-authorization and external configuration (LT-WO-16B is pending such
-authorization).
+Platform runs never default to mock: the API requires an explicit method
+(real-model / real-model-raw / k2r).  The legacy stub remains only for unit
+tests and historical read-only display.  Real calls require explicit
+authorization and external configuration.
 """
 
 from __future__ import annotations

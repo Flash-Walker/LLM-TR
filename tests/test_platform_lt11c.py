@@ -40,6 +40,7 @@ from local_replay_adapter import (  # noqa: E402
     LocalReplayAdapter,
 )
 from replay_adapter import REPLAY_RESULT_FILENAME  # noqa: E402
+from reducer import MockTargetRoundAdapter  # noqa: E402
 from run_service import (  # noqa: E402
     REPLAY_STAGING_SCHEMA,
     RUN_MANIFEST_SCHEMA,
@@ -771,6 +772,7 @@ class LT11CHttpTests(unittest.TestCase):
             web_dist=self.web_dist,
             replay_adapter=adapter,
             allow_oracle_verdict=allow_oracle_verdict,
+            reduction_adapter=MockTargetRoundAdapter(),
         )
         self.addCleanup(app.state.service.close)
         return app
@@ -833,13 +835,32 @@ class LT11CHttpTests(unittest.TestCase):
                 "replay_adapter": "none",
                 "allow_real_device": False,
                 "allow_oracle_verdict": False,
-                "reduction_adapter": "mock",
+                "reduction_adapter": "none",
                 "allow_real_reduction": False,
             },
         )
         self.assertEqual(health["replay_staging_cleanup"]["schema"], REPLAY_STAGING_SCHEMA)
 
         self.assertIsNone(app.state.service.replay_adapter)
+        # Default CLI also has no reducer method: creation fails closed.
+        denied = client.post(
+            "/api/runs", json={"run_id": "lt11c-default-503", "package_id": REAL_PACKAGE_ID}
+        )
+        self.assertEqual(denied.status_code, 400, denied.text)
+        self.assertEqual(denied.json()["detail"]["code"], "REDUCTION_METHOD_REQUIRED")
+        self.assertFalse((runs_root / "lt11c-default-503").exists())
+        # Replay fail-closed contract still holds for a run created with a
+        # test-only stub reducer and no replay adapter configured.
+        app.state.service.close()
+        stub_app = api_module.create_app(
+            runs_root=runs_root,
+            uploads_root=self.uploads_root,
+            web_dist=self.web_dist,
+            replay_adapter=None,
+            reduction_adapter=MockTargetRoundAdapter(),
+        )
+        self.addCleanup(stub_app.state.service.close)
+        client = TestClient(stub_app)
         self._create_package_run(client, "lt11c-default-503")
         enqueue = client.post("/api/runs/lt11c-default-503/replay")
         self.assertEqual(enqueue.status_code, 503, enqueue.text)
@@ -875,7 +896,7 @@ class LT11CHttpTests(unittest.TestCase):
                 "replay_adapter": "local-device",
                 "allow_real_device": False,
                 "allow_oracle_verdict": False,
-                "reduction_adapter": "mock",
+                "reduction_adapter": "none",
                 "allow_real_reduction": False,
             },
         )
@@ -913,7 +934,7 @@ class LT11CHttpTests(unittest.TestCase):
                 "replay_adapter": "local-device",
                 "allow_real_device": True,
                 "allow_oracle_verdict": True,
-                "reduction_adapter": "mock",
+                "reduction_adapter": "none",
                 "allow_real_reduction": False,
             },
         )

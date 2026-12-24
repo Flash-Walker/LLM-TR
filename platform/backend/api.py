@@ -10,7 +10,8 @@ Start (the only supported launcher; binds 127.0.0.1 and nothing else):
 What it does
 ------------
 * ``POST /api/runs`` creates a run, then executes serially:
-  graph builder -> offline mock reducer -> deterministic keep-list validation.
+  graph builder (unless raw-trace ablation) -> explicitly selected reducer
+  (real-model / real-model-raw / k2r) -> deterministic keep-list validation.
   The run directory ``runs/<run_id>/`` receives request.json, manifest.json,
   graph.json, graph_build_report.json, reducer_prompt.txt,
   reducer_raw_response.txt, candidate_keep.json and validation.json.
@@ -46,15 +47,16 @@ What it does
   constructed only on this explicit path.  The provider entry label, credential
   and endpoint are CLI-only and never appear in health, launch_options,
   artifacts, logs or error messages.
-* LT-22 adds per-run reducer selection on POST /api/runs: ``reduction_adapter``
-  omitted => ``mock`` (default); ``mock`` => offline mock; ``real-model`` =>
-  allowed only when the backend was explicitly opted in as above, otherwise
-  fail-closed 400 ``REAL_REDUCTION_NOT_AUTHORIZED`` before any run directory is
-  created.  A selected real-model run never silently falls back to mock.
+* LT-22/LT-31 per-run reducer selection on POST /api/runs: ``reduction_adapter``
+  is explicit and must be one of ``real-model``, ``real-model-raw`` or ``k2r``.
+  Omitted or ``mock`` requests fail closed before any run directory is created.
+  The platform no longer exposes or defaults to the offline mock reducer; a
+  legacy mock implementation remains test-only and historical mock runs stay
+  read-only displayable.
 
-No real model, device, or network access is performed by the default server.
-The candidate keep list is produced by the deterministic offline mock adapter
-and is clearly marked ``mock=true``; it is not a replay/Oracle verdict.
+No real model, device, or network access is performed by the default server
+(it has no reducer adapter configured).  A selected method never silently
+falls back to another method; candidate output is not a replay/Oracle verdict.
 """
 
 from __future__ import annotations
@@ -116,10 +118,10 @@ BIND_PORT = 8000
 # LocalReplayAdapter, whose real subprocess execution remains disabled until
 # --allow-real-device is ALSO passed explicitly.
 REPLAY_ADAPTER_CHOICES = ("none", "local-device")
-# LT-WO-21 explicit reducer adapter opt-in.  Default "mock" keeps the
-# deterministic offline reducer; "real-model" is accepted only together with
-# the explicit ``--allow-real-reduction`` flag and an external configuration.
-REDUCTION_ADAPTER_CHOICES = ("mock", "real-model", "k2r", "real-model-raw")
+# LT-WO-21 / LT-31 explicit reducer adapter opt-in.  Default "none" configures
+# no reducer adapter (fail-closed); mock is no longer a platform method.
+REDUCTION_ADAPTER_CHOICES = ("none", "real-model", "k2r", "real-model-raw")
+REDUCTION_METHOD_CHOICES = ("real-model", "k2r", "real-model-raw")
 ABLATION_CHOICES = ("raw_trace_no_graph",)
 REDUCTION_CONFIG_SOURCES = ("auto", "providers-file", "env")
 
@@ -164,15 +166,15 @@ class CreateRunRequest(BaseModel):
         max_length=64,
         description="Uploaded package id (from POST /api/packages). When omitted the server-side fixed sample (source=server_sample) is used.",
     )
-    reduction_adapter: Optional[Literal["mock", "real-model", "k2r", "real-model-raw"]] = Field(
+    reduction_adapter: Optional[Literal["real-model", "k2r", "real-model-raw"]] = Field(
         default=None,
         description=(
-            "Per-run reducer selection: omitted defaults to 'mock' (offline mock reducer). "
-            "'real-model' and 'real-model-raw' are accepted only when the backend was started with explicit "
-            "--reduction-adapter real-model --allow-real-reduction; otherwise the request fails closed with "
-            "400 REAL_REDUCTION_NOT_AUTHORIZED (no run directory, no silent fallback). 'k2r' selects the existing "
-            "Kea2Reducer script (no LLM call) and is accepted only with --reduction-adapter k2r --allow-k2r-reduction "
-            "(otherwise 400 K2R_REDUCTION_NOT_AUTHORIZED). 'real-model-raw' is the raw-trace no-graph ablation."
+            "Required per-run reducer method (explicit selection): 'real-model', 'real-model-raw' or 'k2r'. "
+            "Omitted values fail closed with 400 REDUCTION_METHOD_REQUIRED; 'mock' is not a platform method and "
+            "is rejected by schema validation. 'real-model' and 'real-model-raw' require explicit backend opt-in "
+            "(--reduction-adapter real-model --allow-real-reduction), otherwise 400 REAL_REDUCTION_NOT_AUTHORIZED "
+            "(no run directory, no silent fallback). 'k2r' selects the existing Kea2Reducer script (no LLM call) "
+            "and requires --reduction-adapter k2r --allow-k2r-reduction (otherwise 400 K2R_REDUCTION_NOT_AUTHORIZED)."
         ),
     )
     ablation: Optional[Literal["raw_trace_no_graph"]] = Field(
@@ -299,11 +301,11 @@ def create_app(
     * ``read_only=True`` builds an observer that never locks, never runs
       staging cleanup/replay recovery, never starts a replay worker and rejects
       every non-GET/HEAD request with 403 ``READ_ONLY``.
-    LT-WO-21 additions:
+    LT-WO-21/LT-31 additions:
     * ``reduction_adapter`` / ``allow_real_reduction`` wire the reducer side
-      mirroring the replay adapter boundary; the default leaves the deterministic
-      offline mock reducer in place.  A non-mock reducer adapter is accepted
-      only when ``allow_real_reduction=True``.
+      mirroring the replay adapter boundary; the default configures no reducer
+      adapter (fail-closed, mock removed).  A reducer adapter is accepted only
+      when the matching explicit opt-in flag is supplied.
     """
 
     resolved_service = service or RunService(
@@ -336,13 +338,12 @@ def create_app(
         title="LLM-TR Local Backend",
         lifespan=_lifespan,
         description=(
-            "Local LLM-TR backend: graph builder + mock reducer + deterministic validation, plus LT-WO-11A/B/C "
-            "replay job orchestration (POST /api/runs/{run_id}/replay, GET /api/runs/{run_id}/replay-result; "
-            "states UPLOADED → NORMALIZED → REDUCED → VALIDATED → QUEUED → REPLAYING → VERDICT). "
-            "The default launcher has no replay adapter (replay requests return 503 REPLAY_ADAPTER_NOT_CONFIGURED); "
-            "explicit opt-in CLI flags wire LocalReplayAdapter (--replay-adapter local-device, plus "
-            "--allow-real-device for real execution and --allow-oracle-verdict for non-mock Oracle verdicts). "
-            "Mock/stub adapters never accept Oracle verdicts; tests use fake runners only."
+            "Local LLM-TR backend: graph builder + explicitly selected reducer + deterministic validation, plus "
+            "LT-WO-11A/B/C replay job orchestration (POST /api/runs/{run_id}/replay, "
+            "GET /api/runs/{run_id}/replay-result; states UPLOADED → NORMALIZED → REDUCED → VALIDATED → QUEUED → "
+            "REPLAYING → VERDICT). The default launcher has no replay adapter and no reducer adapter configured; "
+            "replay requests return 503 REPLAY_ADAPTER_NOT_CONFIGURED and run creation requires an explicit, "
+            "opted-in reducer method (real-model / real-model-raw / k2r). Mock is not a platform reducer method."
         ),
         version=SERVICE_VERSION,
         docs_url="/api/docs",
@@ -590,9 +591,9 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--reduction-adapter",
         choices=list(REDUCTION_ADAPTER_CHOICES),
-        default="mock",
+        default="none",
         help=(
-            "Reducer adapter wiring. 'mock' (default) keeps the deterministic offline mock reducer. "
+            "Reducer adapter wiring. 'none' (default) configures no reducer method (fail-closed; mock removed). "
             "'real-model' requires the explicit --allow-real-reduction flag and an external configuration; "
             "'k2r' requires --allow-k2r-reduction and runs the existing Kea2Reducer script (no LLM call); "
             "'real-model-raw' wires the real-model adapter for raw-trace no-graph ablation runs. "
@@ -667,7 +668,7 @@ def _validate_launch_options(
     allow_oracle_verdict: bool,
     read_only: bool = False,
     *,
-    reduction_adapter_name: str = "mock",
+    reduction_adapter_name: str = "none",
     allow_real_reduction: bool = False,
     allow_k2r_reduction: bool = False,
 ) -> Optional[str]:
@@ -684,7 +685,7 @@ def _validate_launch_options(
             return "--read-only is mutually exclusive with --allow-real-device"
         if allow_oracle_verdict:
             return "--read-only is mutually exclusive with --allow-oracle-verdict"
-        if reduction_adapter_name != "mock":
+        if reduction_adapter_name != "none":
             if reduction_adapter_name == "real-model":
                 return "--read-only is mutually exclusive with --reduction-adapter real-model (read-only observers never wire a real reducer)"
             return f"--read-only is mutually exclusive with --reduction-adapter {reduction_adapter_name} (read-only observers never wire a reducer adapter)"
@@ -702,7 +703,7 @@ def _validate_launch_options(
     if reduction_adapter_name in ("real-model", "real-model-raw") and not allow_real_reduction:
         return f"--reduction-adapter {reduction_adapter_name} requires --allow-real-reduction (explicit real-model reducer opt-in)"
     if allow_real_reduction and reduction_adapter_name not in ("real-model", "real-model-raw"):
-        return "--allow-real-reduction requires --reduction-adapter real-model"
+        return "--allow-real-reduction requires --reduction-adapter real-model or real-model-raw"
     if reduction_adapter_name == "k2r" and not allow_k2r_reduction:
         return "--reduction-adapter k2r requires --allow-k2r-reduction (explicit K2R reducer opt-in, no LLM call)"
     if allow_k2r_reduction and reduction_adapter_name not in ("k2r", "real-model", "real-model-raw"):
@@ -714,10 +715,10 @@ def _build_real_reduction_adapter(args: Any) -> Any:
     """Lazily construct the real-model reducer adapter (LT-WO-21).
 
     The reducer factory module is imported only on the explicit real-model +
-    allow path; the default mock launcher never imports the network-capable
+    allow path; the default no-reducer launcher never imports the network-capable
     adapter module or reads provider configuration.  Construction failures are
     fail-closed: a ``ValueError`` is raised and the launcher must NOT fall back
-    to the mock reducer.  The returned error message carries only a generic
+    to any other reducer.  The returned error message carries only a generic
     adapter code; provider entry labels, credentials and endpoints are never
     echoed here.
     """
@@ -786,7 +787,7 @@ def build_app_from_args(
     allow_real_device = bool(getattr(args, "allow_real_device", False))
     allow_oracle_verdict = bool(getattr(args, "allow_oracle_verdict", False))
     read_only = bool(getattr(args, "read_only", False))
-    reduction_adapter_name = str(getattr(args, "reduction_adapter", "mock") or "mock")
+    reduction_adapter_name = str(getattr(args, "reduction_adapter", "none") or "none")
     allow_real_reduction = bool(getattr(args, "allow_real_reduction", False))
     allow_k2r_reduction = bool(getattr(args, "allow_k2r_reduction", False))
     effective_runs_root = runs_root if runs_root is not None else getattr(args, "runs_root", None)
@@ -857,7 +858,7 @@ def run_server(
     runs_root: Optional[str | Path] = None,
     web_dist: Optional[str | Path] = None,
     uploads_root: Optional[str | Path] = None,
-    reduction_adapter_name: str = "mock",
+    reduction_adapter_name: str = "none",
     allow_real_reduction: bool = False,
     allow_k2r_reduction: bool = False,
     reduction_provider: Optional[str] = None,

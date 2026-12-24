@@ -36,7 +36,7 @@ if str(BACKEND) not in sys.path:
 import package_store  # noqa: E402
 import run_service  # noqa: E402
 from package_store import PackageLimits, compute_profile_hash  # noqa: E402
-from reducer import StubAdapter  # noqa: E402
+from reducer import MockTargetRoundAdapter, StubAdapter  # noqa: E402
 from run_service import (  # noqa: E402
     REQUIRED_RUN_FILES,
     RUN_ID_PATTERN,
@@ -317,7 +317,14 @@ class RunServiceUnitTests(unittest.TestCase):
         self.tmp = Path(self._tmp.name)
         self.runs_root = self.tmp / "runs"
         self.uploads_root = self.tmp / "uploads"
-        self.service = RunService(runs_root=self.runs_root, uploads_root=self.uploads_root)
+        # Test-only dependency injection: the platform no longer exposes/defaults to
+        # mock, but these legacy pipeline tests inject the deterministic stub adapter
+        # directly into RunService and omit reduction_adapter to exercise old fixtures.
+        self.service = RunService(
+            runs_root=self.runs_root,
+            uploads_root=self.uploads_root,
+            reduction_adapter=MockTargetRoundAdapter(),
+        )
         self.addCleanup(self.service.close)
 
     def tearDown(self) -> None:
@@ -618,7 +625,12 @@ class ApiHttpTests(unittest.TestCase):
         # concurrent frontend rebuild cannot race these backend tests.  Default
         # configuration (web_dist omitted) still mounts the real web/dist (asserted
         # below); the module-level api_module.app is a lazy default writer proxy.
-        cls.app = api_module.create_app(runs_root=cls.runs_root, uploads_root=cls.uploads_root, web_dist=cls.web_snapshot)
+        cls.app = api_module.create_app(
+            runs_root=cls.runs_root,
+            uploads_root=cls.uploads_root,
+            web_dist=cls.web_snapshot,
+            reduction_adapter=MockTargetRoundAdapter(),
+        )
         cls.client = TestClient(cls.app)
         cls.health = cls.client.get("/api/health")
         cls.ok_response = cls.client.post("/api/runs", json={"run_id": "api-ok-001", "note": "api smoke fixture"})
@@ -639,6 +651,8 @@ class ApiHttpTests(unittest.TestCase):
         self.app.state.service.release_runs_root_lock()
         kwargs.setdefault("web_dist", self.web_snapshot)
         kwargs.setdefault("uploads_root", self.uploads_root)
+        if "service" not in kwargs and "reduction_adapter" not in kwargs:
+            kwargs["reduction_adapter"] = MockTargetRoundAdapter()
         app = api_module.create_app(runs_root=self.runs_root, **kwargs)
         services = getattr(self, "_lt15c_temp_services", [])
         services.append(app.state.service)
@@ -1205,7 +1219,12 @@ class PackageUploadTests(unittest.TestCase):
         cls.package_files = _synthetic_package_files()
         cls.valid_zip = _zip_from_files(cls.package_files)
         cls.valid_zip_sha = hashlib.sha256(cls.valid_zip).hexdigest()
-        cls.app = api_module.create_app(runs_root=cls.runs_root, uploads_root=cls.uploads_root, web_dist=cls.web_snapshot)
+        cls.app = api_module.create_app(
+            runs_root=cls.runs_root,
+            uploads_root=cls.uploads_root,
+            web_dist=cls.web_snapshot,
+            reduction_adapter=MockTargetRoundAdapter(),
+        )
         cls.client = TestClient(cls.app)
         cls.upload_response = cls.client.post("/api/packages", files={"file": ("synthetic_package.zip", cls.valid_zip, "application/zip")})
         cls.upload_body = cls.upload_response.json() if cls.upload_response.status_code == 201 else {}
@@ -1225,6 +1244,8 @@ class PackageUploadTests(unittest.TestCase):
         self.app.state.service.release_runs_root_lock()
         kwargs.setdefault("web_dist", self.web_snapshot)
         kwargs.setdefault("uploads_root", self.uploads_root)
+        if "service" not in kwargs and "reduction_adapter" not in kwargs:
+            kwargs["reduction_adapter"] = MockTargetRoundAdapter()
         app = api_module.create_app(runs_root=self.runs_root, **kwargs)
         services = getattr(self, "_lt15c_temp_services", [])
         services.append(app.state.service)

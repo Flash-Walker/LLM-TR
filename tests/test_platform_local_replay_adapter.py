@@ -49,6 +49,7 @@ from local_replay_adapter import (  # noqa: E402
     derive_child_run_id,
 )
 from replay_adapter import REPLAY_RESULT_FILENAME  # noqa: E402
+from reducer import MockTargetRoundAdapter  # noqa: E402
 from run_service import RunService  # noqa: E402
 
 try:
@@ -680,6 +681,7 @@ class LocalReplayAdapterE2ETests(unittest.TestCase):
             uploads_root=cls.uploads_dir,
             web_dist=cls.web_dist,
             replay_adapter=cls.adapter,
+            reduction_adapter=MockTargetRoundAdapter(),
         )
         cls.service: RunService = cls.app.state.service
         cls.client = TestClient(cls.app)
@@ -714,6 +716,7 @@ class LocalReplayAdapterE2ETests(unittest.TestCase):
             web_dist=self.web_dist,
             replay_adapter=adapter,
             allow_oracle_verdict=allow_oracle_verdict,
+            reduction_adapter=MockTargetRoundAdapter(),
         )
         service = app.state.service
         self.extra_services.append(service)
@@ -1547,6 +1550,7 @@ class LocalReplayAdapterE2ETests(unittest.TestCase):
             uploads_root=uploads_root,
             web_dist=self.web_dist,
             replay_adapter=local_adapter,
+            reduction_adapter=MockTargetRoundAdapter(),
         )
         service: RunService = app.state.service
         self.extra_services.append(service)

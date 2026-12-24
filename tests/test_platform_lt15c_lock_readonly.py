@@ -31,6 +31,7 @@ if str(BACKEND) not in sys.path:
     sys.path.insert(0, str(BACKEND))
 
 import run_service  # noqa: E402
+from reducer import MockTargetRoundAdapter  # noqa: E402
 from run_service import CreateRunInput, RunsRootLockedError, RunService, RunServiceError  # noqa: E402
 from runs_root_lock import (  # noqa: E402
     RunsRootLock,
@@ -142,6 +143,7 @@ class RunsRootSingleWriterTests(unittest.TestCase):
             runs_root=runs_root or self.runs_root,
             uploads_root=self.uploads_root,
             auto_recover_replay=auto_recover,
+            reduction_adapter=MockTargetRoundAdapter(),
         )
         self.addCleanup(service.close)
         return service
@@ -431,6 +433,7 @@ class ReadOnlyObserverHttpAndCliTests(unittest.TestCase):
             uploads_root=uploads_root or self.uploads_root,
             web_dist=self.web_dist,
             read_only=read_only,
+            reduction_adapter=None if read_only else MockTargetRoundAdapter(),
         )
         self.addCleanup(app.state.service.close)
         return app
@@ -554,7 +557,7 @@ class ReadOnlyObserverHttpAndCliTests(unittest.TestCase):
                 "replay_adapter": "none",
                 "allow_real_device": False,
                 "allow_oracle_verdict": False,
-                "reduction_adapter": "mock",
+                "reduction_adapter": "none",
                 "allow_real_reduction": False,
             },
         )
@@ -590,8 +593,21 @@ class ReadOnlyObserverHttpAndCliTests(unittest.TestCase):
         self.assertTrue(health_b["auto_recover_replay"])
         self.assertTrue(health_b["runs_root_lock"]["held"])
         self.assertEqual(client_b.get("/api/runs").json()["runs"], [])
+        # Default CLI has no reducer method: creation must fail closed (mock removed).
         created = client_b.post("/api/runs", json={"run_id": "lt15c-b-only"})
-        self.assertEqual(created.status_code, 201, created.text)
+        self.assertEqual(created.status_code, 400, created.text)
+        self.assertEqual(created.json()["detail"]["code"], "REDUCTION_METHOD_REQUIRED")
+        self.assertFalse((root_b / "lt15c-b-only").exists())
+        # Seed a verified run via an explicitly injected test stub service on root B.
+        app_b.state.service.close()
+        seed_b = RunService(
+            runs_root=root_b,
+            uploads_root=self.uploads_root,
+            reduction_adapter=MockTargetRoundAdapter(),
+        )
+        self.addCleanup(seed_b.close)
+        seed_b.create_run(CreateRunInput(run_id="lt15c-b-only"))
+        seed_b.close()
         self.assertEqual([item["run_id"] for item in client_b.get("/api/runs").json()["runs"]], ["lt15c-b-only"])
         # A cannot see B; A unchanged; B observer only sees B.
         self.assertEqual([item["run_id"] for item in TestClient(writer_a).get("/api/runs").json()["runs"]], ["lt15c-a-only"])

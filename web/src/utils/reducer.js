@@ -24,15 +24,15 @@ function isK2RReduction(reduction, run) {
 
 export function healthReducerView(health) {
   const h = health || {}
-  const baseOptions = Array.isArray(h.reduction_modes_available) && h.reduction_modes_available.length
-    ? h.reduction_modes_available.filter((item) => item === MOCK_MODE || item === REAL_MODEL_MODE || item === K2R_MODE)
-    : [MOCK_MODE]
+  const baseOptions = Array.isArray(h.reduction_modes_available)
+    ? h.reduction_modes_available.filter((item) => item === REAL_MODEL_MODE || item === K2R_MODE)
+    : []
   const ablationOptions = Array.isArray(h.reduction_ablation_modes_available)
     ? h.reduction_ablation_modes_available.filter((item) => item === REAL_MODEL_RAW_MODE)
     : []
-  const options = Array.from(new Set([...(baseOptions.length ? baseOptions : [MOCK_MODE]), ...ablationOptions]))
+  const options = Array.from(new Set([...baseOptions, ...ablationOptions]))
   const realEnabled = h.reduction_real_model_enabled === true && h.allow_real_reduction === true
-  const realAvailable = h.reduction_real_model_available === true
+  const realAvailable = h.reduction_real_model_available === true || options.includes(REAL_MODEL_MODE)
   const k2rEnabled = h.allow_k2r_reduction === true && Boolean(h.reduction_adapter && h.reduction_adapter.kind === K2R_MODE)
   const k2rAvailable = h.reduction_k2r_available === true || options.includes(K2R_MODE)
   const rawAvailable = h.reduction_ablation_modes_available
@@ -41,20 +41,20 @@ export function healthReducerView(health) {
   const model = h.reduction_adapter_model
     || (h.reduction_adapter && h.reduction_adapter.model)
     || ''
-  const mode = k2rEnabled ? K2R_MODE : (realEnabled ? REAL_MODEL_MODE : MOCK_MODE)
-  const label = mode === MOCK_MODE
-    ? MOCK_MODE
+  const mode = k2rEnabled ? K2R_MODE : (realEnabled ? REAL_MODEL_MODE : '')
+  const label = !mode
+    ? '未配置 reducer 方法'
     : (mode === K2R_MODE ? `k2r · ${model || 'Kea2Reducer'} (no LLM)` : `real-model · ${model || '—'}`)
   return {
     available: Boolean(health),
-    options: options.length ? options : [MOCK_MODE],
+    options,
     realAvailable,
     k2rAvailable,
     rawAvailable,
     mode,
     model: model || null,
     label,
-    defaultMode: h.reduction_mode_default || MOCK_MODE,
+    defaultMode: h.reduction_mode_default || '',
     perRunSelectable: h.reduction_per_run_selectable === true,
     policy: h.reduction_selection_policy || '',
     rawMode: REAL_MODEL_RAW_MODE,
@@ -69,6 +69,7 @@ export function runReducerView(run) {
     const view = {
       available: true,
       mock,
+      legacyMock: mock,
       mode: reduction.effective || (mock ? MOCK_MODE : REAL_MODEL_MODE),
       model: reduction.model || null,
       requested: reduction.requested || reduction.effective || MOCK_MODE,
@@ -115,6 +116,7 @@ export function runReducerView(run) {
   const base = {
     available: Boolean(run),
     mock,
+    legacyMock: mock,
     mode: mock ? MOCK_MODE : (k2r ? K2R_MODE : (raw ? RAW_TRACE_MODE : REAL_MODEL_MODE)),
     model,
     requested: mock ? MOCK_MODE : (k2r ? K2R_MODE : (raw ? REAL_MODEL_RAW_MODE : REAL_MODEL_MODE)),
@@ -151,5 +153,8 @@ export function buildRunReductionPayload(mode) {
   if (mode === K2R_MODE) {
     return { reduction_adapter: K2R_MODE }
   }
-  return { reduction_adapter: mode === REAL_MODEL_MODE ? REAL_MODEL_MODE : MOCK_MODE }
+  if (mode === REAL_MODEL_MODE) {
+    return { reduction_adapter: REAL_MODEL_MODE }
+  }
+  return null
 }

@@ -174,7 +174,7 @@ def make_namespace(**overrides: Any) -> argparse.Namespace:
         "allow_oracle_verdict": False,
         "read_only": False,
         "runs_root": None,
-        "reduction_adapter": "mock",
+        "reduction_adapter": "none",
         "allow_real_reduction": False,
         "reduction_provider": None,
         "reduction_model": None,
@@ -255,7 +255,7 @@ class DefaultMockReductionTests(LT21OfflineBase):
         self.assertIsNone(describe["reduction_adapter_model"])
         self.assertIsNone(describe["reduction_adapter_is_mock"])
         launch_options = app.state.launch_options or {}
-        self.assertEqual(launch_options["reduction_adapter"], "mock")
+        self.assertEqual(launch_options["reduction_adapter"], "none")
         self.assertFalse(launch_options["allow_real_reduction"])
 
     def test_default_mock_health_exposes_only_generic_flags_and_model_name(self) -> None:
@@ -292,7 +292,7 @@ class RejectedOptInCombinationTests(LT21OfflineBase):
 
     def test_allow_without_real_model_is_rejected(self) -> None:
         with self.assertRaises(ValueError) as caught:
-            self._build(reduction_adapter="mock", allow_real_reduction=True)
+            self._build(reduction_adapter="none", allow_real_reduction=True)
         self.assertIn("--reduction-adapter real-model", str(caught.exception))
 
     def test_read_only_conflicts_with_real_reduction(self) -> None:
@@ -300,13 +300,13 @@ class RejectedOptInCombinationTests(LT21OfflineBase):
             self._build(read_only=True, reduction_adapter="real-model", allow_real_reduction=True)
         self.assertIn("--read-only", str(caught_a.exception))
         with self.assertRaises(ValueError) as caught_b:
-            self._build(read_only=True, reduction_adapter="mock", allow_real_reduction=True)
+            self._build(read_only=True, reduction_adapter="none", allow_real_reduction=True)
         self.assertIn("--read-only", str(caught_b.exception))
 
     def test_run_server_rejects_invalid_reduction_options_with_exit_2(self) -> None:
         for kwargs in (
             {"reduction_adapter_name": "real-model", "allow_real_reduction": False},
-            {"reduction_adapter_name": "mock", "allow_real_reduction": True},
+            {"reduction_adapter_name": "none", "allow_real_reduction": True},
             {"read_only": True, "reduction_adapter_name": "real-model", "allow_real_reduction": True},
         ):
             err = io.StringIO()
@@ -650,7 +650,14 @@ class RealReductionReplayPreservationTests(LT21OfflineBase):
         self.assertEqual(manifest["candidate"]["adapter"]["model"], FAKE_MODEL)
 
     def test_mock_run_replay_keeps_real_model_called_false(self) -> None:
-        app = api_module.build_app_from_args(make_namespace(), runs_root=self.runs_root, uploads_root=self.uploads_root)
+        # Test-only dependency injection: the platform no longer exposes mock,
+        # but replay preservation semantics are still exercised with a stub adapter.
+        from reducer import MockTargetRoundAdapter
+        app = api_module.create_app(
+            runs_root=self.runs_root,
+            uploads_root=self.uploads_root,
+            reduction_adapter=MockTargetRoundAdapter(),
+        )
         self.addCleanup(app.state.service.close)
         service = app.state.service
         adapter = StubReplayAdapter()

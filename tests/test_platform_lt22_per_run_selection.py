@@ -105,57 +105,29 @@ class LT22Base(LT21OfflineBase):
 
 @unittest.skipUnless(FASTAPI_AVAILABLE, "FastAPI/TestClient not available in this interpreter")
 class PerRunSelectionTests(LT22Base):
-    def test_omitted_selection_defaults_to_mock_even_on_opt_in_backend(self) -> None:
+    def test_omitted_selection_fails_closed_even_on_opt_in_backend(self) -> None:
         app, provider = self._build_opt_in_app(lambda _r: (200, openai_response(keep_json())))
         client = TestClient(app)
-        response = client.post("/api/runs", json={"run_id": "lt22-default-mock-001"})
-        self.assertEqual(response.status_code, 201, response.text)
-        detail = response.json()
-        self.assertEqual(detail["state"], "VALIDATED")
-        self.assertTrue(detail["mock"])
-        self.assertFalse(detail["real_model_called"])
+        response = client.post("/api/runs", json={"run_id": "lt22-omitted-001"})
+        self.assertEqual(response.status_code, 400, response.text)
+        detail = response.json()["detail"]
+        self.assertEqual(detail["code"], "REDUCTION_METHOD_REQUIRED")
+        self.assertIsNone(detail["details"]["default_reduction_adapter"])
+        self.assertTrue(detail["details"]["mock_removed"])
         self.assertEqual(provider.requests, [])  # zero real-model calls
-        self.assertEqual(
-            detail["reduction"],
-            {
-                "requested": "mock",
-                "effective": "mock",
-                "selection": "default",
-                "mock": True,
-                "model": None,
-                "label": "mock",
-            },
-        )
-        run_dir = self.runs_root / "lt22-default-mock-001"
-        manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
-        request = json.loads((run_dir / "request.json").read_text(encoding="utf-8"))
-        self.assertTrue(manifest["mock"])
-        self.assertEqual(manifest["reduction"]["effective"], "mock")
-        self.assertEqual(manifest["reduction"]["selection"], "default")
-        self.assertEqual(request["reduction_adapter"], "mock")
-        self.assertEqual(request["server_resolved"]["adapter"], "mock")
-        self.assertEqual(request["server_resolved"]["reduction_selection"], "default")
-        self.assertFalse(request["server_resolved"]["real_model"])
-        self.assertFalse((run_dir / "reducer_model_call.json").exists())
-        self.assert_no_forbidden(json.dumps(client.get("/api/runs/lt22-default-mock-001").json(), ensure_ascii=False))
-        self.assert_no_forbidden(json.dumps(client.get("/api/health").json(), ensure_ascii=False))
+        self.assertFalse((self.runs_root / "lt22-omitted-001").exists())
+        self.assertEqual(client.get("/api/runs").json()["runs"], [])
 
-    def test_explicit_mock_on_opt_in_backend_never_calls_model(self) -> None:
+    def test_explicit_mock_on_opt_in_backend_is_rejected_by_schema(self) -> None:
         app, provider = self._build_opt_in_app(lambda _r: (200, openai_response(keep_json())))
         client = TestClient(app)
         response = client.post(
             "/api/runs", json={"run_id": "lt22-explicit-mock-001", "reduction_adapter": "mock"}
         )
-        self.assertEqual(response.status_code, 201, response.text)
-        detail = response.json()
-        self.assertTrue(detail["mock"])
-        self.assertFalse(detail["real_model_called"])
-        self.assertEqual(detail["reduction"]["selection"], "explicit")
-        self.assertEqual(detail["reduction"]["effective"], "mock")
+        self.assertEqual(response.status_code, 422, response.text)
         self.assertEqual(provider.requests, [])
-        request = json.loads((self.runs_root / "lt22-explicit-mock-001" / "request.json").read_text(encoding="utf-8"))
-        self.assertEqual(request["reduction_adapter"], "mock")
-        self.assertEqual(request["server_resolved"]["reduction_selection"], "explicit")
+        self.assertFalse((self.runs_root / "lt22-explicit-mock-001").exists())
+        self.assertEqual(client.get("/api/runs").json()["runs"], [])
 
     def test_explicit_real_model_on_opt_in_backend_uses_loopback_and_records_selection(self) -> None:
         app, provider = self._build_opt_in_app(lambda _r: (200, openai_response(keep_json())))
@@ -217,18 +189,19 @@ class PerRunSelectionTests(LT22Base):
         details = detail["details"]
         self.assertEqual(details["requested_reduction_adapter"], "real-model")
         self.assertFalse(details["real_reduction_available"])
-        self.assertEqual(details["default_reduction_adapter"], "mock")
+        self.assertEqual(details["default_reduction_adapter"], None)
         self.assertNotIn("api_key", response.text.lower())
         self.assertNotIn("base_url", response.text.lower())
         self.assertNotIn("authorization", response.text.lower())
         self.assertFalse((self.runs_root / "lt22-real-denied-001").exists())
         self.assertEqual(client.get("/api/runs").json()["runs"], [])
-        # Same backend still accepts the default mock request.
-        ok = client.post("/api/runs", json={"run_id": "lt22-denied-then-mock-001"})
-        self.assertEqual(ok.status_code, 201, ok.text)
-        self.assertTrue(ok.json()["mock"])
+        # Same backend also refuses omitted selection (no silent mock fallback).
+        denied = client.post("/api/runs", json={"run_id": "lt22-denied-then-omitted-001"})
+        self.assertEqual(denied.status_code, 400, denied.text)
+        self.assertEqual(denied.json()["detail"]["code"], "REDUCTION_METHOD_REQUIRED")
+        self.assertFalse((self.runs_root / "lt22-denied-then-omitted-001").exists())
 
-    def test_service_real_adapter_without_allow_fails_closed_for_explicit_real_but_mock_still_works(self) -> None:
+    def test_service_real_adapter_without_allow_fails_closed_for_explicit_real_and_omitted(self) -> None:
         class _FakeRealAdapter:
             is_mock = False
             kind = "real-model"
@@ -253,12 +226,12 @@ class PerRunSelectionTests(LT22Base):
         self.assertEqual(caught.exception.status_code, 400)
         self.assertFalse((self.runs_root / "lt22-unauth-001").exists())
         self.assertEqual(service.list_runs(), [])
-        # Default selection on the same service stays mock (never touches the real adapter).
-        detail = service.create_run(CreateRunInput(run_id="lt22-unauth-default-mock-001"))
-        self.assertEqual(detail["state"], "VALIDATED")
-        self.assertTrue(detail["mock"])
-        self.assertFalse(detail["real_model_called"])
-        self.assertEqual(detail["reduction"]["effective"], "mock")
+        # Omitted selection on the same service also fails closed (no mock fallback).
+        with self.assertRaises(RunServiceError) as omitted:
+            service.create_run(CreateRunInput(run_id="lt22-unauth-default-001"))
+        self.assertEqual(omitted.exception.code, "REDUCTION_METHOD_REQUIRED")
+        self.assertFalse((self.runs_root / "lt22-unauth-default-001").exists())
+        self.assertEqual(service.list_runs(), [])
 
     def test_explicit_real_model_http_500_fails_closed_without_mock_fallback(self) -> None:
         app, provider = self._build_opt_in_app(lambda _r: (500, {"error": "upstream down"}))
@@ -300,8 +273,8 @@ class PerRunSelectionTests(LT22Base):
     def test_health_exposes_reducer_mode_availability_and_model(self) -> None:
         default_app = self._build_default_app()
         default_health = TestClient(default_app).get("/api/health").json()
-        self.assertEqual(default_health["reduction_mode_default"], "mock")
-        self.assertEqual(default_health["reduction_modes_available"], ["mock"])
+        self.assertEqual(default_health["reduction_mode_default"], None)
+        self.assertEqual(default_health["reduction_modes_available"], [])
         self.assertFalse(default_health["reduction_real_model_available"])
         self.assertTrue(default_health["reduction_per_run_selectable"])
         self.assertIn("reduction_selection_policy", default_health)
@@ -310,8 +283,8 @@ class PerRunSelectionTests(LT22Base):
         default_app.state.service.close()
         opt_app, _ = self._build_opt_in_app(lambda _r: (200, openai_response(keep_json())))
         opt_health = TestClient(opt_app).get("/api/health").json()
-        self.assertEqual(opt_health["reduction_mode_default"], "mock")
-        self.assertEqual(opt_health["reduction_modes_available"], ["mock", "real-model"])
+        self.assertEqual(opt_health["reduction_mode_default"], None)
+        self.assertEqual(opt_health["reduction_modes_available"], ["real-model"])
         self.assertTrue(opt_health["reduction_real_model_available"])
         self.assertTrue(opt_health["reduction_per_run_selectable"])
         self.assertEqual(opt_health["reduction_adapter_model"], FAKE_MODEL)
@@ -341,9 +314,10 @@ class PerRunSelectionTests(LT22Base):
                 "label": f"real-model · {FAKE_MODEL}",
             },
         )
-        mock_run = client.post("/api/runs", json={"run_id": "lt22-legacy-mock-001"}).json()
-        self.assertEqual(mock_run["reduction"]["label"], "mock")
-        self.assertEqual(mock_run["reduction"]["selection"], "default")
+        mock_omitted = client.post("/api/runs", json={"run_id": "lt22-legacy-mock-001"})
+        self.assertEqual(mock_omitted.status_code, 400, mock_omitted.text)
+        self.assertEqual(mock_omitted.json()["detail"]["code"], "REDUCTION_METHOD_REQUIRED")
+        self.assertFalse((self.runs_root / "lt22-legacy-mock-001").exists())
         self.assert_no_forbidden(json.dumps(detail, ensure_ascii=False))
 
 
